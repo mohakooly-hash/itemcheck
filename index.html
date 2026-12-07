@@ -60,7 +60,7 @@
 
 <style id="icMainStyle">
 /* ============================================================================
-   ITEMCHECK v20.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
+   ITEMCHECK v21.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
    MOD-7.1: Add-Item Form Order -> Item Name First, Barcode Second
    MOD-7.2: Support Window -> Removed 4 Pillars + Interactive Theme-Adaptive Golden Particles
    MOD-7.3: Borderless Enlarged Theme-Adaptive Store Name & Icon
@@ -205,27 +205,28 @@ button, input, select, textarea, label { font-family: inherit; touch-action: man
 body.ic-locked { overflow: hidden; }
 
 /* Splash Screen */
-/* === [MOD-20.2 START] 3x Slower Graceful Splash Screen Animation === */
+/* === [MOD-21.1 START] Silky-Smooth Graceful Splash Fade (Zero Glitch / Zero Snap) === */
 .ic-splash {
   position: fixed; inset: 0; z-index: 99999;
   background: var(--ic-splash-bg);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
   padding: 28px; opacity: 1; visibility: visible;
-  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.15s ease;
+  transition: opacity 0.75s ease-in-out, visibility 0.75s ease-in-out;
+  will-change: opacity;
 }
 .ic-splash.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
 .ic-splash-icon {
   width: 104px; height: 104px; border-radius: 26px;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28); border: 1px solid var(--ic-border);
-  opacity: 0; transform: scale(0.86) translateY(12px);
-  animation: icSplashIn 1.95s cubic-bezier(0.22, 1, 0.36, 1) 0.20s forwards;
+  opacity: 0; transform: scale(0.95);
+  animation: icSplashIn 1.35s ease-out 0.12s forwards;
 }
 .ic-splash-text {
   height: 34px; width: auto; max-width: 196px; object-fit: contain;
-  opacity: 0; transform: translateY(12px);
-  animation: icSplashIn 1.95s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
+  opacity: 0; transform: translateY(6px);
+  animation: icSplashIn 1.35s ease-out 0.48s forwards;
 }
-/* === [MOD-20.2 END] === */
+/* === [MOD-21.1 END] === */
 @keyframes icSplashIn { to { opacity: 1; transform: scale(1) translateY(0); } }
 
 .ic-app-root {
@@ -1238,7 +1239,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
     </section>
 
     <footer class="ic-home-footer">
-      <span id="icFooterVersion">ItemCheck • الإصدار 20.0</span>
+      <span id="icFooterVersion">ItemCheck • الإصدار 21.0</span>
       <span>•</span>
       <button type="button" class="ic-footer-link" id="icFooterSupportBtn" data-i18n="support_title">الدعم والتواصل</button>
     </footer>
@@ -1825,7 +1826,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span data-i18n="quick_backup">نسخة احتياطية سريعة</span>
           </span>
-          <span class="ic-count-pill">ItemCheck v20.0</span>
+          <span class="ic-count-pill">ItemCheck v21.0</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="ic-btn ok" id="icSupExportBtn" data-i18n="export_backup">تصدير نسخة</button>
@@ -2060,6 +2061,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
    - MOD-19.1: Replaced official app icon across all placements with ItemCheck_Icon_v2.png (+ 180x180 PNG apple-touch-icon)
    - MOD-20.1: Prevented accidental UI text selection on mobile + added Clear button & strict AQ./AIza key validation
    - MOD-20.2: Slowed splash screen icon & logo animation by 3x for a graceful entrance
+   - MOD-21.1: Refined splash animation to smooth ease-out fade + cross-fade reveal (zero snap/jerk)
                including numbers, dates, currencies, categories, and all dynamic messages
    ============================================================================ */
 (function(global){
@@ -2085,7 +2087,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   /* === [MOD-7.10 START] Complete Trilingual Dictionary (AR / EN / KU) === */
   const I18N = {
     ar: {
-      app_ver: 'ItemCheck • الإصدار ٢٠.٠',
+      app_ver: 'ItemCheck • الإصدار ٢١.٠',
       support_title: 'الدعم والتواصل',
       support_sub: 'معلومات المطور والدعم المباشر',
       theme_toggle: 'الوضع المظلم / الفاتح',
@@ -2420,7 +2422,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
       notif_test_ok: 'إشعار تجريبي من ItemCheck — الإشعارات والتراكب جاهزان للعمل.'
     },
     en: {
-      app_ver: 'ItemCheck • Version 20.0',
+      app_ver: 'ItemCheck • Version 21.0',
       support_title: 'Support & Contact',
       support_sub: 'Developer Info & Direct Support',
       theme_toggle: 'Dark / Light Mode',
@@ -2755,7 +2757,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
       notif_test_ok: 'Test notification from ItemCheck — Alerts & overlay are ready.'
     },
     ku: {
-      app_ver: 'ItemCheck • وەشانی ٢٠.٠',
+      app_ver: 'ItemCheck • وەشانی ٢١.٠',
       support_title: 'پاڵپشتی و پەیوەندی',
       support_sub: 'زانیاری گەشەپێدەر و پاڵپشتی ڕاستەوخۆ',
       theme_toggle: 'دۆخی تاریک / ڕووناک',
@@ -4685,7 +4687,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
     const fname = storeSlug ? `ItemCheck_${storeSlug}_${today}.json` : `ItemCheck_Backup_${today}.json`;
     const curRole = state.settings.appRole === 'staff' ? 'staff' : 'manager';
     const payload = {
-      app: 'ItemCheck', version: '20.0', packageRole: curRole,
+      app: 'ItemCheck', version: '21.0', packageRole: curRole,
       storeName: state.settings.storeName || '', backupFolder: state.settings.backupFolder || DEFAULT_BACKUP_FOLDER,
       exportedAt: new Date().toISOString(), settings: state.settings, categories: state.cats,
       items: buildExportItemsForRole(curRole)
@@ -4698,7 +4700,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
     const effectiveRole = (state.settings.appRole === 'staff') ? 'staff' : (targetRole === 'staff' ? 'staff' : 'manager');
     const fname = `ItemCheck_Items_${effectiveRole}_${today}.json`;
     const payload = {
-      app: 'ItemCheck', version: '20.0', exportType: 'items_list', packageRole: effectiveRole,
+      app: 'ItemCheck', version: '21.0', exportType: 'items_list', packageRole: effectiveRole,
       storeName: state.settings.storeName || '', exportedAt: new Date().toISOString(),
       categories: state.cats, items: buildExportItemsForRole(effectiveRole)
     };
@@ -4903,13 +4905,13 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   setTimeout(() => {
     const sp = document.getElementById('icSplash');
     const root = document.getElementById('icAppRoot');
+    if (root) root.classList.add('ready');
     if (sp) { sp.classList.add('fade-out'); sp.setAttribute('aria-hidden', 'true'); }
     setTimeout(() => {
       if (sp) sp.style.display = 'none';
-      if (root) root.classList.add('ready');
-      setTimeout(maybeShowStartupAlert, 480);
-    }, 1150);
-  }, 3450);
+      setTimeout(maybeShowStartupAlert, 350);
+    }, 820);
+  }, 2600);
 
 
   /* === [MOD-10.1 START] Hybrid Smart Invoice/Table Importer, Keyword Classifier & Staging Engine === */
@@ -6075,7 +6077,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   document.getElementById('icExpPkgStaffBtn').onclick = () => { expRoleModal.classList.remove('open'); exportItemsPackage('staff'); };
 
   global.ItemCheckApp = {
-    version: '20.0',
+    version: '21.0',
     setTheme, setPalette, applyTextScale, exportJsonBackup, openCameraScanner,
     requestPhoneNotifPermission, requestOverlayPermission, pickBackupFolder
   };

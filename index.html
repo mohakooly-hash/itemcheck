@@ -60,7 +60,7 @@
 
 <style id="icMainStyle">
 /* ============================================================================
-   ITEMCHECK v26.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
+   ITEMCHECK v27.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
    MOD-7.1: Add-Item Form Order -> Item Name First, Barcode Second
    MOD-7.2: Support Window -> Removed 4 Pillars + Interactive Theme-Adaptive Golden Particles
    MOD-7.3: Borderless Enlarged Theme-Adaptive Store Name & Icon
@@ -1280,7 +1280,7 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
     </section>
 
     <footer class="ic-home-footer">
-      <span id="icFooterVersion">ItemCheck • الإصدار 26.0</span>
+      <span id="icFooterVersion">ItemCheck • الإصدار 27.0</span>
       <span>•</span>
       <button type="button" class="ic-footer-link" id="icFooterSupportBtn" data-i18n="support_title">الدعم والتواصل</button>
     </footer>
@@ -1312,30 +1312,31 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
               </div>
               <h2 data-i18n="tab_add">إضافة مادة</h2>
+              <span class="ic-hub-sub" data-i18n="hub_add_sub">يدوي / باركود</span>
             </button>
 
             <button type="button" class="ic-hub-btn" data-item-tab="list">
-              <span class="ic-hub-badge accent" id="icTabListCnt">0</span>
               <div class="ic-hub-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
               </div>
               <h2 data-i18n="tab_list">قائمة المواد</h2>
+              <span class="ic-hub-sub" id="icTabListCnt">0</span>
             </button>
 
             <button type="button" class="ic-hub-btn" data-item-tab="near">
-              <span class="ic-hub-badge" id="icTabNearCnt">0</span>
               <div class="ic-hub-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               </div>
               <h2 data-i18n="tab_near">قريبة النفاذ</h2>
+              <span class="ic-hub-sub" id="icTabNearCnt">0</span>
             </button>
 
             <button type="button" class="ic-hub-btn" data-item-tab="pending">
-              <span class="ic-hub-badge" id="icTabStagingCnt">0</span>
               <div class="ic-hub-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
               </div>
               <h2 data-i18n="tab_pending">المعلقة</h2>
+              <span class="ic-hub-sub" id="icTabStagingCnt">0</span>
             </button>
 
             <button type="button" class="ic-hub-btn" data-item-tab="smart">
@@ -1343,6 +1344,7 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
               </div>
               <h2 data-i18n="tab_smart">الإدراج الذكي</h2>
+              <span class="ic-hub-sub" data-i18n="hub_smart_sub">صور / ملفات</span>
             </button>
           </div>
         </div>
@@ -1535,7 +1537,7 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
           </div>
 
           <div class="ic-count-row">
-            <button type="button" class="ic-btn xs" id="icStageAiKeyBtn" data-i18n="stage_ai_key_btn">مفتاح Gemini</button>
+            <button type="button" class="ic-btn xs" id="icStageAiKeyBtn" data-i18n="stage_ai_key_btn">مفتاح التفعيل</button>
             <button type="button" class="ic-btn xs primary" id="icOpenPendingFromSmartBtn"><span data-i18n="view_pending_btn">عرض المعلقة</span> (<span id="icSmartPendingCnt">0</span>)</button>
           </div>
         </div>
@@ -1652,9 +1654,9 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
           </span>
         </div>
         <div class="ic-field">
-          <label for="icGeminiKeyInput" data-i18n="lbl_gemini_key">مفتاح Gemini API (اختياري لقراءة الصور وPDF والكاميرا)</label>
+          <label for="icGeminiKeyInput" data-i18n="lbl_gemini_key">مفتاح التفعيل (للكشف الذكي عن المنتجات)</label>
           <div class="ic-input-row">
-            <input type="password" class="ic-input" id="icGeminiKeyInput" placeholder="AIza..." autocomplete="off">
+            <input type="password" class="ic-input" id="icGeminiKeyInput" placeholder="••••••••••••" autocomplete="off">
             <button type="button" class="ic-btn primary" id="icSaveGeminiKeyBtn" data-i18n="save">حفظ</button>
           </div>
         </div>
@@ -1907,7 +1909,7 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span data-i18n="quick_backup">نسخة احتياطية سريعة</span>
           </span>
-          <span class="ic-count-pill">ItemCheck v26.0</span>
+          <span class="ic-count-pill">ItemCheck v27.0</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="ic-btn ok" id="icSupExportBtn" data-i18n="export_backup">تصدير نسخة</button>
@@ -2063,17 +2065,17 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
 <!-- [MOD-11.1] Quick Gemini API Key Setup Sheet -->
 <div class="ic-modal-bg center-modal" id="icApiKeyModal" style="z-index:380;" aria-hidden="true">
   <div class="ic-sheet">
-    <h3 data-i18n="ai_modal_title">تفعيل قراءة الصور وPDF بـ Gemini</h3>
+    <h3 data-i18n="ai_modal_title">تفعيل الكشف الذكي للمنتجات</h3>
     <p class="ic-confirm-msg" style="margin-bottom:10px;" data-i18n="ai_modal_desc">
-      لقراءة الفواتير الورقية والصور وPDF بدقة عالية، أدخل مفتاح Gemini API المجاني لمرة واحدة (يُحفظ داخل جهازك فقط):
+      لتفعيل الكشف الذكي للمنتجات من الصور والملفات بدقة عالية، أدخل مفتاح التفعيل الخاص بك لمرة واحدة (يُحفظ داخل جهازك فقط):
     </p>
     <div style="text-align:center; margin-bottom:12px;">
-      <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="ic-btn sm primary" style="width:100%;" data-i18n="ai_get_key_link">الحصول على مفتاح مجاني من Google AI Studio ↗</a>
+      <button type="button" class="ic-btn sm primary" id="icRequestKeyWaBtn" style="width:100%;" data-i18n="ai_get_key_link">الحصول على مفتاح مجاني من المطور ↗</button>
     </div>
     <div class="ic-field" style="margin-bottom:12px;">
-      <label for="icModalGeminiInput" data-i18n="ai_paste_key_lbl">الصق مفتاح Gemini API هنا</label>
+      <label for="icModalGeminiInput" data-i18n="ai_paste_key_lbl">الصق مفتاح التفعيل هنا</label>
       <div class="ic-input-row">
-        <input type="text" class="ic-input" id="icModalGeminiInput" placeholder="AQ.Ab8... / AIza..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="direction:ltr;">
+        <input type="text" class="ic-input" id="icModalGeminiInput" data-i18n-ph="ph_act_key" placeholder="أدخل مفتاح التفعيل..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="direction:ltr;">
         <button type="button" class="ic-btn sm primary" id="icModalGeminiPasteBtn" data-i18n="paste_btn">لصق</button>
         <button type="button" class="ic-btn sm" id="icModalGeminiClearBtn" data-i18n="clear">مسح</button>
       </div>
@@ -2194,6 +2196,10 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
    - MOD-24.6: Smart auto-category selection as user types Item Name in Add Item form
    - MOD-25.1: Warning confirmation before locking in Store Type + permanent lock once items are added to prevent category conflicts
    - MOD-26.1: Fixed missing closing </div> on #icItemsWindow so all sub-windows & onboarding modal sit directly under <body> and respond cleanly
+   - MOD-27.1: Audited all UI phrases & replaced '30 يوم' on Settings card with 'تخصيص وضبط'
+   - MOD-27.2: Renamed Smart Activation UI ('مفتاح التفعيل' / 'تفعيل الكشف الذكي للمنتجات') with WhatsApp developer key request & removed Gemini/Studio mentions
+   - MOD-27.3: Fixed scattered corner badges on the 5 Items square cards to clean centered subtitles
+   - MOD-27.4: Enriched all 20 Store Types with atomic single-concept product categories & rich trilingual keywords
                including numbers, dates, currencies, categories, and all dynamic messages
    ============================================================================ */
 (function(global){
@@ -2219,7 +2225,7 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
   /* === [MOD-7.10 START] Complete Trilingual Dictionary (AR / EN / KU) === */
   const I18N = {
     ar: {
-      app_ver: 'ItemCheck • الإصدار ٢٦.٠',
+      app_ver: 'ItemCheck • الإصدار ٢٧.٠',
       support_title: 'الدعم والتواصل',
       support_sub: 'معلومات المطور والدعم المباشر',
       theme_toggle: 'الوضع المظلم / الفاتح',
@@ -2234,7 +2240,7 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
       stat_total: 'إجمالي المواد',
       stat_near: 'قريبة النفاذ',
       back: 'رجوع',
-      items_sub: 'إضافة • قائمة المواد • قريبة النفاذ',
+      items_sub: 'إدارة المواد والفحص الذكي',
       tab_add: 'إضافة مادة',
       tab_list: 'القائمة',
       tab_near: 'قريبة النفاذ',
@@ -2503,7 +2509,7 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
       stage_clear: 'تفريغ',
       stage_hint: 'المواد هنا معزولة مؤقتاً ولا تُدرج في قائمة المواد إلا بعد إكمال سعر البيع والضغط على «اعتماد».',
       grp_smart_import: 'القراءة الذكية والكلمات المفتاحية',
-      lbl_gemini_key: 'مفتاح Gemini API (اختياري لقراءة الصور وPDF والكاميرا)',
+      lbl_gemini_key: 'مفتاح التفعيل (للكشف الذكي عن المنتجات)',
       lbl_kw_cat: 'الكلمات المفتاحية للتصنيف التلقائي حسب القسم',
       ph_kw_list: 'اكتب الكلمات مفصولة بفاصلة مثل: رز، سكر، زيت...',
       btn_save_kw: 'حفظ كلمات القسم',
@@ -2522,21 +2528,21 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
       warn_stage_del_msg: (n) => `هل تريد إزالة «${n}» من قائمة الاستكمال؟`,
       toast_stage_added: (c) => `تم استخراج ${c} مادة إلى قائمة الاستكمال`,
       toast_stage_none: 'لم يتم العثور على مواد صالحة في الملف أو النص',
-      toast_stage_need_key: 'لقراءة الصور وPDF بدقة عالية، أضف مفتاح Gemini API المجاني في الإعدادات أولاً',
+      toast_stage_need_key: 'يرجى إدخال مفتاح التفعيل أولاً لتشغيل الكشف الذكي عن المنتجات',
       toast_stage_ai_err: 'تعذّر الاتصال بخدمة القراءة الذكية — تحقق من الإنترنت ومفتاح API',
       toast_stage_approved: (n) => `تم اعتماد وإدراج «${n}» في قائمة المواد`,
       toast_stage_bulk_ok: (c) => `تم اعتماد وإدراج ${c} مادة جاهزة في قائمة المواد`,
       toast_stage_no_ready: 'أكمل سعر البيع لمادة واحدة على الأقل قبل الاعتماد الجماعي',
-      toast_key_saved: 'تم حفظ مفتاح Gemini API بنجاح',
-      toast_key_cleared: 'تم مسح مفتاح API',
+      toast_key_saved: 'تم حفظ مفتاح التفعيل بنجاح',
+      toast_key_cleared: 'تم مسح مفتاح التفعيل',
       toast_kw_saved: 'تم حفظ الكلمات المفتاحية للقسم',
       toast_stage_cleared: 'تم تفريغ قائمة الاستكمال',
-      stage_ai_key_btn: 'مفتاح Gemini',
-      stage_ai_key_ok: 'Gemini متصل ✓',
-      ai_modal_title: 'تفعيل قراءة الصور وPDF بـ Gemini',
-      ai_modal_desc: 'لقراءة الفواتير الورقية والصور وPDF بدقة عالية، أدخل مفتاح Gemini API المجاني لمرة واحدة (يُحفظ داخل جهازك فقط):',
-      ai_get_key_link: 'الحصول على مفتاح مجاني من Google AI Studio ↗',
-      ai_paste_key_lbl: 'الصق مفتاح Gemini API هنا',
+      stage_ai_key_btn: 'مفتاح التفعيل',
+      stage_ai_key_ok: 'الكشف الذكي مفعّل ✓',
+      ai_modal_title: 'تفعيل الكشف الذكي للمنتجات',
+      ai_modal_desc: 'لتفعيل الكشف الذكي للمنتجات من الصور والملفات بدقة عالية، أدخل مفتاح التفعيل الخاص بك لمرة واحدة (يُحفظ داخل جهازك فقط):',
+      ai_get_key_link: 'الحصول على مفتاح مجاني من المطور ↗',
+      ai_paste_key_lbl: 'الصق مفتاح التفعيل هنا',
       ai_save_continue: 'حفظ ومتابعة',
       lbl_app_role: 'نسخة التطبيق (الصلاحية)',
       role_manager: 'نسخة المدير',
@@ -2550,7 +2556,7 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
       toast_role_mgr: 'تم التبديل إلى نسخة المدير (كامل الصلاحيات)',
       toast_role_staff: 'تم التبديل إلى نسخة الموظف (إخفاء أسعار الشراء)',
       err_staff_import_mgr: 'نسختك مفعّلة كـ (موظف) — لا يمكن استيراد قائمة المدير لحماية أسعار الشراء. اطلب من المدير تصدير نسخة مخصصة للموظف.',
-      toast_key_invalid_fmt: 'النص الملصق ليس مفتاح API صحيحاً (يجب أن يكون أحرفاً وأرقاماً إنجليزية فقط بدون نصوص عربية)',
+      toast_key_invalid_fmt: 'النص الملصق ليس مفتاح تفعيل صحيحاً (يجب أن يكون أحرفاً وأرقاماً إنجليزية فقط)',
       paste_btn: 'لصق',
       tab_pending: 'المعلقة',
       tab_smart: 'الإدراج الذكي',
@@ -2573,10 +2579,17 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
       store_type_locked_note: 'مقفل — تم إضافة مواد بالفعل ولا يمكن تبديل صنف المتجر لتجنّب تضارب الأصناف.',
       warn_store_type_title: 'تأكيد اختيار صنف المتجر',
       warn_store_type_msg: (n) => `تم اختيار صنف المتجر «${n}». تنبيه مهم: بعد إضافة المواد لن يمكن تبديل صنف المتجر لتجنّب تضارب أصناف المواد. هل تريد الاستمرار؟`,
+      set_card_sub: 'تخصيص وضبط',
+      hub_add_sub: 'يدوي / باركود',
+      hub_smart_sub: 'صور / ملفات',
+      pending_cnt_sub: (n) => `${n} معلقة`,
+      near_cnt_sub: (n) => `${n} قريبة`,
+      ph_act_key: 'أدخل مفتاح التفعيل...',
+      wa_key_req_msg: (sn, st) => `السلام عليكم، أرجو تزويدي بمفتاح التفعيل المجاني لميزة الكشف الذكي للمنتجات في تطبيق ItemCheck.${sn ? ' اسم المتجر: ' + sn + '.' : ''} صنف المتجر: ${st}.`,
       notif_test_ok: 'إشعار تجريبي من ItemCheck — الإشعارات والتراكب جاهزان للعمل.'
     },
     en: {
-      app_ver: 'ItemCheck • Version 26.0',
+      app_ver: 'ItemCheck • Version 27.0',
       support_title: 'Support & Contact',
       support_sub: 'Developer Info & Direct Support',
       theme_toggle: 'Dark / Light Mode',
@@ -2591,7 +2604,7 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
       stat_total: 'Total Items',
       stat_near: 'Near Expiry',
       back: 'Back',
-      items_sub: 'Add • Items List • Near Expiry',
+      items_sub: 'Manage Items & Smart Scan',
       tab_add: 'Add Item',
       tab_list: 'List',
       tab_near: 'Expiring',
@@ -2860,7 +2873,7 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
       stage_clear: 'Clear',
       stage_hint: 'Items here stay isolated until you enter a Selling Price and tap "Approve".',
       grp_smart_import: 'Smart Invoice Reader & Keywords',
-      lbl_gemini_key: 'Gemini API Key (Optional for Camera/Photo/PDF)',
+      lbl_gemini_key: 'Activation Key (For Smart Product Detection)',
       lbl_kw_cat: 'Auto-Classification Keywords by Category',
       ph_kw_list: 'Comma-separated keywords: rice, sugar, oil...',
       btn_save_kw: 'Save Category Keywords',
@@ -2879,21 +2892,21 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
       warn_stage_del_msg: (n) => `Remove "${n}" from the staging list?`,
       toast_stage_added: (c) => `Extracted ${c} items to Staging`,
       toast_stage_none: 'No valid items were found in the file or text',
-      toast_stage_need_key: 'To read photos/PDFs accurately, add your free Gemini API key in Settings first',
+      toast_stage_need_key: 'Please enter your activation key first to enable smart product detection',
       toast_stage_ai_err: 'Smart reader connection failed — check internet and API key',
       toast_stage_approved: (n) => `Approved & added "${n}" to Items`,
       toast_stage_bulk_ok: (c) => `Approved & added ${c} ready items to Items`,
       toast_stage_no_ready: 'Enter a selling price for at least one item first',
-      toast_key_saved: 'Gemini API key saved successfully',
-      toast_key_cleared: 'API key cleared',
+      toast_key_saved: 'Activation key saved successfully',
+      toast_key_cleared: 'Activation key cleared',
       toast_kw_saved: 'Category keywords saved',
       toast_stage_cleared: 'Staging list cleared',
-      stage_ai_key_btn: 'Gemini Key',
-      stage_ai_key_ok: 'Gemini Ready ✓',
-      ai_modal_title: 'Enable Gemini Photo & PDF Reader',
-      ai_modal_desc: 'To accurately read printed receipts, photos, and PDFs, enter your free Gemini API key once (stored only on your device):',
-      ai_get_key_link: 'Get Free Key from Google AI Studio ↗',
-      ai_paste_key_lbl: 'Paste Gemini API Key here',
+      stage_ai_key_btn: 'Activation Key',
+      stage_ai_key_ok: 'Smart Scan Active ✓',
+      ai_modal_title: 'Enable Smart Product Detection',
+      ai_modal_desc: 'To enable smart product detection from photos and files, enter your activation key once (stored only on your device):',
+      ai_get_key_link: 'Get Free Activation Key from Developer ↗',
+      ai_paste_key_lbl: 'Paste Activation Key here',
       ai_save_continue: 'Save & Continue',
       lbl_app_role: 'App Mode (Access Role)',
       role_manager: 'Manager Mode',
@@ -2907,7 +2920,7 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
       toast_role_mgr: 'Switched to Manager Mode (Full Access)',
       toast_role_staff: 'Switched to Employee Mode (Purchase Prices Hidden)',
       err_staff_import_mgr: 'Your app is in Employee Mode — Manager packages cannot be imported to protect purchase prices. Ask the Manager to export an Employee package.',
-      toast_key_invalid_fmt: 'Invalid API key format (must contain only English letters/numbers without extra text)',
+      toast_key_invalid_fmt: 'Invalid activation key format (English letters and numbers only)',
       paste_btn: 'Paste',
       tab_pending: 'Pending',
       tab_smart: 'Smart Import',
@@ -2930,10 +2943,17 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
       store_type_locked_note: 'Locked — Items are already added, so the store type cannot be changed to avoid category conflicts.',
       warn_store_type_title: 'Confirm Store Type',
       warn_store_type_msg: (n) => `You selected "${n}". Important: Once items are added, the store type cannot be changed to prevent category conflicts. Continue?`,
+      set_card_sub: 'Customize',
+      hub_add_sub: 'Manual / Scan',
+      hub_smart_sub: 'Photos / Files',
+      pending_cnt_sub: (n) => `${n} pending`,
+      near_cnt_sub: (n) => `${n} expiring`,
+      ph_act_key: 'Enter activation key...',
+      wa_key_req_msg: (sn, st) => `Hello, please send me a free activation key for Smart Product Detection in ItemCheck.${sn ? ' Store: ' + sn + '.' : ''} Category: ${st}.`,
       notif_test_ok: 'Test notification from ItemCheck — Alerts & overlay are ready.'
     },
     ku: {
-      app_ver: 'ItemCheck • وەشانی ٢٦.٠',
+      app_ver: 'ItemCheck • وەشانی ٢٧.٠',
       support_title: 'پاڵپشتی و پەیوەندی',
       support_sub: 'زانیاری گەشەپێدەر و پاڵپشتی ڕاستەوخۆ',
       theme_toggle: 'دۆخی تاریک / ڕووناک',
@@ -2948,7 +2968,7 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
       stat_total: 'کۆی کاڵاکان',
       stat_near: 'نزیک لە بەسەرچوون',
       back: 'گەڕانەوە',
-      items_sub: 'زیادکردن • لیستی کاڵاکان • نزیک لە بەسەرچوون',
+      items_sub: 'بەڕێوەبردنی کاڵا و پشکنینی زیرەک',
       tab_add: 'زیادکردنی کاڵا',
       tab_list: 'لیست',
       tab_near: 'نزیک بەسەرچوون',
@@ -3217,7 +3237,7 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
       stage_clear: 'بەتاڵکردن',
       stage_hint: 'کاڵاکانی ئێرە جیاکراونەتەوە و ناچنە ناو لیستی کاڵاکان تا نرخی فرۆشتن تەواو نەکەیت و «پەسەندکردن» دانەگریت.',
       grp_smart_import: 'خوێندنەوەی زیرەکی پسووڵە و وشە کلیلییەکان',
-      lbl_gemini_key: 'کلیلی Gemini API (ئارەزوومەندانە بۆ کامێرا و وێنە و PDF)',
+      lbl_gemini_key: 'کلیلی چالاککردن (بۆ دۆزینەوەی زیرەکی کاڵاکان)',
       lbl_kw_cat: 'وشە کلیلییەکان بۆ پۆلێنکردنی خۆکار بەپێی بەش',
       ph_kw_list: 'وشەکان بە کۆما جیا بکەرەوە وەک: برنج، شەکر، ڕۆن...',
       btn_save_kw: 'پاشەکەوتی وشەکانی بەش',
@@ -3236,21 +3256,21 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
       warn_stage_del_msg: (n) => `ئایا دەتەوێت «${n}» لە لیستی تەواوکردن لاببەیت؟`,
       toast_stage_added: (c) => `${c} کاڵا دەرهێنرا بۆ لیستی تەواوکردن`,
       toast_stage_none: 'هیچ کاڵایەکی دروست لە فایل یان دەقەکەدا نەدۆزرایەوە',
-      toast_stage_need_key: 'بۆ خوێندنەوەی وێنە و PDF بە وردی، سەرەتا کلیلی بێبەرامبەری Gemini API لە ڕێکخستنەکان دابنێ',
+      toast_stage_need_key: 'تکایە سەرەتا کلیلی چالاککردن بنووسە بۆ دۆزینەوەی زیرەکی کاڵاکان',
       toast_stage_ai_err: 'پەیوەندی بە خزمەتگوزاری زیرەک سەرکەوتوو نەبوو — دڵنیابە لە ئینتەرنێت و کلیلی API',
       toast_stage_approved: (n) => `«${n}» پەسەندکرا و خرایە ناو لیستی کاڵاکان`,
       toast_stage_bulk_ok: (c) => `${c} کاڵای ئامادە پەسەندکران و خرانە ناو لیستی کاڵاکان`,
       toast_stage_no_ready: 'سەرەتا نرخی فرۆشتن بۆ لایەنی کەم کاڵایەک بنووسە',
-      toast_key_saved: 'کلیلی Gemini API بە سەرکەوتوویی پاشەکەوتکرا',
-      toast_key_cleared: 'کلیلی API سڕایەوە',
+      toast_key_saved: 'کلیلی چالاککردن بە سەرکەوتوویی پاشەکەوتکرا',
+      toast_key_cleared: 'کلیلی چالاککردن سڕایەوە',
       toast_kw_saved: 'وشە کلیلییەکانی بەش پاشەکەوتکران',
       toast_stage_cleared: 'لیستی تەواوکردن بەتاڵکرا',
-      stage_ai_key_btn: 'کلیلی Gemini',
-      stage_ai_key_ok: 'Gemini چالاکە ✓',
-      ai_modal_title: 'چالاککردنی خوێندنەوەی وێنە و PDF بە Gemini',
-      ai_modal_desc: 'بۆ خوێندنەوەی پسووڵەی کاغەزی و وێنە و PDF بە وردی، کلیلی بێبەرامبەری Gemini API بۆ یەکجار بنووسە (تەنها لە مۆبایلەکەتدا پاشەکەوت دەکرێت):',
-      ai_get_key_link: 'وەرگرتنی کلیلی بێبەرامبەر لە Google AI Studio ↗',
-      ai_paste_key_lbl: 'کلیلی Gemini API لێرە دابنێ',
+      stage_ai_key_btn: 'کلیلی چالاککردن',
+      stage_ai_key_ok: 'چالاککراوە ✓',
+      ai_modal_title: 'چالاککردنی دۆزینەوەی زیرەکی کاڵاکان',
+      ai_modal_desc: 'بۆ چالاککردنی دۆزینەوەی زیرەکی کاڵاکان لە وێنە و فایلەکان، کلیلی چالاککردن بنووسە (تەنها لە ئامێرەکەتدا پاشەکەوت دەکرێت):',
+      ai_get_key_link: 'وەرگرتنی کلیلی بێبەرامبەر لە گەشەپێدەر ↗',
+      ai_paste_key_lbl: 'کلیلی چالاککردن لێرە دابنێ',
       ai_save_continue: 'پاشەکەوت و بەردەوامبوون',
       lbl_app_role: 'وەشانی بەرنامە (دەسەڵات)',
       role_manager: 'وەشانی بەڕێوەبەر',
@@ -3264,7 +3284,7 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
       toast_role_mgr: 'گۆڕدرا بۆ وەشانی بەڕێوەبەر (دەسەڵاتی تەواو)',
       toast_role_staff: 'گۆڕدرا بۆ وەشانی کارمەند (شاردنەوەی نرخی کڕین)',
       err_staff_import_mgr: 'بەرنامەکەت لە دۆخی (کارمەند)دایە — ناتوانرێت پاکێجی بەڕێوەبەر هاوردە بکرێت بۆ پاراستنی نرخی کڕین. داوای پاکێجی کارمەند لە بەڕێوەبەر بکە.',
-      toast_key_invalid_fmt: 'ئەم دەقە کلیلی دروستی API نییە (تەنها پیت و ژمارەی ئینگلیزی قبووڵ دەکرێت)',
+      toast_key_invalid_fmt: 'ئەم دەقە کلیلی چالاککردنی دروست نییە (تەنها پیت و ژمارەی ئینگلیزی)',
       paste_btn: 'لکاندن',
       tab_pending: 'هەڵواسراوەکان',
       tab_smart: 'تێخستنی زیرەک',
@@ -3287,6 +3307,13 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
       store_type_locked_note: 'قفڵکراوە — کاڵا زیادکراوە و ناتوانرێت جۆری فرۆشگا بگۆڕدرێت بۆ ڕێگری لە تێکچوونی بەشەکان.',
       warn_store_type_title: 'دڵنیاکردنەوەی جۆری فرۆشگا',
       warn_store_type_msg: (n) => `جۆری فرۆشگای «${n}» هەڵبژێردرا. ئاگاداری گرنگ: دوای زیادکردنی کاڵاکان ناتوانرێت جۆری فرۆشگا بگۆڕدرێت بۆ ڕێگری لە تێکچوونی بەشەکان. بەردەوام دەبیت؟`,
+      set_card_sub: 'دەستکاری و ڕێکخستن',
+      hub_add_sub: 'دەستی / بارکۆد',
+      hub_smart_sub: 'وێنە / فایل',
+      pending_cnt_sub: (n) => `${n} هەڵواسراو`,
+      near_cnt_sub: (n) => `${n} نزیک`,
+      ph_act_key: 'کلیلی چالاککردن بنووسە...',
+      wa_key_req_msg: (sn, st) => `سڵاو، تکایە کلیلی چالاککردنی بێبەرامبەرم بۆ بنێرن بۆ دۆزینەوەی زیرەکی کاڵاکان لە بەرنامەی ItemCheck.${sn ? ' ناوی فرۆشگا: ' + sn + '.' : ''} جۆری فرۆشگا: ${st}.`,
       notif_test_ok: 'ئاگادارکردنەوەی تاقیکاری لە ItemCheck — ئاگادارکردنەوە و سەرشاشە ئامادەن.'
     }
   };
@@ -3338,99 +3365,166 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
   function getStoreTypeObj(id) { return STORE_TYPES.find(s => s.id === id) || STORE_TYPES[0]; }
 
   const STORE_CATEGORY_PRESETS = {
+    general: [
+      { id: 'cat_food',     ar: 'مواد غذائية',    en: 'Groceries',       ku: 'خواردەمەنی',    color: '#35A86E', kw: 'رز، تمن، برنج، زيت، ڕۆن، سكر، شەکر، طحين، معكرونة، شاي، چا، قهوة، بسكويت، شوكولاتة، شيبس، معجون، تونة، عدس، فاصوليا، ملح، بهارات، عسل، مربى، rice, oil, sugar, tea, coffee, flour, pasta, biscuit, chocolate' },
+      { id: 'cat_drinks',   ar: 'مشروبات',        en: 'Beverages',       ku: 'خواردنەوە',     color: '#3A94C4', kw: 'ماء، مياه، ئاو، عصير، شەربەت، بيبسي، كولا، سفن، ميرندا، راني، ريدبول، طاقة، مشروب، water, juice, pepsi, cola, soda, energy' },
+      { id: 'cat_dairy',    ar: 'ألبان',          en: 'Dairy',           ku: 'شیرەمەنی',      color: '#5E85D1', kw: 'حليب، شیر، جبن، جبنة، پەنیر، قشطة، قيمر، زبدة، لبن، روب، زبادي، milk, cheese, butter, yogurt' },
+      { id: 'cat_frozen',   ar: 'مجمدات',         en: 'Frozen Foods',    ku: 'بەستووەکان',    color: '#3E8BB5', kw: 'دجاج، لحم، برغر، ناغت، ستربس، آيس كريم، موطا، مجمد، بطاطا مجمدة، chicken, frozen, nuggets, ice cream' },
+      { id: 'cat_clean',    ar: 'منظفات',         en: 'Cleaning',        ku: 'پاککەرەوە',     color: '#36A398', kw: 'مسحوق، تايد، أريال، برسيل، صابون، سابوون، سائل جلي، زاهي، كلور، قاصر، ديتول، معطر، مناديل، كلينكس، أكياس، اسفنج، detergent, soap, bleach, tissue' },
+      { id: 'cat_care',     ar: 'عناية شخصية',    en: 'Personal Care',   ku: 'چاودێری کەسی',  color: '#D49438', kw: 'شامبو، بلسم، معجون أسنان، فرشاة، مزيل عرق، عطر، بۆن، كريم، لوشن، حفاضات، بامبرز، شفرات، حلاقة، shampoo, toothpaste, perfume, cream, diapers' }
+    ],
+    grocery: [
+      { id: 'cat_gr_grain', ar: 'حبوب وبقوليات',  en: 'Grains & Pulses', ku: 'دانەوێڵە',      color: '#D49438', kw: 'رز، تمن، برنج، عدس، حمص، فاصوليا، ماش، برغل، سميد، طحين، شعيرية، rice, lentil, chickpea, beans, flour' },
+      { id: 'cat_gr_oil',   ar: 'زيوت وسمن',      en: 'Oils & Ghee',     ku: 'ڕۆن و کەرە',    color: '#C28B38', kw: 'زيت، زيت زيتون، زيت ذرة، سمن، دهن، راشي، طحينية، oil, olive oil, ghee' },
+      { id: 'cat_gr_can',   ar: 'معلبات',         en: 'Canned Goods',    ku: 'قوتووکراو',     color: '#CE5353', kw: 'تونة، معجون طماطم، ذرة، فطر، زيتون، مربى، عسل، فول، حمص معلب، tuna, tomato paste, olives, honey, jam' },
+      { id: 'cat_gr_dairy', ar: 'ألبان',          en: 'Dairy',           ku: 'شیرەمەنی',      color: '#5E85D1', kw: 'حليب، لبن، زبادي، روب، جبن، جبنة، قشطة، قيمر، زبدة، لبنة، milk, yogurt, cheese, butter' },
+      { id: 'cat_gr_froz',  ar: 'مجمدات',         en: 'Frozen Foods',    ku: 'بەستووەکان',    color: '#3E8BB5', kw: 'دجاج مجمد، برغر، ناغت، ستربس، سمك مجمد، خضار مجمدة، آيس كريم، frozen, nuggets, burger' },
+      { id: 'cat_gr_snk',   ar: 'مقرمشات وحلويات', en: 'Snacks & Sweets', ku: 'چپس و شیرینی', color: '#CE7B46', kw: 'شيبس، ليز، بسكويت، ويفر، شوكولاتة، نستلة، كاكاو، علكة، حلوى، مكسرات، chips, biscuit, chocolate, candy, nuts' },
+      { id: 'cat_gr_bev',   ar: 'مشروبات',        en: 'Beverages',       ku: 'خواردنەوە',     color: '#3A94C4', kw: 'ماء، بيبسي، كولا، سفن، ميرندا، عصير، شاي، قهوة، نسكافيه، مشروب طاقة، water, pepsi, juice, tea, coffee' },
+      { id: 'cat_gr_cln',   ar: 'منظفات',         en: 'Cleaning',        ku: 'پاککەرەوە',     color: '#36A398', kw: 'تايد، أريال، زاهي، صابون، كلور، ديتول، معطر جو، كلينكس، مناديل، أكياس قمامة، detergent, soap, bleach, tissue' }
+    ],
     pharmacy: [
-      { id: 'cat_ph_meds', ar: 'أدوية وعلاجات', en: 'Medications', ku: 'دەرمان', color: '#35A86E', kw: 'حبوب، كبسول، شراب، مضاد، مسكن، بنادول، براسيتامول، أموكسيسيلين، قطرة، مرهم، tablet, syrup, capsule, antibiotic, painkiller' },
-      { id: 'cat_ph_vit',  ar: 'فيتامينات ومكملات', en: 'Vitamins & Supplements', ku: 'ڤیتامین و تەواوکەر', color: '#D49438', kw: 'فيتامين، أوميغا، زنك، كالسيوم، حديد، مكمل، بروتين، vitamin, omega, zinc, calcium, supplement' },
-      { id: 'cat_ph_skin', ar: 'عناية بالبشرة والشعر', en: 'Skincare & Hair', ku: 'چاودێری پێست و قژ', color: '#36A398', kw: 'كريم، غسول، واقي شمس، سيروم، مرطب، شامبو طبي، لوشن، cream, cleanser, sunscreen, serum, lotion' },
-      { id: 'cat_ph_medeq',ar: 'مستلزمات طبية', en: 'Medical Supplies', ku: 'پێداویستی پزیشکی', color: '#3A94C4', kw: 'شاش، لاصق، كمامة، قفازات، حقنة، جهاز ضغط، سكري، ميزان، bandage, mask, syringe, thermometer' },
-      { id: 'cat_ph_baby', ar: 'أطفال وحليب', en: 'Baby & Formula', ku: 'منداڵان و شیر', color: '#5E85D1', kw: 'حليب أطفال، نان، سيميلاك، حفاضات، بامبرز، رضاعة، لهاية، formula, diapers, baby' }
+      { id: 'cat_ph_meds',  ar: 'أدوية',          en: 'Medications',     ku: 'دەرمان',        color: '#35A86E', kw: 'حبوب، كبسول، شراب، مضاد حيوي، مسكن، بنادول، براسيتامول، أموكسيسيلين، قطرة، مرهم، تحاميل، إبرة، tablet, syrup, capsule, antibiotic, painkiller' },
+      { id: 'cat_ph_vit',   ar: 'فيتامينات',      en: 'Vitamins',        ku: 'ڤیتامین',       color: '#D49438', kw: 'فيتامين، زنك، كالسيوم، حديد، مغنيسيوم، د3، فيتامين سي، vitamin, zinc, calcium, iron, d3' },
+      { id: 'cat_ph_supp',  ar: 'مكملات غذائية',  en: 'Supplements',     ku: 'تەواوکەری خۆراکی', color: '#C28B38', kw: 'أوميغا، مكمل، بروتين، كرياتين، كولاجين، أعشاب، omega, supplement, protein, collagen' },
+      { id: 'cat_ph_skin',  ar: 'عناية بالبشرة',  en: 'Skincare',        ku: 'چاودێری پێست',  color: '#36A398', kw: 'كريم، غسول، واقي شمس، سيروم، مرطب، لوشن، مقشر، cream, cleanser, sunscreen, serum, lotion' },
+      { id: 'cat_ph_hair',  ar: 'عناية بالشعر',   en: 'Hair Care',       ku: 'چاودێری قژ',    color: '#5B7EC2', kw: 'شامبو طبي، بلسم، زيت شعر، بخاخ شعر، أمبولات، تساقط، shampoo, conditioner, hair oil' },
+      { id: 'cat_ph_medeq', ar: 'مستلزمات طبية',  en: 'Medical Supplies',ku: 'پێداویستی پزیشکی', color: '#3A94C4', kw: 'شاش، لاصق جروح، كمامة، قفازات، حقنة، جهاز ضغط، جهاز سكري، ميزان حرارة، bandage, mask, syringe, thermometer' },
+      { id: 'cat_ph_milk',  ar: 'حليب أطفال',     en: 'Baby Formula',    ku: 'شیری منداڵ',    color: '#5E85D1', kw: 'حليب أطفال، نان، سيميلاك، بليميل، أبتاميل، نيدو، formula, nan, similac, aptamil' },
+      { id: 'cat_ph_diap',  ar: 'حفاضات',         en: 'Diapers',         ku: 'دایبی',         color: '#CE7B46', kw: 'حفاضات، بامبرز، مولفيكس، هجيز، مناديل مبللة، diapers, pampers, wipes' }
     ],
     restaurant: [
-      { id: 'cat_rs_sand', ar: 'ساندويتش وبرجر', en: 'Sandwiches & Burgers', ku: 'ساندویچ و بەرگر', color: '#D49438', kw: 'برجر، ساندويتش، شاورما، زنجر، تويستر، فاهيتا، صاج، فلافل، كرسبي، burger, sandwich, shawarma, zinger, twister' },
-      { id: 'cat_rs_main', ar: 'وجبات رئيسية ومشاوي', en: 'Main Dishes & Grill', ku: 'خواردنی سەرەکی و برژاو', color: '#CE5353', kw: 'تكة، كباب، قوزي، مندي، برياني، دجاج، سمك، بيتزا، باستا، معكرونة، ستيك، pizza, pasta, kebab, grill, rice' },
-      { id: 'cat_rs_app',  ar: 'مقبلات وسلطات', en: 'Appetizers & Salads', ku: 'خواردەمەنی پێشەکی و زەڵاتە', color: '#35A86E', kw: 'سلطة، حمص، متبل، تبولة، فنكر، بطاطا، شوربة، سوب، ثومية، salad, fries, soup, hummus' },
-      { id: 'cat_rs_bev',  ar: 'مشروبات وعصائر', en: 'Drinks & Juices', ku: 'خواردنەوە و شەربەت', color: '#3A94C4', kw: 'بيبسي، كولا، سفن، عصير، موهيتو، لبن، ماء، قهوة، شاي، نسكافيه، لاتيه، pepsi, juice, mojito, coffee, tea, water' },
-      { id: 'cat_rs_swt',  ar: 'حلويات', en: 'Desserts', ku: 'شیرینی', color: '#CE7B46', kw: 'كيك، كنافة، بقلاوة، وافل، كريب، آيس كريم، موطا، تشيز كيك، cake, crepe, waffle, dessert' }
+      { id: 'cat_rs_brg',   ar: 'برجر',           en: 'Burgers',         ku: 'بەرگر',         color: '#D49438', kw: 'برجر، بوليفارد برجر، ماشروم برجر، مكسيكان برجر، شاورما برجر، كلاسيك برجر، جيز برجر، جكن برجر، سموك جكن، تشيز برجر، burger, cheeseburger' },
+      { id: 'cat_rs_snd',   ar: 'ساندويتش',       en: 'Sandwiches',      ku: 'ساندویچ',       color: '#CE7B46', kw: 'ساندويتش، تويستر، زنجر، فاهيتا، فيلي، هوت دوغ، ساب، كلوب، sandwich, twister, zinger, fajita' },
+      { id: 'cat_rs_shw',   ar: 'شاورما',         en: 'Shawarma',        ku: 'شاورمە',        color: '#C28B38', kw: 'شاورما، صاج، شاورما لحم، شاورما دجاج، عربي، قص، shawarma, saj' },
+      { id: 'cat_rs_piz',   ar: 'بيتزا',          en: 'Pizza',           ku: 'پیتزا',         color: '#CE5353', kw: 'بيتزا، مارغريتا، بيبروني، خضار، دجاج، رانش، pizza, pepperoni, margherita' },
+      { id: 'cat_rs_grl',   ar: 'مشاوي',          en: 'Grills',          ku: 'برژاو',         color: '#B83B3B', kw: 'كباب، تكة، معلاق، أضلاع، دجاج مشوي، مسكوف، سمك مشوي، شيش طاووق، kebab, grill, tikka' },
+      { id: 'cat_rs_main',  ar: 'وجبات رئيسية',   en: 'Main Meals',      ku: 'خواردنی سەرەکی', color: '#35A86E', kw: 'قوزي، مندي، برياني، دولمة، تشريب، مقلوبة، ستيك، باستا، معكرونة، رز، biryani, mandi, pasta, steak' },
+      { id: 'cat_rs_app',   ar: 'مقبلات',         en: 'Appetizers',      ku: 'موقەبیلات',     color: '#36A398', kw: 'فنكر، بطاطا، حمص، متبل، تبولة، بابا غنوج، كبة، سمبوسك، شوربة، سلطة، fries, hummus, salad, soup' },
+      { id: 'cat_rs_cold',  ar: 'مشروبات باردة',  en: 'Cold Drinks',     ku: 'خواردنەوەی سارد', color: '#3A94C4', kw: 'بيبسي، كولا، سفن، ميرندا، عصير، موهيتو، ميلك شيك، آيس كوفي، ماء، لبن، pepsi, juice, mojito, milkshake' },
+      { id: 'cat_rs_hot',   ar: 'مشروبات ساخنة',  en: 'Hot Drinks',      ku: 'خواردنەوەی گەرم', color: '#708094', kw: 'قهوة، اسبريسو، لاتيه، كابتشينو، نسكافيه، شاي، هوت شوكلت، coffee, espresso, latte, tea' },
+      { id: 'cat_rs_swt',   ar: 'حلويات',         en: 'Desserts',        ku: 'شیرینی',        color: '#5E85D1', kw: 'كيك، تشيز كيك، وافل، كريب، بان كيك، كنافة، آيس كريم، cake, waffle, crepe, dessert' }
     ],
     bakery: [
-      { id: 'cat_bk_bread', ar: 'خبز ومعجنات', en: 'Bread & Pastries', ku: 'نان و هەویرەمەنی', color: '#D49438', kw: 'خبز، صمون، توست، كرواسون، فطيرة، بيتزا، مناقيش، bread, croissant, pastry' },
-      { id: 'cat_bk_cakes', ar: 'كيك وتورتات', en: 'Cakes & Tortes', ku: 'کێک', color: '#CE7B46', kw: 'كيك، تورتة، كب كيك، تشيز كيك، ميل فوي، cake, cupcake, torte' },
-      { id: 'cat_bk_sweets',ar: 'حلويات شرقية وغربية', en: 'Sweets & Cookies', ku: 'شیرینی و بسکیت', color: '#CE5353', kw: 'بقلاوة، كنافة، معمول، بسكويت، كوكيز، دونات، شوكولاتة، baklava, cookies, donut' }
+      { id: 'cat_bk_bread', ar: 'خبز',            en: 'Bread',           ku: 'نان',           color: '#D49438', kw: 'خبز، خبز عربي، خبز شعير، توست، خبز فرنسي، bread, toast' },
+      { id: 'cat_bk_sam',   ar: 'صمون',           en: 'Samoon & Rolls',  ku: 'سەموون',        color: '#C28B38', kw: 'صمون، صمون حجري، صمون كهربائي، برجر بان، samoon, bun, roll' },
+      { id: 'cat_bk_past',  ar: 'معجنات',         en: 'Pastries',        ku: 'هەویرەمەنی',    color: '#CE7B46', kw: 'كرواسون، فطيرة، مناقيش، لحم بعجين، بيتزا، سميت، croissant, pastry, pie' },
+      { id: 'cat_bk_cake',  ar: 'كيك',            en: 'Cakes',           ku: 'کێک',           color: '#5E85D1', kw: 'كيك، تورتة، كب كيك، تشيز كيك، سويسرول، cake, cupcake, torte' },
+      { id: 'cat_bk_swt',   ar: 'حلويات شرقية',   en: 'Eastern Sweets',  ku: 'شیرینی ڕۆژهەڵاتی', color: '#CE5353', kw: 'بقلاوة، كنافة، زنود الست، دهينة، زلابية، معمول، كليجة، baklava, kunafa, maamoul' },
+      { id: 'cat_bk_cook',  ar: 'بسكويت وكوكيز',  en: 'Cookies',         ku: 'بسکیت',         color: '#35A86E', kw: 'بسكويت، كوكيز، بيتي فور، شابورة، دونات، cookies, donut, petit four' }
     ],
     butcher: [
-      { id: 'cat_bt_meat', ar: 'لحوم حمراء', en: 'Fresh Meat', ku: 'گۆشتی سوور', color: '#CE5353', kw: 'لحم، غنم، عجل، مفروم، شرحات، كفتة، كباب، معلاق، lamb, beef, minced, steak' },
-      { id: 'cat_bt_poul', ar: 'دواجن وأسماك', en: 'Poultry & Fish', ku: 'مریشک و ماسی', color: '#D49438', kw: 'دجاج، صدر، فخذ، أجنحة، سمك، روبيان، فيليه، chicken, breast, fish, shrimp' },
-      { id: 'cat_bt_froz', ar: 'مجمدات ومصنعات', en: 'Frozen Foods', ku: 'بەستووەکان', color: '#3A94C4', kw: 'برغر، ناغت، ستربس، نقانق، صوصج، بسطرمة، بطاطا مجمدة، burger, nuggets, sausage, frozen' }
+      { id: 'cat_bt_lamb',  ar: 'لحم غنم',        en: 'Lamb Meat',       ku: 'گۆشتی بەرخ',    color: '#CE5353', kw: 'غنم، خروف، ضلع، فخذ غنم، زند، مفروم غنم، معلاق، lamb, mutton' },
+      { id: 'cat_bt_beef',  ar: 'لحم عجل',        en: 'Beef',            ku: 'گۆشتی گوێرەکە', color: '#B83B3B', kw: 'عجل، بقر، ستيك، شرحات، فيليه، مفروم عجل، beef, veal, steak' },
+      { id: 'cat_bt_poul',  ar: 'دواجن',          en: 'Poultry',         ku: 'پەلەوەر',       color: '#D49438', kw: 'دجاج، صدر دجاج، أفخاذ، أجنحة، شيش، chicken, breast, wings' },
+      { id: 'cat_bt_fish',  ar: 'أسماك',          en: 'Seafood & Fish',  ku: 'ماسی',          color: '#3A94C4', kw: 'سمك، كارب، زبيدي، سلمون، روبيان، فيليه سمك، fish, salmon, shrimp' },
+      { id: 'cat_bt_froz',  ar: 'مجمدات',         en: 'Frozen',          ku: 'بەستووەکان',    color: '#5E85D1', kw: 'برغر، ناغت، ستربس، صوصج، نقانق، بسطرمة، كفتة مجمدة، burger, nuggets, sausage, frozen' }
     ],
     electronics: [
-      { id: 'cat_el_phone', ar: 'هواتف ذكية وأجهزة لوحية', en: 'Smartphones & Tablets', ku: 'مۆبایل و تابلێت', color: '#5E85D1', kw: 'ايفون، سامسونج، شاومي، هواوي، ايباد، تابلت، هاتف، موبايل، iphone, samsung, xiaomi, ipad, phone' },
-      { id: 'cat_el_acc',   ar: 'إكسسوارات وشواحن', en: 'Chargers & Accessories', ku: 'بارگاویکەر و ئێکسسوارات', color: '#35A86E', kw: 'شاحن، كيبل، كابل، سلك، باور بانك، كفر، جراب، لاصق شاشة، سماعة، charger, cable, powerbank, case, earbuds' },
-      { id: 'cat_el_pc',    ar: 'حواسيب وشبكات', en: 'Computers & Networking', ku: 'کۆمپیوتەر و تۆڕ', color: '#3A94C4', kw: 'لابتوب، ماوس، كيبورد، راوتر، فلاش، هارد، شاشة، طابعة، laptop, mouse, keyboard, router, ssd, printer' }
+      { id: 'cat_el_phn',   ar: 'هواتف ذكية',     en: 'Smartphones',     ku: 'مۆبایل',        color: '#5E85D1', kw: 'ايفون، سامسونج، شاومي، هواوي، أوبو، ريلمي، هاتف، موبايل، iphone, samsung, xiaomi, phone' },
+      { id: 'cat_el_tab',   ar: 'أجهزة لوحية',    en: 'Tablets',         ku: 'تابلێت',        color: '#3A94C4', kw: 'ايباد، تابلت، تاب، لوحي، ipad, tablet, tab' },
+      { id: 'cat_el_chg',   ar: 'شواحن',          en: 'Chargers',        ku: 'بارگاویکەر',    color: '#35A86E', kw: 'شاحن، راس شاحن، شاحن سريع، شاحن سيارة، شاحن لاسلكي، charger, adapter, fast charge' },
+      { id: 'cat_el_cbl',   ar: 'كابلات',         en: 'Cables',          ku: 'کێبڵ',          color: '#36A398', kw: 'كيبل، كابل، سلك شحن، تايب سي، لايتننغ، أوتوجي، cable, usb, type-c, lightning' },
+      { id: 'cat_el_aud',   ar: 'سماعات',         en: 'Audio',           ku: 'هێدفۆن',        color: '#D49438', kw: 'سماعة، ايربودز، هيدفون، بلوتوث، سبيكر، مايك، earbuds, airpods, headphone, speaker' },
+      { id: 'cat_el_pwr',   ar: 'باور بانك',      en: 'Power Banks',     ku: 'پاوەر بانک',    color: '#CE7B46', kw: 'باور بانك، شاحن متنقل، بطارية متنقلة، power bank, powerbank' },
+      { id: 'cat_el_acc',   ar: 'أغطية وحماية',   en: 'Cases & Guards',  ku: 'کەڤەر و پارێزەر', color: '#708094', kw: 'كفر، جراب، حافظة، لاصق شاشة، زجاج حماية، حامل، case, cover, screen protector' },
+      { id: 'cat_el_pc',    ar: 'حواسيب',         en: 'Computers',       ku: 'کۆمپیوتەر',     color: '#3E8BB5', kw: 'لابتوب، حاسوب، ماوس، كيبورد، فلاش، هارد، اس اس دي، شاشة، طابعة، laptop, mouse, keyboard, ssd, printer' },
+      { id: 'cat_el_net',   ar: 'شبكات',          en: 'Networking',      ku: 'تۆڕ و ڕاوتەر',  color: '#5B7EC2', kw: 'راوتر، مودم، نانو، سويتش، مقوي شبكة، router, modem, wifi, switch' }
     ],
     electrical: [
-      { id: 'cat_ec_light', ar: 'إنارة ومصابيح', en: 'Lighting & Bulbs', ku: 'ڕووناکی و گڵۆپ', color: '#D49438', kw: 'لمبة، مصباح، ليد، سبوت، بروجكتر، ثريا، نيون، bulb, led, spotlight, lamp' },
-      { id: 'cat_ec_wire',  ar: 'أسلاك وقواطع وبلكات', en: 'Wires, Breakers & Switches', ku: 'وایەر و سویچ و بریکەر', color: '#3A94C4', kw: 'سلك، كيبل، قاطع، جوزة، سويتش، بلك، نقطة، محول، فيشة، wire, breaker, switch, socket, adapter' },
-      { id: 'cat_ec_appl',  ar: 'أجهزة كهربائية', en: 'Appliances', ku: 'ئامێرە کارەباییەکان', color: '#35A86E', kw: 'مروحة، سخان، مكواة، خلاط، غسالة، ثلاجة، مكنسة، مدفأة، fan, heater, iron, blender' }
+      { id: 'cat_ec_led',   ar: 'مصابيح وإنارة',  en: 'Lighting',        ku: 'ڕووناکی',       color: '#D49438', kw: 'لمبة، مصباح، ليد، سبوت، بروجكتر، نيون، شريط ليد، bulb, led, spotlight, lamp' },
+      { id: 'cat_ec_wire',  ar: 'أسلاك كهربائية', en: 'Electrical Wires',ku: 'وایەر',         color: '#3A94C4', kw: 'سلك، كيبل، واير، ملم، لفة سلك، wire, cable' },
+      { id: 'cat_ec_brk',   ar: 'قواطع ومفاتيح',  en: 'Breakers & Switches', ku: 'سویچ و بریکەر', color: '#CE5353', kw: 'قاطع، جوزة، سويتش، بلك، نقطة، توصيلة، مشترك، breaker, switch, socket' },
+      { id: 'cat_ec_app',   ar: 'أجهزة منزلية',   en: 'Appliances',      ku: 'ئامێری کارەبایی', color: '#35A86E', kw: 'مروحة، سخان، مكواة، خلاط، غسالة، ثلاجة، مكنسة، مدفأة، مكيف، fan, heater, iron, blender' },
+      { id: 'cat_ec_pwr',   ar: 'محولات وبطاريات', en: 'Inverters & Batteries', ku: 'ئینڤێرتەر و پاتری', color: '#5E85D1', kw: 'محول، عاكس، يو بي اس، بطارية، طاقة شمسية، inverter, ups, battery, solar' }
     ],
     shopping: [
-      { id: 'cat_sh_men',  ar: 'ملابس رجالية', en: 'Men Clothing', ku: 'جلوبەرگی پیاوان', color: '#5E85D1', kw: 'قميص، بنطلون، جينز، تيشيرت، جاكيت، بدلة، سترة، shirt, jeans, jacket, tshirt' },
-      { id: 'cat_sh_wom',  ar: 'ملابس نسائية', en: 'Women Clothing', ku: 'جلوبەرگی خانمان', color: '#CE7B46', kw: 'فستان، عباية، بلوزة، تنورة، حجاب، شال، بدلة نسائية، dress, blouse, skirt, abaya' },
-      { id: 'cat_sh_kid',  ar: 'ملابس أطفال', en: 'Kids Clothing', ku: 'جلوبەرگی منداڵان', color: '#35A86E', kw: 'أطفال، ولادي، بناتي، بجامة، طقم، رضيع، kids, baby, pajama' },
-      { id: 'cat_sh_acc',  ar: 'إكسسوارات وساعات', en: 'Accessories & Watches', ku: 'ئێکسسوارات و کاتژمێر', color: '#D49438', kw: 'ساعة، نظارة، حزام، محفظة، قبعة، watch, sunglasses, belt, wallet' }
+      { id: 'cat_sh_men',   ar: 'ملابس رجالية',   en: 'Men Clothing',    ku: 'جلوبەرگی پیاوان', color: '#5E85D1', kw: 'قميص، بنطلون، جينز، تيشيرت، جاكيت، بدلة، سترة، بيجامة رجالية، shirt, jeans, jacket, tshirt' },
+      { id: 'cat_sh_wom',   ar: 'ملابس نسائية',   en: 'Women Clothing',  ku: 'جلوبەرگی خانمان', color: '#CE7B46', kw: 'فستان، عباية، بلوزة، تنورة، حجاب، شال، بدلة نسائية، dress, blouse, skirt, abaya' },
+      { id: 'cat_sh_kid',   ar: 'ملابس أطفال',    en: 'Kids Clothing',   ku: 'جلوبەرگی منداڵان', color: '#35A86E', kw: 'أطفال، ولادي، بناتي، طقم، فستان طفلة، kids, child' },
+      { id: 'cat_sh_spr',   ar: 'ملابس رياضية',   en: 'Sportswear',      ku: 'جلوبەرگی وەرزشی', color: '#3A94C4', kw: 'تراكسود، تيشيرت رياضي، شورت، جوارب، رياضي، tracksuit, sport, jersey' },
+      { id: 'cat_sh_acc',   ar: 'إكسسوارات',      en: 'Accessories',     ku: 'ئێکسسوارات',    color: '#D49438', kw: 'ساعة، نظارة، حزام، محفظة، قبعة، ربطة عنق، watch, sunglasses, belt, wallet' }
     ],
     shoes: [
-      { id: 'cat_so_men',  ar: 'أحذية رجالية ورياضية', en: 'Men & Sport Shoes', ku: 'پێڵاوی پیاوان و وەرزشی', color: '#5E85D1', kw: 'حذاء، رياضي، سنيكرز، بوت، صندل، نعال، شحاطة، sneakers, shoes, boots' },
-      { id: 'cat_so_wom',  ar: 'أحذية نسائية', en: 'Women Shoes', ku: 'پێڵاوی خانمان', color: '#CE7B46', kw: 'كعب، فلات، حذاء نسائي، صندل، heels, flats, sandals' },
-      { id: 'cat_so_bag',  ar: 'حقائب وسفر', en: 'Bags & Luggage', ku: 'جانتا', color: '#D49438', kw: 'حقيبة، جنطة، شنطة، ظهر، سفر، يد، bag, backpack, luggage' }
+      { id: 'cat_so_men',   ar: 'أحذية رجالية',   en: 'Men Shoes',       ku: 'پێڵاوی پیاوان', color: '#5E85D1', kw: 'حذاء رسمي، كلاسيك، حذاء جلدي، رجالي، oxford, leather shoes' },
+      { id: 'cat_so_wom',   ar: 'أحذية نسائية',   en: 'Women Shoes',     ku: 'پێڵاوی خانمان', color: '#CE7B46', kw: 'كعب، فلات، باليرينا، نسائي، heels, flats' },
+      { id: 'cat_so_spr',   ar: 'أحذية رياضية',   en: 'Sneakers',        ku: 'پێڵاوی وەرزشی', color: '#35A86E', kw: 'سنيكرز، رياضي، بوت، نايك، أديداس، sneakers, running, boots' },
+      { id: 'cat_so_snd',   ar: 'صنادل ونعال',    en: 'Sandals',         ku: 'نەعل و سەندەڵ', color: '#3A94C4', kw: 'صندل، نعال، شحاطة، سليبر، sandal, slipper' },
+      { id: 'cat_so_bag',   ar: 'حقائب',          en: 'Bags',            ku: 'جانتا',         color: '#D49438', kw: 'حقيبة، جنطة، شنطة يد، حقيبة ظهر، حقيبة سفر، bag, backpack, luggage' }
     ],
     cosmetics: [
-      { id: 'cat_cm_mkp',  ar: 'مكياج وتجميل', en: 'Makeup', ku: 'مەیکئەپ و جوانکاری', color: '#CE7B46', kw: 'حمرة، روج، فاونديشن، ماسكارا، آيلاينر، كحل، باودر، بلاشر، lipstick, foundation, mascara' },
-      { id: 'cat_cm_perf', ar: 'عطور ومعطرات', en: 'Perfumes & Fragrances', ku: 'بۆن', color: '#D49438', kw: 'عطر، بارفان، مسك، بخور، عود، سبلاش، معطر، perfume, eau de parfum, oud, mist' },
-      { id: 'cat_cm_care', ar: 'عناية بالبشرة والشعر', en: 'Skin & Hair Care', ku: 'چاودێری پێست و قژ', color: '#36A398', kw: 'سيروم، كريم، صبغة، ماسك، زيت شعر، شامبو، serum, mask, dye, shampoo' }
+      { id: 'cat_cm_mkp',   ar: 'مكياج',          en: 'Makeup',          ku: 'مەیکئەپ',       color: '#CE7B46', kw: 'حمرة، روج، فاونديشن، ماسكارا، آيلاينر، كحل، باودر، بلاشر، كونسيلر، lipstick, foundation, mascara' },
+      { id: 'cat_cm_perf',  ar: 'عطور',           en: 'Perfumes',        ku: 'بۆن',           color: '#D49438', kw: 'عطر، بارفان، سبلاش، بودي ميست، perfume, cologne, mist' },
+      { id: 'cat_cm_oud',   ar: 'بخور وعود',      en: 'Oud & Incense',   ku: 'بوخور و عود',   color: '#C28B38', kw: 'عود، بخور، مسك، عنبر، معطر جو، oud, incense, musk' },
+      { id: 'cat_cm_skin',  ar: 'عناية بالبشرة',  en: 'Skincare',        ku: 'چاودێری پێست',  color: '#36A398', kw: 'سيروم، كريم، غسول، تونر، ماسك وجه، واقي شمس، serum, toner, mask' },
+      { id: 'cat_cm_hair',  ar: 'عناية بالشعر',   en: 'Hair Care',       ku: 'چاودێری قژ',    color: '#5E85D1', kw: 'صبغة، شامبو، بلسم، زيت شعر، كيراتين، سيروم شعر، dye, shampoo, keratin' },
+      { id: 'cat_cm_nail',  ar: 'طلاء أظافر',     en: 'Nail Care',       ku: 'بۆیاخی نینۆک',  color: '#CE5353', kw: 'صبغ أظافر، مناكير، أسيتون، أظافر، nail polish, remover' }
     ],
     baby: [
-      { id: 'cat_bb_care', ar: 'حفاضات وعناية', en: 'Diapers & Care', ku: 'دایبی و چاودێری', color: '#36A398', kw: 'حفاضات، بامبرز، مناديل مبللة، بودرة، كريم طفح، diapers, wipes, powder' },
-      { id: 'cat_bb_feed', ar: 'تغذية ورضاعات', en: 'Feeding & Bottles', ku: 'خۆراک و مەمە', color: '#3A94C4', kw: 'ممية، رضاعة، سيريلاك، حليب، لهاية، صدرية، bottle, pacifier, cerelac' },
-      { id: 'cat_bb_gear', ar: 'عربات وملابس', en: 'Strollers & Gear', ku: 'عەرەبانە و جلوبەرگ', color: '#5E85D1', kw: 'عربة، سرير، كرسي، بطانية، ملابس طفل، stroller, crib, blanket' }
+      { id: 'cat_bb_diap',  ar: 'حفاضات',         en: 'Diapers',         ku: 'دایبی',         color: '#36A398', kw: 'حفاضات، بامبرز، مولفيكس، مناديل مبللة، diapers, pampers, wipes' },
+      { id: 'cat_bb_milk',  ar: 'حليب أطفال',     en: 'Baby Milk',       ku: 'شیری منداڵ',    color: '#5E85D1', kw: 'حليب، نان، سيميلاك، أبتاميل، سيريلاك، milk, formula, cerelac' },
+      { id: 'cat_bb_feed',  ar: 'رضاعات',         en: 'Feeding',         ku: 'مەمە و پێداویستی', color: '#3A94C4', kw: 'ممية، رضاعة، حلمة، لهاية، صدرية، معقم، bottle, pacifier' },
+      { id: 'cat_bb_clth',  ar: 'ملابس رضع',      en: 'Baby Clothes',    ku: 'جلوبەرگی کۆرپە', color: '#CE7B46', kw: 'أفرول، بدلة رضيع، جوارب، قبعة، بطانية، onesie, blanket' },
+      { id: 'cat_bb_gear',  ar: 'عربات وأسرّة',   en: 'Strollers & Cribs', ku: 'عەرەبانە و جێگا', color: '#D49438', kw: 'عربة، سرير طفل، كرسي سيارة، مشاية، stroller, crib, walker' }
     ],
     furniture: [
-      { id: 'cat_fn_liv',  ar: 'غرف جلوس وكنب', en: 'Living Room & Sofas', ku: 'ژووری دانیشتن و قەنەفە', color: '#D49438', kw: 'قنفة، تخم، كرسي، طاولة، ميز، مكتبة تلفاز، sofa, couch, chair, table' },
-      { id: 'cat_fn_bed',  ar: 'غرف نوم ومراتب', en: 'Bedroom & Mattresses', ku: 'ژووری نووستن و دۆشەک', color: '#5E85D1', kw: 'سرير، جرباية، كنتور، خزانة، دوشك، مرتبة، وسادة، bed, mattress, wardrobe, pillow' },
-      { id: 'cat_fn_dec',  ar: 'سجاد وستائر وديكور', en: 'Rugs, Curtains & Decor', ku: 'فەرش و پەردە و دیکۆر', color: '#36A398', kw: 'سجادة، زولية، بردة، ستارة، لوحة، مزهرية، مرآة، rug, carpet, curtain, mirror' }
+      { id: 'cat_fn_sofa',  ar: 'كنب وجلوس',     en: 'Sofas',           ku: 'قەنەفە',        color: '#D49438', kw: 'قنفة، تخم، أريكة، ركنية، فوتيه، sofa, couch, sectional' },
+      { id: 'cat_fn_bed',   ar: 'غرف نوم',        en: 'Bedroom',         ku: 'ژووری نووستن',  color: '#5E85D1', kw: 'سرير، جرباية، كنتور، خزانة، كومودينو، تسريحة، bed, wardrobe' },
+      { id: 'cat_fn_tbl',   ar: 'طاولات',         en: 'Tables',          ku: 'مێز',           color: '#C28B38', kw: 'طاولة، ميز، طاولة طعام، طاولة وسط، مكتب، table, desk' },
+      { id: 'cat_fn_chr',   ar: 'كراسي',          en: 'Chairs',          ku: 'کورسی',         color: '#35A86E', kw: 'كرسي، كرسي مكتب، كرسي طعام، بنش، chair, stool' },
+      { id: 'cat_fn_matt',  ar: 'مراتب ووسائد',  en: 'Mattresses',      ku: 'دۆشەک و سەرین', color: '#3A94C4', kw: 'دوشك، مرتبة، وسادة، مخدة، لحاف، شرشف، mattress, pillow' },
+      { id: 'cat_fn_rug',   ar: 'سجاد وستائر',    en: 'Rugs & Curtains', ku: 'فەرش و پەردە',  color: '#36A398', kw: 'سجادة، زولية، موكيت، بردة، ستارة، rug, carpet, curtain' }
     ],
     homeware: [
-      { id: 'cat_hw_cook', ar: 'أواني وقدور ومقالي', en: 'Cookware & Pots', ku: 'مەنجەڵ و تاوە', color: '#CE7B46', kw: 'جدر، قدر، طاوة، مقلاة، تيفال، جرانيت، صينية، pot, pan, tray, cookware' },
-      { id: 'cat_hw_tbl',  ar: 'أطقم سفرة وأكواب', en: 'Tableware & Cups', ku: 'قاپ و کوپ', color: '#3A94C4', kw: 'ماعون، صحن، كوب، قدح، استكان، ترمز، ملعقة، شوكة، سكين، plate, cup, glass, spoon' },
-      { id: 'cat_hw_org',  ar: 'حافظات وتنظيم', en: 'Storage & Organization', ku: 'پاشەکەوت و ڕێکخستن', color: '#35A86E', kw: 'حافظة، سلة، منظم، رف، علاقة، سطل، container, basket, organizer' }
+      { id: 'cat_hw_pot',   ar: 'قدور ومقالي',    en: 'Cookware',        ku: 'مەنجەڵ و تاوە', color: '#CE7B46', kw: 'جدر، قدر، طاوة، مقلاة، تيفال، جرانيت، صينية فرن، pot, pan, tray' },
+      { id: 'cat_hw_plt',   ar: 'صحون',           en: 'Plates',          ku: 'قاپ',           color: '#3A94C4', kw: 'ماعون، صحن، طبق، طقم سفرة، زبدية، plate, bowl, dinnerware' },
+      { id: 'cat_hw_cup',   ar: 'أكواب',          en: 'Cups & Flasks',   ku: 'کوپ و تەرمۆز',  color: '#5E85D1', kw: 'كوب، قدح، استكان، فنجان، ترمز، دولكة، ابريق، cup, glass, mug, thermos' },
+      { id: 'cat_hw_cut',   ar: 'أدوات مائدة',    en: 'Cutlery',         ku: 'کەوچک و چەقۆ',  color: '#D49438', kw: 'ملعقة، شوكة، سكين، ساطور، لوح تقطيع، spoon, fork, knife' },
+      { id: 'cat_hw_org',   ar: 'تنظيم وتخزين',   en: 'Storage',         ku: 'ڕێکخستن',       color: '#35A86E', kw: 'حافظة، سلة، منظم، رف، علاقة، سطل، container, basket, organizer' }
     ],
     bookstore: [
-      { id: 'cat_bs_lit',  ar: 'كتب وروايات', en: 'Books & Novels', ku: 'کتێب و ڕۆمان', color: '#5E85D1', kw: 'كتاب، رواية، ديوان، قصة، موسوعة، قاموس، book, novel, story' },
-      { id: 'cat_bs_edu',  ar: 'كتب مدرسية وجامعية', en: 'Educational & Textbooks', ku: 'کتێبی خوێندن', color: '#35A86E', kw: 'ملزمة، منهج، أطلس، تعليم، كراسة، textbook, study, guide' },
-      { id: 'cat_bs_isl',  ar: 'كتب دينية وتاريخية', en: 'Religion & History', ku: 'ئایینی و مێژوو', color: '#D49438', kw: 'قرآن، مصحف، تفسير، تاريخ، سيرة، حديث، history, religion' }
+      { id: 'cat_bs_nov',   ar: 'روايات وأدب',    en: 'Novels',          ku: 'ڕۆمان',         color: '#5E85D1', kw: 'رواية، قصة، ديوان، شعر، أدب، novel, story, poetry' },
+      { id: 'cat_bs_edu',   ar: 'كتب دراسية',     en: 'Textbooks',       ku: 'کتێبی خوێندن',  color: '#35A86E', kw: 'ملزمة، منهج، كتاب مدرسي، جامعي، أطلس، قاموس، textbook, dictionary' },
+      { id: 'cat_bs_dev',   ar: 'تطوير وثقافة',    en: 'Self-Help',       ku: 'گەشەپێدانی خود', color: '#3A94C4', kw: 'تنمية، علم نفس، إدارة، اقتصاد، فلسفة، self help, business' },
+      { id: 'cat_bs_rel',   ar: 'كتب دينية',      en: 'Religious Books', ku: 'کتێبی ئایینی',  color: '#D49438', kw: 'قرآن، مصحف، تفسير، حديث، فقه، سيرة، quran, tafsir' },
+      { id: 'cat_bs_kid',   ar: 'كتب أطفال',      en: 'Kids Books',      ku: 'کتێبی منداڵان', color: '#CE7B46', kw: 'قصص أطفال، تلوين، تعليم حروف، kids book, coloring' }
     ],
     stationery: [
-      { id: 'cat_st_pen',  ar: 'أقلام وألوان', en: 'Pens & Colors', ku: 'قەڵەم و ڕەنگ', color: '#3A94C4', kw: 'قلم، جاف، رصاص، ماجيك، سبورة، تلوين، مائية، pen, pencil, marker, colors' },
-      { id: 'cat_st_pap',  ar: 'دفاتر وأوراق', en: 'Notebooks & Paper', ku: 'دەفتەر و کاغەز', color: '#35A86E', kw: 'دفتر، سجل، ورق، A4، كراسة، ستيكي نوت، ملف، فايل، notebook, paper, folder' },
-      { id: 'cat_st_off',  ar: 'أدوات هندسية ومكتبية', en: 'Office & Geometry', ku: 'ئامێری ئەندازەیی و ئۆفیس', color: '#D49438', kw: 'مسطرة، مقص، صمغ، لاصق، كابسة، دباسة، حاسبة، جنطة مدرسية، ruler, scissors, glue, stapler' }
+      { id: 'cat_st_pen',   ar: 'أقلام',          en: 'Pens & Pencils',  ku: 'قەڵەم',         color: '#3A94C4', kw: 'قلم، جاف، رصاص، حبر، ماجيك، هايلايتر، سبورة، pen, pencil, marker' },
+      { id: 'cat_st_clr',   ar: 'ألوان ورسم',     en: 'Art & Colors',    ku: 'ڕەنگ و نیگار',  color: '#CE7B46', kw: 'ألوان خشبية، مائية، باستيل، فرشة رسم، كراسة رسم، colors, paint, canvas' },
+      { id: 'cat_st_nbk',   ar: 'دفاتر',          en: 'Notebooks',       ku: 'دەفتەر',        color: '#35A86E', kw: 'دفتر، سجل، كراسة، ستيكي نوت، مذكرة، notebook, diary, notepad' },
+      { id: 'cat_st_pap',   ar: 'أوراق وملفات',   en: 'Paper & Folders', ku: 'کاغەز و فایل',  color: '#5E85D1', kw: 'ورق، A4، فايل، ملف، ظرف، كارتون، paper, folder, envelope' },
+      { id: 'cat_st_off',   ar: 'أدوات مكتبية',   en: 'Office Tools',    ku: 'ئامێری ئۆفیس',  color: '#D49438', kw: 'مسطرة، مقص، صمغ، لاصق، كابسة، دباسة، حاسبة، منقلة، فرجال، ruler, scissors, glue, stapler' },
+      { id: 'cat_st_bag',   ar: 'حقائب مدرسية',   en: 'School Bags',     ku: 'جانتای قوتابخانە', color: '#36A398', kw: 'حقيبة مدرسية، جنطة مدرسة، مقلمة، لانش بوكس، school bag, pencil case' }
     ],
     toys: [
-      { id: 'cat_ty_edu',  ar: 'ألعاب تعليمية وتركيب', en: 'Educational & Blocks', ku: 'یاری فێرکاری', color: '#35A86E', kw: 'ليغو، مكعبات، بازل، رسم، تعليمية، lego, puzzle, blocks' },
-      { id: 'cat_ty_act',  ar: 'سيارات ودمى', en: 'Cars & Dolls', ku: 'ئۆتۆمبێل و بووکەڵە', color: '#CE7B46', kw: 'سيارة، شحن، ريموت، باربي، دمية، طائرة، روبوت، car, doll, rc, robot' },
-      { id: 'cat_ty_gft',  ar: 'هدايا وبالونات', en: 'Gifts & Party', ku: 'دیاری و باڵۆن', color: '#5E85D1', kw: 'هدية، علبة، تغليف، بالون، نفاخة، شريط، gift, balloon, party' }
+      { id: 'cat_ty_edu',   ar: 'ألعاب تعليمية',  en: 'Educational',     ku: 'یاری فێرکاری',  color: '#35A86E', kw: 'ليغو، مكعبات، بازل، حروف، أرقام، ذكاء، lego, puzzle, blocks' },
+      { id: 'cat_ty_car',   ar: 'سيارات ومركبات', en: 'Vehicles & RC',   ku: 'ئۆتۆمبێل',      color: '#3A94C4', kw: 'سيارة، ريموت، شحن، طائرة، قطار، دراجة، car, rc, drone' },
+      { id: 'cat_ty_doll',  ar: 'دمى',            en: 'Dolls & Figures', ku: 'بووکەڵە',       color: '#CE7B46', kw: 'باربي، دمية، دبدوب، عروسة، شخصية، doll, plush, figure' },
+      { id: 'cat_ty_gft',   ar: 'هدايا',          en: 'Gifts',           ku: 'دیاری',         color: '#5E85D1', kw: 'هدية، علبة، تغليف، باقة، تحفة، gift, box, wrap' },
+      { id: 'cat_ty_prt',   ar: 'بالونات وزينة',  en: 'Party Supplies',  ku: 'باڵۆن و ڕازاندنەوە', color: '#D49438', kw: 'بالون، نفاخة، شمعة، زينة، عيد ميلاد، balloon, candle, party' }
     ],
     hardware: [
-      { id: 'cat_hd_tool', ar: 'عدد ومفاتيح', en: 'Hand & Power Tools', ku: 'ئامێری دەستی و کارەبایی', color: '#D49438', kw: 'دريل، كوسرة، مفك، درنفيس، سبانة، بلايس، مطرقة، شاكوش، منشار، drill, screwdriver, wrench, hammer' },
-      { id: 'cat_hd_plmb', ar: 'صحيات ومياه', en: 'Plumbing & Pipes', ku: 'ئاوەڕۆ و بۆری', color: '#3A94C4', kw: 'بوري، أنبوب، حنفية، خلاط ماء، صمام، تفلون، مضخة، pipe, faucet, valve, pump' },
-      { id: 'cat_hd_pnt',  ar: 'أصباغ ومواد بناء', en: 'Paints & Building', ku: 'بۆیاخ و بیناسازی', color: '#35A86E', kw: 'صبغ، طلاء، فرشة، رولة، سيليكون، مسمار، برغي، قفل، كالون، paint, brush, screw, lock' }
+      { id: 'cat_hd_hand',  ar: 'عدد يدوية',      en: 'Hand Tools',      ku: 'ئامێری دەستی',  color: '#D49438', kw: 'مفك، درنفيس، سبانة، بلايس، مطرقة، شاكوش، منشار، فيتة، ميزان، screwdriver, wrench, hammer, pliers' },
+      { id: 'cat_hd_pwr',   ar: 'عدد كهربائية',   en: 'Power Tools',     ku: 'ئامێری کارەبایی', color: '#CE5353', kw: 'دريل، كوسرة، هيلتي، ماكنة لحام، كمبريسر، drill, grinder, welder' },
+      { id: 'cat_hd_plmb',  ar: 'صحيات ومياه',    en: 'Plumbing',        ku: 'ئاوەڕۆ و بۆری', color: '#3A94C4', kw: 'بوري، أنبوب، حنفية، خلاط، دوش، صمام، تفلون، مضخة، ماطور، pipe, faucet, valve, pump' },
+      { id: 'cat_hd_pnt',   ar: 'أصباغ',          en: 'Paints',          ku: 'بۆیاخ',         color: '#35A86E', kw: 'صبغ، طلاء، فرشة، رولة، تينر، معجون حائط، paint, brush, roller' },
+      { id: 'cat_hd_fast',  ar: 'براغي وأقفال',   en: 'Fasteners & Locks', ku: 'بڕغو و قفڵ', color: '#708094', kw: 'مسمار، برغي، فيشر، قفل، كالون، مفصلة، غراء، سيليكون، screw, nail, lock, silicone' }
     ],
     autoparts: [
-      { id: 'cat_au_oil',  ar: 'زيوت وفلاتر', en: 'Oils & Filters', ku: 'ڕۆن و فلتەر', color: '#D49438', kw: 'دهن، زيت محرك، فلتر، هواء، بانزين، ماء راديتر، سائل فرامل، oil, filter, coolant' },
-      { id: 'cat_au_part', ar: 'قطع غيار وبريك', en: 'Spare Parts & Brakes', ku: 'پارچەی یەدەگ و برێک', color: '#CE5353', kw: 'دسكات، بريك، بلك، بطارية، سير، قايش، لايت، ضو، brake, battery, spark, belt' },
-      { id: 'cat_au_care', ar: 'عناية وإكسسوارات', en: 'Car Care & Accessories', ku: 'خاوێنکردنەوە و ئێکسسوارات', color: '#3A94C4', kw: 'ملمع، شامبو سيارات، معطر، كفر، مساحات، wax, carwash, wiper' }
+      { id: 'cat_au_oil',   ar: 'زيوت وسوائل',    en: 'Oils & Fluids',   ku: 'ڕۆن و شلەمەنی', color: '#D49438', kw: 'دهن، زيت محرك، زيت قير، ماء راديتر، سائل فرامل، oil, coolant, fluid' },
+      { id: 'cat_au_flt',   ar: 'فلاتر',          en: 'Filters',         ku: 'فلتەر',         color: '#35A86E', kw: 'فلتر دهن، فلتر هواء، فلتر بانزين، فلتر تبريد، filter, air filter' },
+      { id: 'cat_au_bat',   ar: 'بطاريات',        en: 'Batteries',       ku: 'پاتری',         color: '#5E85D1', kw: 'بطارية، باتري، أمبير، جافة، battery' },
+      { id: 'cat_au_brk',   ar: 'فرامل',          en: 'Brakes',          ku: 'برێک',          color: '#CE5353', kw: 'دسكات، بريك، فحمات، هوبات، brake, pads, rotor' },
+      { id: 'cat_au_mech',  ar: 'قطع ميكانيكية',  en: 'Mechanical Parts',ku: 'پارچەی میکانیکی', color: '#708094', kw: 'بلك، سير، قايش، بم، طرمبة، دبل، مساعد، رولمان، spark, belt, pump' },
+      { id: 'cat_au_care',  ar: 'عناية بالسيارة', en: 'Car Care',        ku: 'خاوێنکردنەوە',   color: '#3A94C4', kw: 'ملمع، شامبو سيارات، معطر سيارة، كفر، مساحات، wax, polish, wiper' }
     ],
     petshop: [
-      { id: 'cat_pt_food', ar: 'طعام حيوانات', en: 'Pet Food', ku: 'خواردنی ئاژەڵ', color: '#35A86E', kw: 'دراي فود، طعام قطط، كلاب، طيور، سمك، بقول، بذور، cat food, dog food, bird' },
-      { id: 'cat_pt_care', ar: 'رمل ونظافة وإكسسوار', en: 'Litter, Care & Toys', ku: 'لم و پاککەرەوە و یاری', color: '#D49438', kw: 'رمل قطط، قفص، طوق، شامبو حيوانات، وعاء، litter, cage, collar, pet' }
+      { id: 'cat_pt_cat',   ar: 'طعام قطط',       en: 'Cat Food',        ku: 'خواردنی پشیلە', color: '#D49438', kw: 'دراي فود قطط، معلبات قطط، تونة قطط، رويال كانين، ويسكاس، cat food, whiskas' },
+      { id: 'cat_pt_dog',   ar: 'طعام كلاب',      en: 'Dog Food',        ku: 'خواردنی سەگ',   color: '#CE7B46', kw: 'طعام كلاب، جرو، عظم، دراي فود كلاب، dog food, puppy' },
+      { id: 'cat_pt_bird',  ar: 'طعام طيور وأسماك', en: 'Bird & Fish Food', ku: 'خواردنی باڵندە و ماسی', color: '#3A94C4', kw: 'بذور، دخن، طعام طيور، بلابل، طعام أسماك، bird seed, fish food' },
+      { id: 'cat_pt_lit',   ar: 'رمل ونظافة',     en: 'Litter & Hygiene',ku: 'لم و پاککەرەوە', color: '#36A398', kw: 'رمل قطط، لتر بوكس، شامبو حيوانات، مزيل رائحة، litter, shampoo' },
+      { id: 'cat_pt_acc',   ar: 'أقفاص وإكسسوار', en: 'Cages & Toys',    ku: 'قەفەس و یاری',  color: '#35A86E', kw: 'قفص، حوض سمك، طوق، سلسلة، وعاء، لعبة قطط، cage, collar, leash, bowl' }
     ]
   };
 
@@ -4210,16 +4304,16 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
 
     document.getElementById('icCardItemsSub').textContent = tr('items_cnt_sub')(fmtNum(total));
     document.getElementById('icCardCatsSub').textContent = tr('cats_cnt_sub')(fmtNum(catsCnt));
-    document.getElementById('icCardSetSub').textContent = tr('days_unit')(fmtNum(state.settings.alertDays));
+    document.getElementById('icCardSetSub').textContent = tr('set_card_sub');
 
-    document.getElementById('icTabListCnt').textContent = fmtNum(total);
+    document.getElementById('icTabListCnt').textContent = tr('items_cnt_sub')(fmtNum(total));
     const nearBadge = document.getElementById('icTabNearCnt');
-    nearBadge.textContent = fmtNum(nearList.length);
-    nearBadge.className = 'ic-tab-badge' + (nearList.length > 0 ? ' urgent' : '');
+    nearBadge.textContent = tr('near_cnt_sub')(fmtNum(nearList.length));
+    nearBadge.style.color = nearList.length > 0 ? 'var(--ic-warn)' : 'var(--ic-muted)';
     const stgBadge = document.getElementById('icTabStagingCnt');
     if (stgBadge) {
-      stgBadge.textContent = fmtNum(state.stagingItems.length);
-      stgBadge.className = 'ic-tab-badge' + (state.stagingItems.length > 0 ? ' urgent' : '');
+      stgBadge.textContent = tr('pending_cnt_sub')(fmtNum(state.stagingItems.length));
+      stgBadge.style.color = state.stagingItems.length > 0 ? 'var(--ic-accent)' : 'var(--ic-muted)';
     }
   }
 
@@ -5166,7 +5260,7 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
     const fname = storeSlug ? `ItemCheck_${storeSlug}_${today}.json` : `ItemCheck_Backup_${today}.json`;
     const curRole = state.settings.appRole === 'staff' ? 'staff' : 'manager';
     const payload = {
-      app: 'ItemCheck', version: '26.0', packageRole: curRole,
+      app: 'ItemCheck', version: '27.0', packageRole: curRole,
       storeName: state.settings.storeName || '', backupFolder: state.settings.backupFolder || DEFAULT_BACKUP_FOLDER,
       exportedAt: new Date().toISOString(), settings: state.settings, categories: state.cats,
       items: buildExportItemsForRole(curRole)
@@ -5179,7 +5273,7 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
     const effectiveRole = (state.settings.appRole === 'staff') ? 'staff' : (targetRole === 'staff' ? 'staff' : 'manager');
     const fname = `ItemCheck_Items_${effectiveRole}_${today}.json`;
     const payload = {
-      app: 'ItemCheck', version: '26.0', exportType: 'items_list', packageRole: effectiveRole,
+      app: 'ItemCheck', version: '27.0', exportType: 'items_list', packageRole: effectiveRole,
       storeName: state.settings.storeName || '', exportedAt: new Date().toISOString(),
       categories: state.cats, items: buildExportItemsForRole(effectiveRole)
     };
@@ -6544,6 +6638,15 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
       openApiKeySetupModal(null);
     }
   });
+
+  const reqWaBtn = document.getElementById('icRequestKeyWaBtn');
+  if (reqWaBtn) reqWaBtn.onclick = () => {
+    const sn = (state.settings.storeName || '').trim();
+    const st = tr(getStoreTypeObj(state.settings.storeType).key);
+    const msg = tr('wa_key_req_msg')(sn, st);
+    window.open('https://wa.me/mrat9?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+  };
+
   document.getElementById('icModalGeminiCancelBtn').onclick = closeApiKeySetupModal;
   apiKeyModal.onclick = e => { if (e.target === apiKeyModal) closeApiKeySetupModal(); };
   function isValidGeminiKeyShape(k) {
@@ -6695,7 +6798,7 @@ html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
   };
 
   global.ItemCheckApp = {
-    version: '26.0',
+    version: '27.0',
     setTheme, setPalette, applyTextScale, exportJsonBackup, openCameraScanner,
     requestPhoneNotifPermission, requestOverlayPermission, pickBackupFolder
   };

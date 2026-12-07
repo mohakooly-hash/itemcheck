@@ -60,7 +60,7 @@
 
 <style id="icMainStyle">
 /* ============================================================================
-   ITEMCHECK v21.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
+   ITEMCHECK v22.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
    MOD-7.1: Add-Item Form Order -> Item Name First, Barcode Second
    MOD-7.2: Support Window -> Removed 4 Pillars + Interactive Theme-Adaptive Golden Particles
    MOD-7.3: Borderless Enlarged Theme-Adaptive Store Name & Icon
@@ -1239,7 +1239,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
     </section>
 
     <footer class="ic-home-footer">
-      <span id="icFooterVersion">ItemCheck • الإصدار 21.0</span>
+      <span id="icFooterVersion">ItemCheck • الإصدار 22.0</span>
       <span>•</span>
       <button type="button" class="ic-footer-link" id="icFooterSupportBtn" data-i18n="support_title">الدعم والتواصل</button>
     </footer>
@@ -1826,7 +1826,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span data-i18n="quick_backup">نسخة احتياطية سريعة</span>
           </span>
-          <span class="ic-count-pill">ItemCheck v21.0</span>
+          <span class="ic-count-pill">ItemCheck v22.0</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="ic-btn ok" id="icSupExportBtn" data-i18n="export_backup">تصدير نسخة</button>
@@ -2062,6 +2062,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
    - MOD-20.1: Prevented accidental UI text selection on mobile + added Clear button & strict AQ./AIza key validation
    - MOD-20.2: Slowed splash screen icon & logo animation by 3x for a graceful entrance
    - MOD-21.1: Refined splash animation to smooth ease-out fade + cross-fade reveal (zero snap/jerk)
+   - MOD-22.1: Relaxed Gemini key format check to accept any >=20-char ASCII key while still blocking Arabic UI text
                including numbers, dates, currencies, categories, and all dynamic messages
    ============================================================================ */
 (function(global){
@@ -2087,7 +2088,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   /* === [MOD-7.10 START] Complete Trilingual Dictionary (AR / EN / KU) === */
   const I18N = {
     ar: {
-      app_ver: 'ItemCheck • الإصدار ٢١.٠',
+      app_ver: 'ItemCheck • الإصدار ٢٢.٠',
       support_title: 'الدعم والتواصل',
       support_sub: 'معلومات المطور والدعم المباشر',
       theme_toggle: 'الوضع المظلم / الفاتح',
@@ -2418,11 +2419,11 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
       toast_role_mgr: 'تم التبديل إلى نسخة المدير (كامل الصلاحيات)',
       toast_role_staff: 'تم التبديل إلى نسخة الموظف (إخفاء أسعار الشراء)',
       err_staff_import_mgr: 'نسختك مفعّلة كـ (موظف) — لا يمكن استيراد قائمة المدير لحماية أسعار الشراء. اطلب من المدير تصدير نسخة مخصصة للموظف.',
-      toast_key_invalid_fmt: 'النص الملصق ليس مفتاح Gemini API صحيحاً (يجب أن يبدأ بـ AQ. أو AIza بدون حروف عربية)',
+      toast_key_invalid_fmt: 'النص الملصق ليس مفتاح API صحيحاً (يجب أن يكون أحرفاً وأرقاماً إنجليزية فقط بدون نصوص عربية)',
       notif_test_ok: 'إشعار تجريبي من ItemCheck — الإشعارات والتراكب جاهزان للعمل.'
     },
     en: {
-      app_ver: 'ItemCheck • Version 21.0',
+      app_ver: 'ItemCheck • Version 22.0',
       support_title: 'Support & Contact',
       support_sub: 'Developer Info & Direct Support',
       theme_toggle: 'Dark / Light Mode',
@@ -2753,11 +2754,11 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
       toast_role_mgr: 'Switched to Manager Mode (Full Access)',
       toast_role_staff: 'Switched to Employee Mode (Purchase Prices Hidden)',
       err_staff_import_mgr: 'Your app is in Employee Mode — Manager packages cannot be imported to protect purchase prices. Ask the Manager to export an Employee package.',
-      toast_key_invalid_fmt: 'Invalid Gemini API key format (must start with AQ. or AIza without extra text)',
+      toast_key_invalid_fmt: 'Invalid API key format (must contain only English letters/numbers without extra text)',
       notif_test_ok: 'Test notification from ItemCheck — Alerts & overlay are ready.'
     },
     ku: {
-      app_ver: 'ItemCheck • وەشانی ٢١.٠',
+      app_ver: 'ItemCheck • وەشانی ٢٢.٠',
       support_title: 'پاڵپشتی و پەیوەندی',
       support_sub: 'زانیاری گەشەپێدەر و پاڵپشتی ڕاستەوخۆ',
       theme_toggle: 'دۆخی تاریک / ڕووناک',
@@ -3088,7 +3089,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
       toast_role_mgr: 'گۆڕدرا بۆ وەشانی بەڕێوەبەر (دەسەڵاتی تەواو)',
       toast_role_staff: 'گۆڕدرا بۆ وەشانی کارمەند (شاردنەوەی نرخی کڕین)',
       err_staff_import_mgr: 'بەرنامەکەت لە دۆخی (کارمەند)دایە — ناتوانرێت پاکێجی بەڕێوەبەر هاوردە بکرێت بۆ پاراستنی نرخی کڕین. داوای پاکێجی کارمەند لە بەڕێوەبەر بکە.',
-      toast_key_invalid_fmt: 'ئەم دەقە کلیلی دروستی Gemini API نییە (دەبێت بە AQ. یان AIza دەستپێبکات)',
+      toast_key_invalid_fmt: 'ئەم دەقە کلیلی دروستی API نییە (تەنها پیت و ژمارەی ئینگلیزی قبووڵ دەکرێت)',
       notif_test_ok: 'ئاگادارکردنەوەی تاقیکاری لە ItemCheck — ئاگادارکردنەوە و سەرشاشە ئامادەن.'
     }
   };
@@ -3409,7 +3410,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
       if (!state.settings.usdRate || Number(state.settings.usdRate) <= 0) state.settings.usdRate = 1500;
       if (!state.settings.backupFolder) state.settings.backupFolder = DEFAULT_BACKUP_FOLDER;
       if (state.settings.lang !== 'en' && state.settings.lang !== 'ku') state.settings.lang = 'ar';
-      if (state.settings.geminiApiKey && !/^(AQ\.|AIza)[A-Za-z0-9._-]{16,}$/.test(state.settings.geminiApiKey)) {
+      if (state.settings.geminiApiKey && !/^[A-Za-z0-9._-]{20,}$/.test(state.settings.geminiApiKey)) {
         state.settings.geminiApiKey = '';
       }
       state.settings.textScale = Math.max(85, Math.min(120, Number(state.settings.textScale) || 100));
@@ -4687,7 +4688,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
     const fname = storeSlug ? `ItemCheck_${storeSlug}_${today}.json` : `ItemCheck_Backup_${today}.json`;
     const curRole = state.settings.appRole === 'staff' ? 'staff' : 'manager';
     const payload = {
-      app: 'ItemCheck', version: '21.0', packageRole: curRole,
+      app: 'ItemCheck', version: '22.0', packageRole: curRole,
       storeName: state.settings.storeName || '', backupFolder: state.settings.backupFolder || DEFAULT_BACKUP_FOLDER,
       exportedAt: new Date().toISOString(), settings: state.settings, categories: state.cats,
       items: buildExportItemsForRole(curRole)
@@ -4700,7 +4701,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
     const effectiveRole = (state.settings.appRole === 'staff') ? 'staff' : (targetRole === 'staff' ? 'staff' : 'manager');
     const fname = `ItemCheck_Items_${effectiveRole}_${today}.json`;
     const payload = {
-      app: 'ItemCheck', version: '21.0', exportType: 'items_list', packageRole: effectiveRole,
+      app: 'ItemCheck', version: '22.0', exportType: 'items_list', packageRole: effectiveRole,
       storeName: state.settings.storeName || '', exportedAt: new Date().toISOString(),
       categories: state.cats, items: buildExportItemsForRole(effectiveRole)
     };
@@ -6004,7 +6005,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   apiKeyModal.onclick = e => { if (e.target === apiKeyModal) closeApiKeySetupModal(); };
   function isValidGeminiKeyShape(k) {
     if (!k) return true;
-    return /^(AQ\.|AIza)[A-Za-z0-9._-]{16,}$/.test(k);
+    return /^[A-Za-z0-9._-]{20,}$/.test(k);
   }
   const clrModalKeyBtn = document.getElementById('icModalGeminiClearBtn');
   if (clrModalKeyBtn) clrModalKeyBtn.onclick = () => {
@@ -6077,7 +6078,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   document.getElementById('icExpPkgStaffBtn').onclick = () => { expRoleModal.classList.remove('open'); exportItemsPackage('staff'); };
 
   global.ItemCheckApp = {
-    version: '21.0',
+    version: '22.0',
     setTheme, setPalette, applyTextScale, exportJsonBackup, openCameraScanner,
     requestPhoneNotifPermission, requestOverlayPermission, pickBackupFolder
   };

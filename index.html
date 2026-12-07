@@ -60,7 +60,7 @@
 
 <style id="icMainStyle">
 /* ============================================================================
-   ITEMCHECK v23.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
+   ITEMCHECK v26.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
    MOD-7.1: Add-Item Form Order -> Item Name First, Barcode Second
    MOD-7.2: Support Window -> Removed 4 Pillars + Interactive Theme-Adaptive Golden Particles
    MOD-7.3: Borderless Enlarged Theme-Adaptive Store Name & Icon
@@ -1134,6 +1134,47 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
 }
 /* === [MOD-20.1 END] === */
 
+
+/* === [MOD-24.2 START] 5 Square Hub Cards Inside Items Window === */
+.ic-items-hub-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+}
+.ic-items-hub-grid .ic-hub-btn {
+  position: relative; padding: 10px 6px;
+}
+.ic-hub-badge {
+  position: absolute; top: 8px; left: 8px;
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px;
+  background: var(--ic-surface); border: 1px solid var(--ic-border); color: var(--ic-muted);
+}
+html[dir="ltr"] .ic-hub-badge { left: auto; right: 8px; }
+.ic-hub-badge.urgent { background: var(--ic-danger); color: #FFFFFF; border-color: transparent; }
+.ic-hub-badge.accent { background: var(--ic-accent-soft); color: var(--ic-accent); border-color: var(--ic-border-strong); }
+/* === [MOD-24.2 END] === */
+
+/* === [MOD-24.4 START] First-Launch Onboarding Wizard === */
+.ic-onboard-modal {
+  position: fixed; inset: 0; z-index: 450;
+  background: linear-gradient(180deg, var(--ic-bg) 0%, var(--ic-bg-2) 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: calc(18px + var(--ic-safe-t)) 16px calc(24px + var(--ic-safe-b));
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  overflow-y: auto;
+}
+.ic-onboard-modal.open { opacity: 1; visibility: visible; pointer-events: auto; }
+.ic-onboard-card {
+  width: 100%; max-width: 460px; border-radius: 22px;
+  background: var(--ic-surface); border: 1px solid var(--ic-border-strong);
+  box-shadow: var(--ic-shadow); padding: 20px 16px;
+  display: flex; flex-direction: column; gap: 13px;
+}
+.ic-onboard-head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ic-onboard-head img { width: 58px; height: 58px; border-radius: 15px; border: 1px solid var(--ic-border); }
+.ic-onboard-head h2 { margin: 0; font-size: 19px; font-weight: 700; color: var(--ic-ink); }
+.ic-onboard-head p { margin: 0; font-size: 13px; font-weight: 700; color: var(--ic-muted); }
+/* === [MOD-24.4 END] === */
+
 </style>
 </head>
 <body>
@@ -1239,7 +1280,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
     </section>
 
     <footer class="ic-home-footer">
-      <span id="icFooterVersion">ItemCheck • الإصدار 23.0</span>
+      <span id="icFooterVersion">ItemCheck • الإصدار 26.0</span>
       <span>•</span>
       <button type="button" class="ic-footer-link" id="icFooterSupportBtn" data-i18n="support_title">الدعم والتواصل</button>
     </footer>
@@ -1262,15 +1303,54 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   </div>
   <div class="ic-subwin-body">
     <div class="ic-subwin-inner">
-      <div class="ic-tabs-card">
-        <button type="button" class="ic-tab-btn active" data-item-tab="add" data-i18n="tab_add">إضافة</button>
-        <button type="button" class="ic-tab-btn" data-item-tab="list"><span data-i18n="tab_list">القائمة</span> <span class="ic-tab-badge" id="icTabListCnt">0</span></button>
-        <button type="button" class="ic-tab-btn" data-item-tab="near"><span data-i18n="tab_near">قريبة</span> <span class="ic-tab-badge" id="icTabNearCnt">0</span></button>
-        <button type="button" class="ic-tab-btn" data-item-tab="staging"><span data-i18n="tab_staging">استكمال</span> <span class="ic-tab-badge" id="icTabStagingCnt">0</span></button>
-      </div>
+      <!-- [MOD-24.2 START] 5 Square Hub Buttons inside Items Window -->
+      <div class="ic-tab-pane active" id="icItemsHubPane">
+        <div class="ic-hub-card">
+          <div class="ic-items-hub-grid">
+            <button type="button" class="ic-hub-btn" data-item-tab="add">
+              <div class="ic-hub-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              </div>
+              <h2 data-i18n="tab_add">إضافة مادة</h2>
+            </button>
 
-      <!-- TAB 1: إضافة مادة -->
-      <div class="ic-tab-pane active" id="icPaneAdd">
+            <button type="button" class="ic-hub-btn" data-item-tab="list">
+              <span class="ic-hub-badge accent" id="icTabListCnt">0</span>
+              <div class="ic-hub-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </div>
+              <h2 data-i18n="tab_list">قائمة المواد</h2>
+            </button>
+
+            <button type="button" class="ic-hub-btn" data-item-tab="near">
+              <span class="ic-hub-badge" id="icTabNearCnt">0</span>
+              <div class="ic-hub-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <h2 data-i18n="tab_near">قريبة النفاذ</h2>
+            </button>
+
+            <button type="button" class="ic-hub-btn" data-item-tab="pending">
+              <span class="ic-hub-badge" id="icTabStagingCnt">0</span>
+              <div class="ic-hub-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+              </div>
+              <h2 data-i18n="tab_pending">المعلقة</h2>
+            </button>
+
+            <button type="button" class="ic-hub-btn" data-item-tab="smart">
+              <div class="ic-hub-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              </div>
+              <h2 data-i18n="tab_smart">الإدراج الذكي</h2>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- [MOD-24.2 END] -->
+
+      <!-- VIEW 1: إضافة مادة -->
+      <div class="ic-tab-pane" id="icPaneAdd">
         <div class="ic-draft-banner" id="icItemDraftBanner">
           <span data-i18n="draft_restored">تم استرجاع مسودة محفوظة مؤقتاً</span>
           <button type="button" class="ic-btn xs" id="icDiscardItemDraftBtn" data-i18n="discard">تجاهل</button>
@@ -1285,7 +1365,6 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
           </div>
           <input type="hidden" id="icEditItemId">
 
-          <!-- [MOD-7.1 START] Item Name First, Barcode Second -->
           <div class="ic-field">
             <label for="icInName"><span data-i18n="lbl_item_name">اسم المادة</span></label>
             <input type="text" class="ic-input" id="icInName" data-i18n-ph="ph_item_name" placeholder="أدخل اسم المادة" required>
@@ -1308,7 +1387,6 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
             </div>
             <div class="ic-bc-chips" id="icBcChipsWrap"></div>
           </div>
-          <!-- [MOD-7.1 END] -->
 
           <div class="ic-prices-pair">
             <div class="ic-field ic-mgr-only">
@@ -1379,7 +1457,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
         </form>
       </div>
 
-      <!-- TAB 2: قائمة المواد -->
+      <!-- VIEW 2: قائمة المواد -->
       <div class="ic-tab-pane" id="icPaneList">
         <div class="ic-list-toolbar">
           <div class="ic-input-row">
@@ -1402,7 +1480,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
         <div class="ic-item-list" id="icItemsListEl"></div>
       </div>
 
-      <!-- TAB 3: قريبة النفاذ -->
+      <!-- VIEW 3: قريبة النفاذ -->
       <div class="ic-tab-pane" id="icPaneNear">
         <div class="ic-list-toolbar">
           <div class="ic-count-row">
@@ -1414,8 +1492,25 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
         <div class="ic-item-list" id="icNearListEl"></div>
       </div>
 
-      <!-- === [MOD-10.1 START] TAB 4: فواتير قيد الاستكمال (Smart Staging Inbox) === -->
-      <div class="ic-tab-pane" id="icPaneStaging">
+      <!-- VIEW 4: المواد المعلقة (MOD-24.2) -->
+      <div class="ic-tab-pane" id="icPanePending">
+        <div class="ic-list-toolbar">
+          <div class="ic-count-row">
+            <span class="ic-count-pill" id="icStageCountPill">0</span>
+            <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+              <button type="button" class="ic-btn xs ok" id="icStageApproveReadyBtn" data-i18n="stage_approve_ready">اعتماد الجاهز</button>
+              <button type="button" class="ic-btn xs danger-soft" id="icStageClearAllBtn" data-i18n="stage_clear">تفريغ</button>
+            </div>
+          </div>
+          <div style="font-size:11.5px; color:var(--ic-muted); font-weight:700; line-height:1.45;" data-i18n="stage_hint">
+            المواد هنا معزولة مؤقتاً ولا تُدرج في قائمة المواد إلا بعد إكمال سعر البيع والضغط على «اعتماد».
+          </div>
+        </div>
+        <div class="ic-item-list" id="icStagingListEl"></div>
+      </div>
+
+      <!-- VIEW 5: الإدراج الذكي (MOD-24.2) -->
+      <div class="ic-tab-pane" id="icPaneSmart">
         <div class="ic-list-toolbar">
           <div class="ic-stage-actions-grid">
             <label for="icStageCamInput" class="ic-stage-act-btn primary">
@@ -1440,26 +1535,11 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
           </div>
 
           <div class="ic-count-row">
-            <span class="ic-count-pill" id="icStageCountPill">0</span>
-            <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
-              <button type="button" class="ic-btn xs" id="icStageAiKeyBtn" data-i18n="stage_ai_key_btn">مفتاح Gemini</button>
-              <button type="button" class="ic-btn xs ok" id="icStageApproveReadyBtn" data-i18n="stage_approve_ready">اعتماد الجاهز</button>
-              <button type="button" class="ic-btn xs danger-soft" id="icStageClearAllBtn" data-i18n="stage_clear">تفريغ</button>
-            </div>
+            <button type="button" class="ic-btn xs" id="icStageAiKeyBtn" data-i18n="stage_ai_key_btn">مفتاح Gemini</button>
+            <button type="button" class="ic-btn xs primary" id="icOpenPendingFromSmartBtn"><span data-i18n="view_pending_btn">عرض المعلقة</span> (<span id="icSmartPendingCnt">0</span>)</button>
           </div>
-          <button type="button" class="ic-stage-toggle-btn" id="icStageDrawerBtn">
-            <span id="icStageDrawerLabel">المواد المستخرجة غير المكتملة (0)</span>
-            <svg class="ic-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div style="font-size:11.5px; color:var(--ic-muted); font-weight:700; line-height:1.45;" data-i18n="stage_hint">
-            المواد هنا معزولة مؤقتاً ولا تُدرج في قائمة المواد إلا بعد إكمال سعر البيع والضغط على «اعتماد».
-          </div>
-        </div>
-        <div class="ic-stage-drawer" id="icStageDrawer">
-          <div class="ic-item-list" id="icStagingListEl"></div>
         </div>
       </div>
-      <!-- === [MOD-10.1 END] === -->
     </div>
   </div>
 </div>
@@ -1551,6 +1631,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
         <div class="ic-field">
           <label for="icStoreTypeSelect" data-i18n="lbl_store_type">صنف المتجر (الأيقونة بجانب الاسم)</label>
           <select class="ic-select" id="icStoreTypeSelect"></select>
+          <small id="icStoreTypeLockNote" style="display:none; color:var(--ic-warn); font-size:11.5px; font-weight:700; margin-top:3px;" data-i18n="store_type_locked_note">مقفل — تم إضافة مواد بالفعل ولا يمكن تبديل صنف المتجر لتجنّب تضارب الأصناف.</small>
         </div>
         <!-- [MOD-15.2] App Version Role: Manager vs Employee -->
         <div class="ic-field">
@@ -1826,7 +1907,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span data-i18n="quick_backup">نسخة احتياطية سريعة</span>
           </span>
-          <span class="ic-count-pill">ItemCheck v23.0</span>
+          <span class="ic-count-pill">ItemCheck v26.0</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="ic-btn ok" id="icSupExportBtn" data-i18n="export_backup">تصدير نسخة</button>
@@ -1845,7 +1926,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
       <div id="icCamModeSub" style="font-size:12.5px; color:#8E9CB3; font-weight:700;" data-i18n="scan_formats">شريطي 1D • مربع QR</div>
     </div>
     <div style="display:flex; gap:8px;">
-      <button type="button" class="ic-btn sm" id="icCamTorchBtn" style="display:none; background:#182030; color:#EEF2F7; border-color:rgba(255,255,255,0.16);" data-i18n="flash_on">فلاش</button>
+      <label for="icCamSnapInput" class="ic-btn sm" style="background:#182030; color:#EEF2F7; border-color:rgba(255,255,255,0.16); cursor:pointer;" data-i18n="cam_snap_btn">صورة</label><input type="file" id="icCamSnapInput" class="ic-sr-file" accept="image/*" capture="environment"><button type="button" class="ic-btn sm" id="icCamTorchBtn" style="display:none; background:#182030; color:#EEF2F7; border-color:rgba(255,255,255,0.16);" data-i18n="flash_on">فلاش</button>
       <button type="button" class="ic-btn sm" id="icCamCloseBtn" style="background:#182030; color:#EEF2F7; border-color:rgba(255,255,255,0.16);" data-i18n="close">إغلاق</button>
     </div>
   </div>
@@ -1929,7 +2010,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
 </div>
 
 <!-- === [MOD-7.7 START] Custom Styled Dangerous Action Confirmation Modal === -->
-<div class="ic-modal-bg center-modal z-confirm" id="icConfirmModal" aria-hidden="true">
+<div class="ic-modal-bg center-modal z-confirm" id="icConfirmModal" style="z-index:480;" aria-hidden="true">
   <div class="ic-sheet">
     <div class="ic-warn-icon-ring" id="icConfirmIconRing">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -2019,6 +2100,46 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   </div>
 </div>
 
+<!-- [MOD-24.4] First-Launch Store Setup Onboarding Wizard -->
+<div class="ic-onboard-modal" id="icOnboardingModal" aria-hidden="true">
+  <div class="ic-onboard-card">
+    <div class="ic-onboard-head">
+      <img src="data:image/webp;base64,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" alt="ItemCheck">
+      <h2 data-i18n="ob_title">مرحباً بك في ItemCheck</h2>
+      <p data-i18n="ob_sub">أعدّ متجرك في خطوة واحدة للبدء الذكي بالأقسام المناسبة</p>
+    </div>
+
+    <div class="ic-field">
+      <label data-i18n="lbl_app_lang">لغة التطبيق</label>
+      <div class="ic-seg-tri" id="icObLangTri">
+        <button type="button" class="ic-seg-opt active" data-ob-lang="ar">العربية</button>
+        <button type="button" class="ic-seg-opt" data-ob-lang="en">English</button>
+        <button type="button" class="ic-seg-opt" data-ob-lang="ku">کوردی</button>
+      </div>
+    </div>
+
+    <div class="ic-field">
+      <label for="icObStoreName" data-i18n="ob_store_lbl">اسم المتجر</label>
+      <input type="text" class="ic-input" id="icObStoreName" data-i18n-ph="ph_store_name" placeholder="أدخل اسم المتجر..." maxlength="50">
+    </div>
+
+    <div class="ic-field">
+      <label for="icObStoreType" data-i18n="lbl_store_type">صنف المتجر</label>
+      <select class="ic-select" id="icObStoreType"></select>
+    </div>
+
+    <div class="ic-field">
+      <label data-i18n="lbl_def_cur">العملة الافتراضية</label>
+      <div class="ic-seg-pair" id="icObCurPair">
+        <button type="button" class="ic-seg-opt active" data-ob-cur="IQD" data-i18n="cur_iqd_full">دينار عراقي (د.ع)</button>
+        <button type="button" class="ic-seg-opt" data-ob-cur="USD" data-i18n="cur_usd_full">دولار أمريكي ($)</button>
+      </div>
+    </div>
+
+    <button type="button" class="ic-btn ok" id="icObStartBtn" style="width:100%; height:48px; margin-top:4px;" data-i18n="ob_start_btn">حفظ وفتح التطبيق</button>
+  </div>
+</div>
+
 <div class="ic-toast" id="icToast"></div>
 
 <script>
@@ -2065,6 +2186,14 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
    - MOD-21.1: Refined splash animation to smooth ease-out fade + cross-fade reveal (zero snap/jerk)
    - MOD-22.1: Relaxed Gemini key format check to accept any >=20-char ASCII key while still blocking Arabic UI text
    - MOD-23.1: Added 1-tap clean Paste button in Gemini key modal + relaxed validation to only block Arabic UI text
+   - MOD-24.1: Fixed iOS Home Screen PWA barcode scanning via pure-JS offline 1D EAN/UPC decoder + ZXing multi-format + photo fallback
+   - MOD-24.2: Replaced Items top tab bar with 5 square Hub cards (Add, List, Near-Expiry, Pending, Smart Import) with 2-level Back navigation
+   - MOD-24.3: Expanded Store Types to 20 retail/service categories
+   - MOD-24.4: Added First-Launch Onboarding Wizard (Language, Store Name, Store Type, Currency)
+   - MOD-24.5: Auto-populated default sold categories & keywords per Store Type
+   - MOD-24.6: Smart auto-category selection as user types Item Name in Add Item form
+   - MOD-25.1: Warning confirmation before locking in Store Type + permanent lock once items are added to prevent category conflicts
+   - MOD-26.1: Fixed missing closing </div> on #icItemsWindow so all sub-windows & onboarding modal sit directly under <body> and respond cleanly
                including numbers, dates, currencies, categories, and all dynamic messages
    ============================================================================ */
 (function(global){
@@ -2090,7 +2219,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   /* === [MOD-7.10 START] Complete Trilingual Dictionary (AR / EN / KU) === */
   const I18N = {
     ar: {
-      app_ver: 'ItemCheck • الإصدار ٢٣.٠',
+      app_ver: 'ItemCheck • الإصدار ٢٦.٠',
       support_title: 'الدعم والتواصل',
       support_sub: 'معلومات المطور والدعم المباشر',
       theme_toggle: 'الوضع المظلم / الفاتح',
@@ -2423,10 +2552,31 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
       err_staff_import_mgr: 'نسختك مفعّلة كـ (موظف) — لا يمكن استيراد قائمة المدير لحماية أسعار الشراء. اطلب من المدير تصدير نسخة مخصصة للموظف.',
       toast_key_invalid_fmt: 'النص الملصق ليس مفتاح API صحيحاً (يجب أن يكون أحرفاً وأرقاماً إنجليزية فقط بدون نصوص عربية)',
       paste_btn: 'لصق',
+      tab_pending: 'المعلقة',
+      tab_smart: 'الإدراج الذكي',
+      view_pending_btn: 'عرض المعلقة',
+      cam_snap_btn: 'صورة',
+      ob_title: 'مرحباً بك في ItemCheck',
+      ob_sub: 'أعدّ متجرك في خطوة واحدة للبدء بالأقسام والكلمات المناسبة',
+      ob_store_lbl: 'اسم المتجر',
+      ob_start_btn: 'حفظ وفتح التطبيق',
+      st_restaurant: 'مطعم وكافيه',
+      st_bakery: 'مخبز وحلويات',
+      st_butcher: 'ملحمة ومجمدات',
+      st_shoes: 'أحذية وحقائب',
+      st_baby: 'مستلزمات أطفال',
+      st_homeware: 'أدوات منزلية ومطبخ',
+      st_hardware: 'إنشائية وعدة يدوية',
+      st_petshop: 'مستلزمات حيوانات أليفة',
+      toast_cats_loaded: (n) => `تم تحميل أقسام متجر «${n}» تلقائياً`,
+      toast_cam_ios_ready: 'وجّه الكاميرا نحو الباركود (يدعم الآيفون)',
+      store_type_locked_note: 'مقفل — تم إضافة مواد بالفعل ولا يمكن تبديل صنف المتجر لتجنّب تضارب الأصناف.',
+      warn_store_type_title: 'تأكيد اختيار صنف المتجر',
+      warn_store_type_msg: (n) => `تم اختيار صنف المتجر «${n}». تنبيه مهم: بعد إضافة المواد لن يمكن تبديل صنف المتجر لتجنّب تضارب أصناف المواد. هل تريد الاستمرار؟`,
       notif_test_ok: 'إشعار تجريبي من ItemCheck — الإشعارات والتراكب جاهزان للعمل.'
     },
     en: {
-      app_ver: 'ItemCheck • Version 23.0',
+      app_ver: 'ItemCheck • Version 26.0',
       support_title: 'Support & Contact',
       support_sub: 'Developer Info & Direct Support',
       theme_toggle: 'Dark / Light Mode',
@@ -2759,10 +2909,31 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
       err_staff_import_mgr: 'Your app is in Employee Mode — Manager packages cannot be imported to protect purchase prices. Ask the Manager to export an Employee package.',
       toast_key_invalid_fmt: 'Invalid API key format (must contain only English letters/numbers without extra text)',
       paste_btn: 'Paste',
+      tab_pending: 'Pending',
+      tab_smart: 'Smart Import',
+      view_pending_btn: 'View Pending',
+      cam_snap_btn: 'Photo',
+      ob_title: 'Welcome to ItemCheck',
+      ob_sub: 'Set up your store in one step with tailored categories',
+      ob_store_lbl: 'Store Name',
+      ob_start_btn: 'Save & Open App',
+      st_restaurant: 'Restaurant & Cafe',
+      st_bakery: 'Bakery & Sweets',
+      st_butcher: 'Butcher & Frozen',
+      st_shoes: 'Shoes & Bags',
+      st_baby: 'Baby & Kids',
+      st_homeware: 'Homeware & Kitchen',
+      st_hardware: 'Hardware & Tools',
+      st_petshop: 'Pet Shop',
+      toast_cats_loaded: (n) => `Loaded default categories for "${n}"`,
+      toast_cam_ios_ready: 'Point camera at barcode (iPhone ready)',
+      store_type_locked_note: 'Locked — Items are already added, so the store type cannot be changed to avoid category conflicts.',
+      warn_store_type_title: 'Confirm Store Type',
+      warn_store_type_msg: (n) => `You selected "${n}". Important: Once items are added, the store type cannot be changed to prevent category conflicts. Continue?`,
       notif_test_ok: 'Test notification from ItemCheck — Alerts & overlay are ready.'
     },
     ku: {
-      app_ver: 'ItemCheck • وەشانی ٢٣.٠',
+      app_ver: 'ItemCheck • وەشانی ٢٦.٠',
       support_title: 'پاڵپشتی و پەیوەندی',
       support_sub: 'زانیاری گەشەپێدەر و پاڵپشتی ڕاستەوخۆ',
       theme_toggle: 'دۆخی تاریک / ڕووناک',
@@ -3095,6 +3266,27 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
       err_staff_import_mgr: 'بەرنامەکەت لە دۆخی (کارمەند)دایە — ناتوانرێت پاکێجی بەڕێوەبەر هاوردە بکرێت بۆ پاراستنی نرخی کڕین. داوای پاکێجی کارمەند لە بەڕێوەبەر بکە.',
       toast_key_invalid_fmt: 'ئەم دەقە کلیلی دروستی API نییە (تەنها پیت و ژمارەی ئینگلیزی قبووڵ دەکرێت)',
       paste_btn: 'لکاندن',
+      tab_pending: 'هەڵواسراوەکان',
+      tab_smart: 'تێخستنی زیرەک',
+      view_pending_btn: 'پیشاندانی هەڵواسراو',
+      cam_snap_btn: 'وێنە',
+      ob_title: 'بەخێربێیت بۆ ItemCheck',
+      ob_sub: 'فرۆشگاکەت بە یەک هەنگاو ڕێکبخە لەگەڵ بەشە گونجاوەکان',
+      ob_store_lbl: 'ناوی فرۆشگا',
+      ob_start_btn: 'پاشەکەوت و کردنەوەی بەرنامە',
+      st_restaurant: 'چێشتخانە و کافێ',
+      st_bakery: 'نانەوا و شیرینی',
+      st_butcher: 'گۆشتفرۆش و بەستوو',
+      st_shoes: 'پێڵاو و جانتا',
+      st_baby: 'پێداویستی منداڵان',
+      st_homeware: 'کەلوپەلی ناوماڵ و چێشتخانە',
+      st_hardware: 'کەرەستەی بیناسازی و ئامێر',
+      st_petshop: 'پێداویستی ئاژەڵی ماڵی',
+      toast_cats_loaded: (n) => `بەشەکانی فرۆشگای «${n}» بە شێوەی خۆکار بارکران`,
+      toast_cam_ios_ready: 'کامێرا ئاڕاستەی بارکۆد بکە (ئایفۆن چالاکە)',
+      store_type_locked_note: 'قفڵکراوە — کاڵا زیادکراوە و ناتوانرێت جۆری فرۆشگا بگۆڕدرێت بۆ ڕێگری لە تێکچوونی بەشەکان.',
+      warn_store_type_title: 'دڵنیاکردنەوەی جۆری فرۆشگا',
+      warn_store_type_msg: (n) => `جۆری فرۆشگای «${n}» هەڵبژێردرا. ئاگاداری گرنگ: دوای زیادکردنی کاڵاکان ناتوانرێت جۆری فرۆشگا بگۆڕدرێت بۆ ڕێگری لە تێکچوونی بەشەکان. بەردەوام دەبیت؟`,
       notif_test_ok: 'ئاگادارکردنەوەی تاقیکاری لە ItemCheck — ئاگادارکردنەوە و سەرشاشە ئامادەن.'
     }
   };
@@ -3120,23 +3312,163 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   ];
 
 
-  /* === [MOD-8.4 START] Store Types Catalog with Hand-Drawn SVG Icons === */
+  /* === [MOD-8.4 / MOD-24.3 / MOD-24.5 START] 20 Store Types + Sold Categories & Keywords Presets === */
   const STORE_TYPES = [
     { id: 'general',     key: 'st_general',     svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg>' },
-    { id: 'pharmacy',    key: 'st_pharmacy',    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10"/><path d="M7 12h10"/></svg>' },
     { id: 'grocery',     key: 'st_grocery',     svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 4-7"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="m9 11 1 9"/><path d="m15 11-1 9"/></svg>' },
+    { id: 'pharmacy',    key: 'st_pharmacy',    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10"/><path d="M7 12h10"/></svg>' },
+    { id: 'restaurant',  key: 'st_restaurant',  svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>' },
+    { id: 'bakery',      key: 'st_bakery',      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v2h8V6a4 4 0 0 0-4-4Z"/><path d="M4 10h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9Z"/></svg>' },
+    { id: 'butcher',     key: 'st_butcher',     svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5Z"/></svg>' },
     { id: 'electronics', key: 'st_electronics', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>' },
     { id: 'electrical',  key: 'st_electrical',  svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' },
     { id: 'shopping',    key: 'st_shopping',    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>' },
-    { id: 'furniture',   key: 'st_furniture',   svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2"/><path d="M20 18v2"/></svg>' },
-    { id: 'bookstore',   key: 'st_bookstore',   svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>' },
-    { id: 'toys',        key: 'st_toys',        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>' },
-    { id: 'stationery',  key: 'st_stationery',  svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>' },
+    { id: 'shoes',       key: 'st_shoes',       svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-3a2 2 0 0 1 2-2h3l3-4 4 4h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg>' },
     { id: 'cosmetics',   key: 'st_cosmetics',   svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>' },
-    { id: 'autoparts',   key: 'st_autoparts',   svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>' }
+    { id: 'baby',        key: 'st_baby',        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M9.5 15a3.5 3.5 0 0 0 5 0"/></svg>' },
+    { id: 'furniture',   key: 'st_furniture',   svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2"/><path d="M20 18v2"/></svg>' },
+    { id: 'homeware',    key: 'st_homeware',    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18"/><path d="M5 10v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-8"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>' },
+    { id: 'bookstore',   key: 'st_bookstore',   svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>' },
+    { id: 'stationery',  key: 'st_stationery',  svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>' },
+    { id: 'toys',        key: 'st_toys',        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>' },
+    { id: 'hardware',    key: 'st_hardware',    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/></svg>' },
+    { id: 'autoparts',   key: 'st_autoparts',   svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>' },
+    { id: 'petshop',     key: 'st_petshop',     svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>' }
   ];
   function getStoreTypeObj(id) { return STORE_TYPES.find(s => s.id === id) || STORE_TYPES[0]; }
-  /* === [MOD-8.4 END] === */
+
+  const STORE_CATEGORY_PRESETS = {
+    pharmacy: [
+      { id: 'cat_ph_meds', ar: 'أدوية وعلاجات', en: 'Medications', ku: 'دەرمان', color: '#35A86E', kw: 'حبوب، كبسول، شراب، مضاد، مسكن، بنادول، براسيتامول، أموكسيسيلين، قطرة، مرهم، tablet, syrup, capsule, antibiotic, painkiller' },
+      { id: 'cat_ph_vit',  ar: 'فيتامينات ومكملات', en: 'Vitamins & Supplements', ku: 'ڤیتامین و تەواوکەر', color: '#D49438', kw: 'فيتامين، أوميغا، زنك، كالسيوم، حديد، مكمل، بروتين، vitamin, omega, zinc, calcium, supplement' },
+      { id: 'cat_ph_skin', ar: 'عناية بالبشرة والشعر', en: 'Skincare & Hair', ku: 'چاودێری پێست و قژ', color: '#36A398', kw: 'كريم، غسول، واقي شمس، سيروم، مرطب، شامبو طبي، لوشن، cream, cleanser, sunscreen, serum, lotion' },
+      { id: 'cat_ph_medeq',ar: 'مستلزمات طبية', en: 'Medical Supplies', ku: 'پێداویستی پزیشکی', color: '#3A94C4', kw: 'شاش، لاصق، كمامة، قفازات، حقنة، جهاز ضغط، سكري، ميزان، bandage, mask, syringe, thermometer' },
+      { id: 'cat_ph_baby', ar: 'أطفال وحليب', en: 'Baby & Formula', ku: 'منداڵان و شیر', color: '#5E85D1', kw: 'حليب أطفال، نان، سيميلاك، حفاضات، بامبرز، رضاعة، لهاية، formula, diapers, baby' }
+    ],
+    restaurant: [
+      { id: 'cat_rs_sand', ar: 'ساندويتش وبرجر', en: 'Sandwiches & Burgers', ku: 'ساندویچ و بەرگر', color: '#D49438', kw: 'برجر، ساندويتش، شاورما، زنجر، تويستر، فاهيتا، صاج، فلافل، كرسبي، burger, sandwich, shawarma, zinger, twister' },
+      { id: 'cat_rs_main', ar: 'وجبات رئيسية ومشاوي', en: 'Main Dishes & Grill', ku: 'خواردنی سەرەکی و برژاو', color: '#CE5353', kw: 'تكة، كباب، قوزي، مندي، برياني، دجاج، سمك، بيتزا، باستا، معكرونة، ستيك، pizza, pasta, kebab, grill, rice' },
+      { id: 'cat_rs_app',  ar: 'مقبلات وسلطات', en: 'Appetizers & Salads', ku: 'خواردەمەنی پێشەکی و زەڵاتە', color: '#35A86E', kw: 'سلطة، حمص، متبل، تبولة، فنكر، بطاطا، شوربة، سوب، ثومية، salad, fries, soup, hummus' },
+      { id: 'cat_rs_bev',  ar: 'مشروبات وعصائر', en: 'Drinks & Juices', ku: 'خواردنەوە و شەربەت', color: '#3A94C4', kw: 'بيبسي، كولا، سفن، عصير، موهيتو، لبن، ماء، قهوة، شاي، نسكافيه، لاتيه، pepsi, juice, mojito, coffee, tea, water' },
+      { id: 'cat_rs_swt',  ar: 'حلويات', en: 'Desserts', ku: 'شیرینی', color: '#CE7B46', kw: 'كيك، كنافة، بقلاوة، وافل، كريب، آيس كريم، موطا، تشيز كيك، cake, crepe, waffle, dessert' }
+    ],
+    bakery: [
+      { id: 'cat_bk_bread', ar: 'خبز ومعجنات', en: 'Bread & Pastries', ku: 'نان و هەویرەمەنی', color: '#D49438', kw: 'خبز، صمون، توست، كرواسون، فطيرة، بيتزا، مناقيش، bread, croissant, pastry' },
+      { id: 'cat_bk_cakes', ar: 'كيك وتورتات', en: 'Cakes & Tortes', ku: 'کێک', color: '#CE7B46', kw: 'كيك، تورتة، كب كيك، تشيز كيك، ميل فوي، cake, cupcake, torte' },
+      { id: 'cat_bk_sweets',ar: 'حلويات شرقية وغربية', en: 'Sweets & Cookies', ku: 'شیرینی و بسکیت', color: '#CE5353', kw: 'بقلاوة، كنافة، معمول، بسكويت، كوكيز، دونات، شوكولاتة، baklava, cookies, donut' }
+    ],
+    butcher: [
+      { id: 'cat_bt_meat', ar: 'لحوم حمراء', en: 'Fresh Meat', ku: 'گۆشتی سوور', color: '#CE5353', kw: 'لحم، غنم، عجل، مفروم، شرحات، كفتة، كباب، معلاق، lamb, beef, minced, steak' },
+      { id: 'cat_bt_poul', ar: 'دواجن وأسماك', en: 'Poultry & Fish', ku: 'مریشک و ماسی', color: '#D49438', kw: 'دجاج، صدر، فخذ، أجنحة، سمك، روبيان، فيليه، chicken, breast, fish, shrimp' },
+      { id: 'cat_bt_froz', ar: 'مجمدات ومصنعات', en: 'Frozen Foods', ku: 'بەستووەکان', color: '#3A94C4', kw: 'برغر، ناغت، ستربس، نقانق، صوصج، بسطرمة، بطاطا مجمدة، burger, nuggets, sausage, frozen' }
+    ],
+    electronics: [
+      { id: 'cat_el_phone', ar: 'هواتف ذكية وأجهزة لوحية', en: 'Smartphones & Tablets', ku: 'مۆبایل و تابلێت', color: '#5E85D1', kw: 'ايفون، سامسونج، شاومي، هواوي، ايباد، تابلت، هاتف، موبايل، iphone, samsung, xiaomi, ipad, phone' },
+      { id: 'cat_el_acc',   ar: 'إكسسوارات وشواحن', en: 'Chargers & Accessories', ku: 'بارگاویکەر و ئێکسسوارات', color: '#35A86E', kw: 'شاحن، كيبل، كابل، سلك، باور بانك، كفر، جراب، لاصق شاشة، سماعة، charger, cable, powerbank, case, earbuds' },
+      { id: 'cat_el_pc',    ar: 'حواسيب وشبكات', en: 'Computers & Networking', ku: 'کۆمپیوتەر و تۆڕ', color: '#3A94C4', kw: 'لابتوب، ماوس، كيبورد، راوتر، فلاش، هارد، شاشة، طابعة، laptop, mouse, keyboard, router, ssd, printer' }
+    ],
+    electrical: [
+      { id: 'cat_ec_light', ar: 'إنارة ومصابيح', en: 'Lighting & Bulbs', ku: 'ڕووناکی و گڵۆپ', color: '#D49438', kw: 'لمبة، مصباح، ليد، سبوت، بروجكتر، ثريا، نيون، bulb, led, spotlight, lamp' },
+      { id: 'cat_ec_wire',  ar: 'أسلاك وقواطع وبلكات', en: 'Wires, Breakers & Switches', ku: 'وایەر و سویچ و بریکەر', color: '#3A94C4', kw: 'سلك، كيبل، قاطع، جوزة، سويتش، بلك، نقطة، محول، فيشة، wire, breaker, switch, socket, adapter' },
+      { id: 'cat_ec_appl',  ar: 'أجهزة كهربائية', en: 'Appliances', ku: 'ئامێرە کارەباییەکان', color: '#35A86E', kw: 'مروحة، سخان، مكواة، خلاط، غسالة، ثلاجة، مكنسة، مدفأة، fan, heater, iron, blender' }
+    ],
+    shopping: [
+      { id: 'cat_sh_men',  ar: 'ملابس رجالية', en: 'Men Clothing', ku: 'جلوبەرگی پیاوان', color: '#5E85D1', kw: 'قميص، بنطلون، جينز، تيشيرت، جاكيت، بدلة، سترة، shirt, jeans, jacket, tshirt' },
+      { id: 'cat_sh_wom',  ar: 'ملابس نسائية', en: 'Women Clothing', ku: 'جلوبەرگی خانمان', color: '#CE7B46', kw: 'فستان، عباية، بلوزة، تنورة، حجاب، شال، بدلة نسائية، dress, blouse, skirt, abaya' },
+      { id: 'cat_sh_kid',  ar: 'ملابس أطفال', en: 'Kids Clothing', ku: 'جلوبەرگی منداڵان', color: '#35A86E', kw: 'أطفال، ولادي، بناتي، بجامة، طقم، رضيع، kids, baby, pajama' },
+      { id: 'cat_sh_acc',  ar: 'إكسسوارات وساعات', en: 'Accessories & Watches', ku: 'ئێکسسوارات و کاتژمێر', color: '#D49438', kw: 'ساعة، نظارة، حزام، محفظة، قبعة، watch, sunglasses, belt, wallet' }
+    ],
+    shoes: [
+      { id: 'cat_so_men',  ar: 'أحذية رجالية ورياضية', en: 'Men & Sport Shoes', ku: 'پێڵاوی پیاوان و وەرزشی', color: '#5E85D1', kw: 'حذاء، رياضي، سنيكرز، بوت، صندل، نعال، شحاطة، sneakers, shoes, boots' },
+      { id: 'cat_so_wom',  ar: 'أحذية نسائية', en: 'Women Shoes', ku: 'پێڵاوی خانمان', color: '#CE7B46', kw: 'كعب، فلات، حذاء نسائي، صندل، heels, flats, sandals' },
+      { id: 'cat_so_bag',  ar: 'حقائب وسفر', en: 'Bags & Luggage', ku: 'جانتا', color: '#D49438', kw: 'حقيبة، جنطة، شنطة، ظهر، سفر، يد، bag, backpack, luggage' }
+    ],
+    cosmetics: [
+      { id: 'cat_cm_mkp',  ar: 'مكياج وتجميل', en: 'Makeup', ku: 'مەیکئەپ و جوانکاری', color: '#CE7B46', kw: 'حمرة، روج، فاونديشن، ماسكارا، آيلاينر، كحل، باودر، بلاشر، lipstick, foundation, mascara' },
+      { id: 'cat_cm_perf', ar: 'عطور ومعطرات', en: 'Perfumes & Fragrances', ku: 'بۆن', color: '#D49438', kw: 'عطر، بارفان، مسك، بخور، عود، سبلاش، معطر، perfume, eau de parfum, oud, mist' },
+      { id: 'cat_cm_care', ar: 'عناية بالبشرة والشعر', en: 'Skin & Hair Care', ku: 'چاودێری پێست و قژ', color: '#36A398', kw: 'سيروم، كريم، صبغة، ماسك، زيت شعر، شامبو، serum, mask, dye, shampoo' }
+    ],
+    baby: [
+      { id: 'cat_bb_care', ar: 'حفاضات وعناية', en: 'Diapers & Care', ku: 'دایبی و چاودێری', color: '#36A398', kw: 'حفاضات، بامبرز، مناديل مبللة، بودرة، كريم طفح، diapers, wipes, powder' },
+      { id: 'cat_bb_feed', ar: 'تغذية ورضاعات', en: 'Feeding & Bottles', ku: 'خۆراک و مەمە', color: '#3A94C4', kw: 'ممية، رضاعة، سيريلاك، حليب، لهاية، صدرية، bottle, pacifier, cerelac' },
+      { id: 'cat_bb_gear', ar: 'عربات وملابس', en: 'Strollers & Gear', ku: 'عەرەبانە و جلوبەرگ', color: '#5E85D1', kw: 'عربة، سرير، كرسي، بطانية، ملابس طفل، stroller, crib, blanket' }
+    ],
+    furniture: [
+      { id: 'cat_fn_liv',  ar: 'غرف جلوس وكنب', en: 'Living Room & Sofas', ku: 'ژووری دانیشتن و قەنەفە', color: '#D49438', kw: 'قنفة، تخم، كرسي، طاولة، ميز، مكتبة تلفاز، sofa, couch, chair, table' },
+      { id: 'cat_fn_bed',  ar: 'غرف نوم ومراتب', en: 'Bedroom & Mattresses', ku: 'ژووری نووستن و دۆشەک', color: '#5E85D1', kw: 'سرير، جرباية، كنتور، خزانة، دوشك، مرتبة، وسادة، bed, mattress, wardrobe, pillow' },
+      { id: 'cat_fn_dec',  ar: 'سجاد وستائر وديكور', en: 'Rugs, Curtains & Decor', ku: 'فەرش و پەردە و دیکۆر', color: '#36A398', kw: 'سجادة، زولية، بردة، ستارة، لوحة، مزهرية، مرآة، rug, carpet, curtain, mirror' }
+    ],
+    homeware: [
+      { id: 'cat_hw_cook', ar: 'أواني وقدور ومقالي', en: 'Cookware & Pots', ku: 'مەنجەڵ و تاوە', color: '#CE7B46', kw: 'جدر، قدر، طاوة، مقلاة، تيفال، جرانيت، صينية، pot, pan, tray, cookware' },
+      { id: 'cat_hw_tbl',  ar: 'أطقم سفرة وأكواب', en: 'Tableware & Cups', ku: 'قاپ و کوپ', color: '#3A94C4', kw: 'ماعون، صحن، كوب، قدح، استكان، ترمز، ملعقة، شوكة، سكين، plate, cup, glass, spoon' },
+      { id: 'cat_hw_org',  ar: 'حافظات وتنظيم', en: 'Storage & Organization', ku: 'پاشەکەوت و ڕێکخستن', color: '#35A86E', kw: 'حافظة، سلة، منظم، رف، علاقة، سطل، container, basket, organizer' }
+    ],
+    bookstore: [
+      { id: 'cat_bs_lit',  ar: 'كتب وروايات', en: 'Books & Novels', ku: 'کتێب و ڕۆمان', color: '#5E85D1', kw: 'كتاب، رواية، ديوان، قصة، موسوعة، قاموس، book, novel, story' },
+      { id: 'cat_bs_edu',  ar: 'كتب مدرسية وجامعية', en: 'Educational & Textbooks', ku: 'کتێبی خوێندن', color: '#35A86E', kw: 'ملزمة، منهج، أطلس، تعليم، كراسة، textbook, study, guide' },
+      { id: 'cat_bs_isl',  ar: 'كتب دينية وتاريخية', en: 'Religion & History', ku: 'ئایینی و مێژوو', color: '#D49438', kw: 'قرآن، مصحف، تفسير، تاريخ، سيرة، حديث، history, religion' }
+    ],
+    stationery: [
+      { id: 'cat_st_pen',  ar: 'أقلام وألوان', en: 'Pens & Colors', ku: 'قەڵەم و ڕەنگ', color: '#3A94C4', kw: 'قلم، جاف، رصاص، ماجيك، سبورة، تلوين، مائية، pen, pencil, marker, colors' },
+      { id: 'cat_st_pap',  ar: 'دفاتر وأوراق', en: 'Notebooks & Paper', ku: 'دەفتەر و کاغەز', color: '#35A86E', kw: 'دفتر، سجل، ورق، A4، كراسة، ستيكي نوت، ملف، فايل، notebook, paper, folder' },
+      { id: 'cat_st_off',  ar: 'أدوات هندسية ومكتبية', en: 'Office & Geometry', ku: 'ئامێری ئەندازەیی و ئۆفیس', color: '#D49438', kw: 'مسطرة، مقص، صمغ، لاصق، كابسة، دباسة، حاسبة، جنطة مدرسية، ruler, scissors, glue, stapler' }
+    ],
+    toys: [
+      { id: 'cat_ty_edu',  ar: 'ألعاب تعليمية وتركيب', en: 'Educational & Blocks', ku: 'یاری فێرکاری', color: '#35A86E', kw: 'ليغو، مكعبات، بازل، رسم، تعليمية، lego, puzzle, blocks' },
+      { id: 'cat_ty_act',  ar: 'سيارات ودمى', en: 'Cars & Dolls', ku: 'ئۆتۆمبێل و بووکەڵە', color: '#CE7B46', kw: 'سيارة، شحن، ريموت، باربي، دمية، طائرة، روبوت، car, doll, rc, robot' },
+      { id: 'cat_ty_gft',  ar: 'هدايا وبالونات', en: 'Gifts & Party', ku: 'دیاری و باڵۆن', color: '#5E85D1', kw: 'هدية، علبة، تغليف، بالون، نفاخة، شريط، gift, balloon, party' }
+    ],
+    hardware: [
+      { id: 'cat_hd_tool', ar: 'عدد ومفاتيح', en: 'Hand & Power Tools', ku: 'ئامێری دەستی و کارەبایی', color: '#D49438', kw: 'دريل، كوسرة، مفك، درنفيس، سبانة، بلايس، مطرقة، شاكوش، منشار، drill, screwdriver, wrench, hammer' },
+      { id: 'cat_hd_plmb', ar: 'صحيات ومياه', en: 'Plumbing & Pipes', ku: 'ئاوەڕۆ و بۆری', color: '#3A94C4', kw: 'بوري، أنبوب، حنفية، خلاط ماء، صمام، تفلون، مضخة، pipe, faucet, valve, pump' },
+      { id: 'cat_hd_pnt',  ar: 'أصباغ ومواد بناء', en: 'Paints & Building', ku: 'بۆیاخ و بیناسازی', color: '#35A86E', kw: 'صبغ، طلاء، فرشة، رولة، سيليكون، مسمار، برغي، قفل، كالون، paint, brush, screw, lock' }
+    ],
+    autoparts: [
+      { id: 'cat_au_oil',  ar: 'زيوت وفلاتر', en: 'Oils & Filters', ku: 'ڕۆن و فلتەر', color: '#D49438', kw: 'دهن، زيت محرك، فلتر، هواء، بانزين، ماء راديتر، سائل فرامل، oil, filter, coolant' },
+      { id: 'cat_au_part', ar: 'قطع غيار وبريك', en: 'Spare Parts & Brakes', ku: 'پارچەی یەدەگ و برێک', color: '#CE5353', kw: 'دسكات، بريك، بلك، بطارية، سير، قايش، لايت، ضو، brake, battery, spark, belt' },
+      { id: 'cat_au_care', ar: 'عناية وإكسسوارات', en: 'Car Care & Accessories', ku: 'خاوێنکردنەوە و ئێکسسوارات', color: '#3A94C4', kw: 'ملمع، شامبو سيارات، معطر، كفر، مساحات، wax, carwash, wiper' }
+    ],
+    petshop: [
+      { id: 'cat_pt_food', ar: 'طعام حيوانات', en: 'Pet Food', ku: 'خواردنی ئاژەڵ', color: '#35A86E', kw: 'دراي فود، طعام قطط، كلاب، طيور، سمك، بقول، بذور، cat food, dog food, bird' },
+      { id: 'cat_pt_care', ar: 'رمل ونظافة وإكسسوار', en: 'Litter, Care & Toys', ku: 'لم و پاککەرەوە و یاری', color: '#D49438', kw: 'رمل قطط، قفص، طوق، شامبو حيوانات، وعاء، litter, cage, collar, pet' }
+    ]
+  };
+
+  function applyStorePresetCategories(storeTypeId, replaceDefaultsOnly) {
+    const presetList = STORE_CATEGORY_PRESETS[storeTypeId];
+    if (!state.settings.catKeywords || typeof state.settings.catKeywords !== 'object') {
+      state.settings.catKeywords = Object.assign({}, DEFAULT_CAT_KEYWORDS);
+    }
+    if (!presetList || !presetList.length) {
+      if (replaceDefaultsOnly) {
+        const customCats = state.cats.filter(c => !c.isDefault && !c.isPreset);
+        state.cats = DEFAULT_CATS.map(c => Object.assign({}, c)).concat(customCats);
+      }
+      return;
+    }
+    const lang = curLang();
+    const newPresetCats = presetList.map(p => ({
+      id: p.id,
+      name: p[lang] || p.ar,
+      ar: p.ar, en: p.en, ku: p.ku,
+      color: p.color,
+      isPreset: true
+    }));
+    // Always keep 'عام' (General) as safe fallback at the end
+    const generalCat = { id: 'cat_general', name: tr('cat_general'), color: '#76889E', isDefault: true };
+    if (replaceDefaultsOnly) {
+      const customCats = state.cats.filter(c => !c.isDefault && !c.isPreset);
+      state.cats = newPresetCats.concat(customCats).concat([generalCat]);
+    } else {
+      newPresetCats.forEach(nc => {
+        if (!state.cats.some(c => c.id === nc.id)) state.cats.splice(Math.max(0, state.cats.length - 1), 0, nc);
+      });
+    }
+    presetList.forEach(p => {
+      state.settings.catKeywords[p.id] = p.kw;
+    });
+  }
+  /* === [MOD-8.4 / MOD-24.3 / MOD-24.5 END] === */
 
 
   /* === [MOD-10.1] Default Initial Category Keywords (Editable in Settings) === */
@@ -3165,6 +3497,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
     defaultCurrency: 'IQD',
     usdRate: 1500,
     backupFolder: DEFAULT_BACKUP_FOLDER,
+    onboardingDone: false,
     appRole: 'manager',
     geminiApiKey: '',
     catKeywords: Object.assign({}, DEFAULT_CAT_KEYWORDS),
@@ -3230,6 +3563,10 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   }
   function getCatDisplayName(cat) {
     if (!cat) return tr('cat_general');
+    if (cat.isPreset) {
+      const l = curLang();
+      if (cat[l]) return cat[l];
+    }
     if (DEFAULT_CAT_IDS.includes(cat.id)) {
       const arDef = DEFAULT_CATS.find(d => d.id === cat.id);
       if (cat.isDefault || (arDef && cat.name === arDef.name)) return tr(cat.id);
@@ -3996,6 +4333,11 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
     if (stSel) {
       const curSt = state.settings.storeType || 'general';
       stSel.innerHTML = STORE_TYPES.map(s => `<option value="${s.id}" ${s.id === curSt ? 'selected' : ''}>${escHtml(tr(s.key))}</option>`).join('');
+      const hasItems = state.items.length > 0;
+      stSel.disabled = hasItems;
+      stSel.style.opacity = hasItems ? '0.62' : '1';
+      const lNote = document.getElementById('icStoreTypeLockNote');
+      if (lNote) lNote.style.display = hasItems ? 'block' : 'none';
     }
     document.getElementById('icSetDaysInput').value = state.settings.alertDays;
     document.getElementById('icSetDaysBadge').textContent = tr('days_unit')(fmtNum(state.settings.alertDays));
@@ -4216,28 +4558,42 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
     if (winId === 'icSupportWindow') startSupportParticles();
     pushNavGuard();
   }
-  function closeSubWindow(winId) {
+  function closeSubWindow(winId, forceExit) {
+    if (winId === 'icItemsWindow' && !forceExit && currentItemView !== 'hub') {
+      switchItemTab('hub');
+      return;
+    }
     const el = document.getElementById(winId); if (!el) return;
     el.classList.remove('open'); el.setAttribute('aria-hidden', 'true');
+    if (winId === 'icItemsWindow') currentItemView = 'hub';
     if (winId === 'icSupportWindow') stopSupportParticles();
     if (!document.querySelector('.ic-subwin.open')) {
       document.body.classList.remove('ic-locked');
       const root = document.getElementById('icAppRoot'); if (root) root.classList.remove('pushed');
     }
   }
+  let currentItemView = 'hub';
   function switchItemTab(tabName) {
-    document.querySelectorAll('[data-item-tab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-item-tab') === tabName));
-    document.getElementById('icPaneAdd').classList.toggle('active', tabName === 'add');
-    document.getElementById('icPaneList').classList.toggle('active', tabName === 'list');
-    document.getElementById('icPaneNear').classList.toggle('active', tabName === 'near');
-    const stgPane = document.getElementById('icPaneStaging');
-    if (stgPane) stgPane.classList.toggle('active', tabName === 'staging');
-    if (tabName === 'list') renderItemsList();
-    if (tabName === 'near') renderNearExpiryList();
-    if (tabName === 'staging') renderStagingList();
+    if (tabName === 'staging') tabName = 'pending';
+    currentItemView = tabName || 'hub';
+    document.getElementById('icItemsHubPane').classList.toggle('active', currentItemView === 'hub');
+    document.getElementById('icPaneAdd').classList.toggle('active', currentItemView === 'add');
+    document.getElementById('icPaneList').classList.toggle('active', currentItemView === 'list');
+    document.getElementById('icPaneNear').classList.toggle('active', currentItemView === 'near');
+    document.getElementById('icPanePending').classList.toggle('active', currentItemView === 'pending');
+    document.getElementById('icPaneSmart').classList.toggle('active', currentItemView === 'smart');
+    if (currentItemView === 'list') renderItemsList();
+    if (currentItemView === 'near') renderNearExpiryList();
+    if (currentItemView === 'pending') renderStagingList();
+    if (currentItemView === 'smart') {
+      renderStagingList();
+      const spc = document.getElementById('icSmartPendingCnt');
+      if (spc) spc.textContent = fmtNum(state.stagingItems.length);
+    }
   }
 
   function resetItemForm(keepDraftClear) {
+    userPickedCatManually = false;
     document.getElementById('icItemForm').reset();
     document.getElementById('icEditItemId').value = '';
     state.formBarcodes = [];
@@ -4252,6 +4608,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   }
 
   function startEditItem(id) {
+    userPickedCatManually = true;
     const it = state.items.find(x => x.id === id); if (!it) return;
     openSubWindow('icItemsWindow'); switchItemTab('add');
     document.getElementById('icEditItemId').value = it.id;
@@ -4271,6 +4628,104 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
     document.getElementById('icCancelEditBtn').style.display = '';
     saveItemDraft();
   }
+
+
+  /* === [MOD-24.1 START] Pure-JS Offline 1D Barcode Decoder (EAN-13 / EAN-8 / UPC-A) + ZXing iOS Fallback === */
+  let zxingReaderPromise = null;
+  function loadZxingFallback() {
+    if (window.ZXing && window.ZXing.BrowserMultiFormatReader) return Promise.resolve(window.ZXing);
+    if (zxingReaderPromise) return zxingReaderPromise;
+    zxingReaderPromise = new Promise((resolve) => {
+      try {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';
+        s.async = true;
+        s.onload = () => resolve(window.ZXing || null);
+        s.onerror = () => resolve(null);
+        document.head.appendChild(s);
+      } catch(e) { resolve(null); }
+    });
+    return zxingReaderPromise;
+  }
+
+  // Compact Pure-JS EAN-13 / UPC-A / EAN-8 Scanline Decoder (100% Offline for iPhone)
+  const EAN_L = { '0001101':0,'0011001':1,'0010011':2,'0111101':3,'0100011':4,'0110001':5,'0101111':6,'0111011':7,'0110111':8,'0001011':9 };
+  const EAN_G = { '0100111':0,'0110011':1,'0011011':2,'0100001':3,'0011101':4,'0111001':5,'0000101':6,'0010001':7,'0001001':8,'0010111':9 };
+  const EAN_R = { '1110010':0,'1100110':1,'1101100':2,'1000010':3,'1011100':4,'1001110':5,'1010000':6,'1000100':7,'1001000':8,'1011000':9 };
+  const EAN_FIRST = { 'LLLLLL':0,'LLGLGG':1,'LLGGLG':2,'LLGGGL':3,'LGLLGG':4,'LGGLLG':5,'LGGGLL':6,'LGLGLG':7,'LGLGGL':8,'LGGLGL':9 };
+
+  function decodeEan13Scanline(gray, w) {
+    let min = 255, max = 0;
+    for (let x = 0; x < w; x++) { if (gray[x] < min) min = gray[x]; if (gray[x] > max) max = gray[x]; }
+    if (max - min < 38) return null;
+    const thr = (min + max) * 0.5;
+    const runs = [];
+    let cur = gray[0] < thr ? 1 : 0, len = 1;
+    for (let x = 1; x < w; x++) {
+      const b = gray[x] < thr ? 1 : 0;
+      if (b === cur) len++; else { runs.push({ b, len }); cur = b; len = 1; }
+    }
+    runs.push({ b: cur, len });
+    if (runs.length < 59) return null;
+
+    for (let i = 0; i <= runs.length - 59; i++) {
+      if (runs[i].b !== 1) continue;
+      const u = (runs[i].len + runs[i+1].len + runs[i+2].len) / 3;
+      if (u < 1 || runs[i].len > u * 1.8 || runs[i+1].len > u * 1.8 || runs[i+2].len > u * 1.8) continue;
+      // Check middle guard at i+27..31 and end guard at i+56..58
+      if (i + 58 >= runs.length) break;
+      const bits = [];
+      let ok = true;
+      for (let k = i; k <= i + 58; k++) {
+        const cnt = Math.round(runs[k].len / u);
+        if (cnt < 1 || cnt > 4) { ok = false; break; }
+        for (let z = 0; z < cnt; z++) bits.push(runs[k].b);
+      }
+      if (!ok || bits.length !== 95) continue;
+      const bstr = bits.join('');
+      if (!bstr.startsWith('101') || bstr.slice(45, 50) !== '01010' || !bstr.endsWith('101')) continue;
+      let pat = '', digits = '';
+      for (let g = 0; g < 6; g++) {
+        const seg = bstr.slice(3 + g * 7, 10 + g * 7);
+        if (EAN_L[seg] !== undefined) { pat += 'L'; digits += EAN_L[seg]; }
+        else if (EAN_G[seg] !== undefined) { pat += 'G'; digits += EAN_G[seg]; }
+        else { ok = false; break; }
+      }
+      if (!ok || EAN_FIRST[pat] === undefined) continue;
+      let full = String(EAN_FIRST[pat]) + digits;
+      for (let g = 0; g < 6; g++) {
+        const seg = bstr.slice(50 + g * 7, 57 + g * 7);
+        if (EAN_R[seg] !== undefined) full += EAN_R[seg];
+        else { ok = false; break; }
+      }
+      if (!ok || full.length !== 13) continue;
+      let sum = 0;
+      for (let d = 0; d < 12; d++) sum += Number(full[d]) * (d % 2 === 0 ? 1 : 3);
+      const chk = (10 - (sum % 10)) % 10;
+      if (chk === Number(full[12])) return full;
+    }
+    return null;
+  }
+
+  function decode1DFallbackFromCanvas(canvas) {
+    if (!canvas || !camProcCtx) return null;
+    const w = canvas.width, h = canvas.height;
+    const imgData = camProcCtx.getImageData(0, 0, w, h).data;
+    const rowGray = new Uint8Array(w);
+    const ys = [0.5, 0.42, 0.58, 0.34, 0.66];
+    for (const yf of ys) {
+      const y = Math.floor(h * yf);
+      const off = y * w * 4;
+      for (let x = 0; x < w; x++) {
+        const p = off + x * 4;
+        rowGray[x] = imgData[p];
+      }
+      const code = decodeEan13Scanline(rowGray, w);
+      if (code) return code;
+    }
+    return null;
+  }
+  /* === [MOD-24.1 END] === */
 
   /* === [MOD-8.1 START] Ultra-Power 1D-Priority Camera Barcode Engine (Glossy + Matte Preprocessing) === */
   let camStream = null, camRaf = null, camDetector = null, camTrack = null, camTorchOn = false, camCallback = null, camBusy = false;
@@ -4375,10 +4830,17 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
       statusEl.textContent = tr('cam_no_media'); return;
     }
     try {
-      camStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
-        audio: false
-      });
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        });
+      } catch(e1) {
+        camStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'environment' },
+          audio: false
+        });
+      }
       const video = document.getElementById('icCamVideo');
       video.srcObject = camStream;
       await video.play();
@@ -4411,46 +4873,57 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
       }
       const det = await initBarcodeDetector();
       if (det) { statusEl.textContent = tr('cam_aim_both'); scanLoop(video); }
-      else { statusEl.textContent = tr('cam_no_native'); }
+      else {
+        statusEl.textContent = tr('toast_cam_ios_ready');
+        loadZxingFallback().then(zx => {
+          if (zx && zx.BrowserMultiFormatReader && !window._icZxReader) {
+            try { window._icZxReader = new zx.BrowserMultiFormatReader(); } catch(e){}
+          }
+        });
+        scanLoop(video);
+      }
     } catch(err) { statusEl.textContent = tr('cam_err'); }
   }
 
   function scanLoop(video) {
-    if (!camStream || !camDetector) return;
+    if (!camStream) return;
     camRaf = requestAnimationFrame(async () => {
       if (!camStream) return;
       if (video.readyState >= 2 && !camBusy) {
         camBusy = true;
         camFrameIdx++;
         try {
-          // Pass 0: Full-res raw video; Pass 1 & 2: Enhanced glossy/matte cropped ROI
-          let source = video;
-          let fw = video.videoWidth || 640, fh = video.videoHeight || 480;
-          const mode = camFrameIdx % 3;
-          if (mode === 1 || mode === 2) {
-            const enhanced = buildEnhancedScanFrame(video, mode);
-            if (enhanced) { source = enhanced; fw = enhanced.width; fh = enhanced.height; }
-          }
-          const codes = await camDetector.detect(source);
-          const pick = pickPreferredBarcode(codes, fw, fh);
-          if (pick) {
-            if (pick.isLinear) {
-              // 1D linear barcode ALWAYS wins immediately!
-              finishScanHit(pick.value);
-              return;
-            } else {
-              // 2D QR code: wait 260ms grace window so any nearby 1D barcode wins first
+          if (camDetector) {
+            let source = video;
+            let fw = video.videoWidth || 640, fh = video.videoHeight || 480;
+            const mode = camFrameIdx % 3;
+            if (mode === 1 || mode === 2) {
+              const enhanced = buildEnhancedScanFrame(video, mode);
+              if (enhanced) { source = enhanced; fw = enhanced.width; fh = enhanced.height; }
+            }
+            const codes = await camDetector.detect(source);
+            const pick = pickPreferredBarcode(codes, fw, fh);
+            if (pick) {
+              if (pick.isLinear) { finishScanHit(pick.value); return; }
               const now = performance.now();
-              if (camPendingQr !== pick.value) {
-                camPendingQr = pick.value;
-                camPendingQrTs = now;
-              } else if (now - camPendingQrTs >= 260) {
-                finishScanHit(pick.value);
-                return;
+              if (camPendingQr !== pick.value) { camPendingQr = pick.value; camPendingQrTs = now; }
+              else if (now - camPendingQrTs >= 260) { finishScanHit(pick.value); return; }
+            } else if (camPendingQr && performance.now() - camPendingQrTs >= 420) {
+              camPendingQr = null;
+            }
+          } else {
+            // iOS Safari / Home Screen PWA Fallback: Pure-JS 1D + ZXing Multi-Format
+            const enhanced = buildEnhancedScanFrame(video, (camFrameIdx % 2) + 1);
+            if (enhanced) {
+              const ean = decode1DFallbackFromCanvas(enhanced);
+              if (ean) { finishScanHit(ean); return; }
+              if (window._icZxReader && camFrameIdx % 4 === 0) {
+                try {
+                  const res = window._icZxReader.decodeFromCanvas(enhanced);
+                  if (res && res.getText && res.getText()) { finishScanHit(String(res.getText()).trim()); return; }
+                } catch(e){}
               }
             }
-          } else if (camPendingQr && performance.now() - camPendingQrTs >= 420) {
-            camPendingQr = null;
           }
         } catch(e){}
         camBusy = false;
@@ -4693,7 +5166,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
     const fname = storeSlug ? `ItemCheck_${storeSlug}_${today}.json` : `ItemCheck_Backup_${today}.json`;
     const curRole = state.settings.appRole === 'staff' ? 'staff' : 'manager';
     const payload = {
-      app: 'ItemCheck', version: '23.0', packageRole: curRole,
+      app: 'ItemCheck', version: '26.0', packageRole: curRole,
       storeName: state.settings.storeName || '', backupFolder: state.settings.backupFolder || DEFAULT_BACKUP_FOLDER,
       exportedAt: new Date().toISOString(), settings: state.settings, categories: state.cats,
       items: buildExportItemsForRole(curRole)
@@ -4706,7 +5179,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
     const effectiveRole = (state.settings.appRole === 'staff') ? 'staff' : (targetRole === 'staff' ? 'staff' : 'manager');
     const fname = `ItemCheck_Items_${effectiveRole}_${today}.json`;
     const payload = {
-      app: 'ItemCheck', version: '23.0', exportType: 'items_list', packageRole: effectiveRole,
+      app: 'ItemCheck', version: '26.0', exportType: 'items_list', packageRole: effectiveRole,
       storeName: state.settings.storeName || '', exportedAt: new Date().toISOString(),
       categories: state.cats, items: buildExportItemsForRole(effectiveRole)
     };
@@ -4915,7 +5388,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
     if (sp) { sp.classList.add('fade-out'); sp.setAttribute('aria-hidden', 'true'); }
     setTimeout(() => {
       if (sp) sp.style.display = 'none';
-      setTimeout(maybeShowStartupAlert, 350);
+      openOnboardingIfNeeded();
     }, 820);
   }, 2600);
 
@@ -4935,7 +5408,8 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
       const raw = map[cat.id] || '';
       if (!raw) continue;
       const words = raw.split(/[,،\n]+/).map(w => w.trim().toLowerCase()).filter(Boolean);
-      if (words.some(w => low.includes(w))) return cat.id;
+      const catNames = [cat.name, cat.ar, cat.en, cat.ku].filter(Boolean).map(x => String(x).toLowerCase());
+      if (words.some(w => low.includes(w)) || catNames.some(cn => cn.length >= 2 && low.includes(cn))) return cat.id;
     }
     const gen = state.cats.find(c => c.id === 'cat_general');
     return gen ? gen.id : (state.cats[0] ? state.cats[0].id : 'cat_general');
@@ -4985,10 +5459,10 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
     });
     if (!added.length) { showToast(tr('toast_stage_none'), 'warn'); return 0; }
     state.stagingItems = added.concat(state.stagingItems);
-    state.stagingDrawerOpen = true;
     persistAllLayers();
     renderHubStats();
     renderStagingList();
+    switchItemTab('pending');
     showToast(tr('toast_stage_added')(fmtNum(added.length)), 'ok');
     return added.length;
   }
@@ -5373,12 +5847,8 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   }
 
   function syncStagingDrawerUI() {
-    const btn = document.getElementById('icStageDrawerBtn');
-    const drw = document.getElementById('icStageDrawer');
-    const lbl = document.getElementById('icStageDrawerLabel');
-    if (lbl) lbl.textContent = tr('stage_drawer_lbl')(fmtNum(state.stagingItems.length));
-    if (btn) btn.classList.toggle('open', !!state.stagingDrawerOpen);
-    if (drw) drw.classList.toggle('open', !!state.stagingDrawerOpen);
+    const spc = document.getElementById('icSmartPendingCnt');
+    if (spc) spc.textContent = fmtNum(state.stagingItems.length);
   }
 
   function renderStagingList() {
@@ -5517,9 +5987,29 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   const stSelEl = document.getElementById('icStoreTypeSelect');
   if (stSelEl) {
     stSelEl.addEventListener('change', () => {
-      state.settings.storeType = stSelEl.value || 'general';
-      saveSettings(); renderHubStats();
-      showToast(tr('toast_store_type')(tr(getStoreTypeObj(state.settings.storeType).key)), 'ok');
+      const prevType = state.settings.storeType || 'general';
+      const nextType = stSelEl.value || 'general';
+      if (state.items.length > 0) {
+        stSelEl.value = prevType;
+        showToast(tr('store_type_locked_note'), 'warn');
+        return;
+      }
+      if (nextType === prevType) return;
+      const typeLabel = tr(getStoreTypeObj(nextType).key);
+      showDangerConfirm({
+        title: tr('warn_store_type_title'),
+        message: tr('warn_store_type_msg')(typeLabel),
+        amber: true,
+        onConfirm: () => {
+          state.settings.storeType = nextType;
+          applyStorePresetCategories(nextType, true);
+          saveCats(false);
+          saveSettings(); renderAll();
+          showToast(tr('toast_cats_loaded')(typeLabel), 'ok');
+        }
+      });
+      // Revert select visually until user confirms
+      stSelEl.value = prevType;
     });
   }
 
@@ -5541,6 +6031,39 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   document.getElementById('icQuickScanBtn').onclick = () => openCameraScanner(tr('scan_formats'), lookupAndShowBarcode);
   document.getElementById('icQuickLookupBtn').onclick = () => lookupAndShowBarcode(document.getElementById('icQuickBarcodeInput').value);
   document.getElementById('icQuickBarcodeInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); lookupAndShowBarcode(e.target.value); } });
+
+
+  document.getElementById('icCamSnapInput').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    const url = URL.createObjectURL(f);
+    const img = new Image();
+    img.onload = async () => {
+      try {
+        if (!camProcCanvas) { camProcCanvas = document.createElement('canvas'); camProcCtx = camProcCanvas.getContext('2d', { willReadFrequently: true }); }
+        const maxW = 1000;
+        const sc = img.width > maxW ? (maxW / img.width) : 1;
+        camProcCanvas.width = Math.round(img.width * sc);
+        camProcCanvas.height = Math.round(img.height * sc);
+        camProcCtx.drawImage(img, 0, 0, camProcCanvas.width, camProcCanvas.height);
+        if (camDetector) {
+          const codes = await camDetector.detect(camProcCanvas);
+          if (codes && codes.length && codes[0].rawValue) { URL.revokeObjectURL(url); finishScanHit(String(codes[0].rawValue).trim()); return; }
+        }
+        const ean = decode1DFallbackFromCanvas(camProcCanvas);
+        if (ean) { URL.revokeObjectURL(url); finishScanHit(ean); return; }
+        const zx = await loadZxingFallback();
+        if (zx && zx.BrowserMultiFormatReader) {
+          const rdr = new zx.BrowserMultiFormatReader();
+          const res = rdr.decodeFromCanvas(camProcCanvas);
+          if (res && res.getText) { URL.revokeObjectURL(url); finishScanHit(String(res.getText()).trim()); return; }
+        }
+        showToast(tr('toast_stage_none'), 'warn');
+      } catch(err) { showToast(tr('toast_stage_none'), 'warn'); }
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  });
 
   document.getElementById('icCamCloseBtn').onclick = closeCameraScanner;
   document.getElementById('icCamManualGo').onclick = () => {
@@ -5615,7 +6138,7 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   };
 
   // Hub Navigation
-  document.getElementById('icOpenItemsBtn').onclick = () => { state.listCatFilter = 'all'; openSubWindow('icItemsWindow'); switchItemTab('list'); };
+  document.getElementById('icOpenItemsBtn').onclick = () => { state.listCatFilter = 'all'; openSubWindow('icItemsWindow'); switchItemTab('hub'); };
   document.getElementById('icOpenCatsBtn').onclick = () => openSubWindow('icCatsWindow');
   document.getElementById('icOpenSettingsBtn').onclick = () => openSubWindow('icSettingsWindow');
   document.getElementById('icStatTotalBtn').onclick = () => { state.listCatFilter = 'all'; openSubWindow('icItemsWindow'); switchItemTab('list'); };
@@ -5625,11 +6148,26 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   document.querySelectorAll('[data-close-win]').forEach(b => { b.onclick = () => closeSubWindow(b.getAttribute('data-close-win')); });
   document.querySelectorAll('[data-item-tab]').forEach(b => { b.onclick = () => switchItemTab(b.getAttribute('data-item-tab')); });
   document.getElementById('icJumpToAddBtn').onclick = () => { resetItemForm(); switchItemTab('add'); };
-  document.getElementById('icOpenSetFromNear').onclick = () => { closeSubWindow('icItemsWindow'); openSubWindow('icSettingsWindow'); };
+  document.getElementById('icOpenSetFromNear').onclick = () => { closeSubWindow('icItemsWindow', true); openSubWindow('icSettingsWindow'); };
   document.getElementById('icActiveCatPill').onclick = () => { state.listCatFilter = 'all'; renderItemsList(); };
 
+  let userPickedCatManually = false;
   ['icInBarcode', 'icInName', 'icInBuy', 'icInSell', 'icInExpiry', 'icInCat'].forEach(id => {
     const el = document.getElementById(id); if (el) { el.addEventListener('input', saveItemDraft); el.addEventListener('change', saveItemDraft); }
+  });
+  document.getElementById('icInCat').addEventListener('change', () => { userPickedCatManually = true; });
+  document.getElementById('icInName').addEventListener('input', () => {
+    if (userPickedCatManually || document.getElementById('icEditItemId').value) return;
+    const nm = document.getElementById('icInName').value.trim();
+    if (nm.length < 2) return;
+    const matchedId = autoClassifyByKeywords(nm);
+    if (matchedId) {
+      const sel = document.getElementById('icInCat');
+      if (sel && sel.value !== matchedId && state.cats.some(c => c.id === matchedId)) {
+        sel.value = matchedId;
+        saveItemDraft();
+      }
+    }
   });
 
   // [MOD-7.7] Danger Confirmation for Discard Draft, Clear Form, Cancel Edit
@@ -6069,10 +6607,8 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
 
 
   /* === [MOD-15.1 / MOD-15.2 / MOD-15.3] Role, Staging Drawer & Items Package Export Wiring === */
-  document.getElementById('icStageDrawerBtn').onclick = () => {
-    state.stagingDrawerOpen = !state.stagingDrawerOpen;
-    syncStagingDrawerUI();
-  };
+  const openPendBtn = document.getElementById('icOpenPendingFromSmartBtn');
+  if (openPendBtn) openPendBtn.onclick = () => switchItemTab('pending');
 
   document.getElementById('icRolePair').addEventListener('click', e => {
     const b = e.target.closest('[data-set-role]'); if (!b) return;
@@ -6097,8 +6633,69 @@ button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label 
   document.getElementById('icExpPkgManagerBtn').onclick = () => { expRoleModal.classList.remove('open'); exportItemsPackage('manager'); };
   document.getElementById('icExpPkgStaffBtn').onclick = () => { expRoleModal.classList.remove('open'); exportItemsPackage('staff'); };
 
+
+  /* === [MOD-24.4] First-Launch Onboarding Wizard Logic === */
+  function openOnboardingIfNeeded() {
+    if (state.settings.onboardingDone) { setTimeout(maybeShowStartupAlert, 350); return; }
+    const ob = document.getElementById('icOnboardingModal');
+    if (!ob) return;
+    const obSt = document.getElementById('icObStoreType');
+    if (obSt) {
+      const curSt = state.settings.storeType || 'general';
+      obSt.innerHTML = STORE_TYPES.map(s => `<option value="${s.id}" ${s.id === curSt ? 'selected' : ''}>${escHtml(tr(s.key))}</option>`).join('');
+    }
+    document.getElementById('icObStoreName').value = state.settings.storeName || '';
+    document.querySelectorAll('#icObLangTri [data-ob-lang]').forEach(b => b.classList.toggle('active', b.getAttribute('data-ob-lang') === curLang()));
+    document.querySelectorAll('#icObCurPair [data-ob-cur]').forEach(b => b.classList.toggle('active', b.getAttribute('data-ob-cur') === (state.settings.defaultCurrency || 'IQD')));
+    ob.classList.add('open');
+    ob.setAttribute('aria-hidden', 'false');
+  }
+  document.getElementById('icObLangTri').addEventListener('click', e => {
+    const b = e.target.closest('[data-ob-lang]'); if (!b) return;
+    state.settings.lang = b.getAttribute('data-ob-lang');
+    applyStaticTranslations();
+    const obSt = document.getElementById('icObStoreType');
+    if (obSt) {
+      const curSt = obSt.value || state.settings.storeType || 'general';
+      obSt.innerHTML = STORE_TYPES.map(s => `<option value="${s.id}" ${s.id === curSt ? 'selected' : ''}>${escHtml(tr(s.key))}</option>`).join('');
+    }
+    document.querySelectorAll('#icObLangTri [data-ob-lang]').forEach(x => x.classList.toggle('active', x.getAttribute('data-ob-lang') === curLang()));
+  });
+  document.getElementById('icObCurPair').addEventListener('click', e => {
+    const b = e.target.closest('[data-ob-cur]'); if (!b) return;
+    const c = b.getAttribute('data-ob-cur') === 'USD' ? 'USD' : 'IQD';
+    state.settings.defaultCurrency = c;
+    document.querySelectorAll('#icObCurPair [data-ob-cur]').forEach(x => x.classList.toggle('active', x.getAttribute('data-ob-cur') === c));
+  });
+  document.getElementById('icObStartBtn').onclick = () => {
+    const chosenType = document.getElementById('icObStoreType').value || 'general';
+    const typeLabel = tr(getStoreTypeObj(chosenType).key);
+    showDangerConfirm({
+      title: tr('warn_store_type_title'),
+      message: tr('warn_store_type_msg')(typeLabel),
+      amber: true,
+      onConfirm: () => {
+        state.settings.storeName = (document.getElementById('icObStoreName').value || '').trim();
+        state.settings.storeType = chosenType;
+        state.settings.onboardingDone = true;
+        applyStorePresetCategories(chosenType, true);
+        state.formBuyCur = state.settings.defaultCurrency || 'IQD';
+        state.formSellCur = state.settings.defaultCurrency || 'IQD';
+        saveCats(false);
+        saveSettings();
+        applyStaticTranslations();
+        renderAll();
+        const ob = document.getElementById('icOnboardingModal');
+        ob.classList.remove('open');
+        ob.setAttribute('aria-hidden', 'true');
+        showToast(tr('toast_cats_loaded')(typeLabel), 'ok');
+        setTimeout(maybeShowStartupAlert, 400);
+      }
+    });
+  };
+
   global.ItemCheckApp = {
-    version: '23.0',
+    version: '26.0',
     setTheme, setPalette, applyTextScale, exportJsonBackup, openCameraScanner,
     requestPhoneNotifPermission, requestOverlayPermission, pickBackupFolder
   };

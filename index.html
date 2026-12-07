@@ -60,7 +60,7 @@
 
 <style id="icMainStyle">
 /* ============================================================================
-   ITEMCHECK v19.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
+   ITEMCHECK v20.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
    MOD-7.1: Add-Item Form Order -> Item Name First, Barcode Second
    MOD-7.2: Support Window -> Removed 4 Pillars + Interactive Theme-Adaptive Golden Particles
    MOD-7.3: Borderless Enlarged Theme-Adaptive Store Name & Icon
@@ -205,25 +205,27 @@ button, input, select, textarea, label { font-family: inherit; touch-action: man
 body.ic-locked { overflow: hidden; }
 
 /* Splash Screen */
+/* === [MOD-20.2 START] 3x Slower Graceful Splash Screen Animation === */
 .ic-splash {
   position: fixed; inset: 0; z-index: 99999;
   background: var(--ic-splash-bg);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
   padding: 28px; opacity: 1; visibility: visible;
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.15s ease;
 }
 .ic-splash.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
 .ic-splash-icon {
   width: 104px; height: 104px; border-radius: 26px;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28); border: 1px solid var(--ic-border);
-  opacity: 0; transform: scale(0.90) translateY(8px);
-  animation: icSplashIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+  opacity: 0; transform: scale(0.86) translateY(12px);
+  animation: icSplashIn 1.95s cubic-bezier(0.22, 1, 0.36, 1) 0.20s forwards;
 }
 .ic-splash-text {
   height: 34px; width: auto; max-width: 196px; object-fit: contain;
-  opacity: 0; transform: translateY(10px);
-  animation: icSplashIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
+  opacity: 0; transform: translateY(12px);
+  animation: icSplashIn 1.95s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
 }
+/* === [MOD-20.2 END] === */
 @keyframes icSplashIn { to { opacity: 1; transform: scale(1) translateY(0); } }
 
 .ic-app-root {
@@ -1124,6 +1126,13 @@ html[dir="ltr"] .ic-stage-card { padding: 11px 11px 11px 13px; }
 }
 /* === [MOD-17.1 END] === */
 
+
+/* === [MOD-20.1 START] Prevent Accidental UI Text Selection & Clean API Key Field === */
+button, .ic-btn, .ic-hub-btn, .ic-tab-btn, .ic-sheet h3, .ic-confirm-msg, label {
+  -webkit-user-select: none; user-select: none;
+}
+/* === [MOD-20.1 END] === */
+
 </style>
 </head>
 <body>
@@ -1229,7 +1238,7 @@ html[dir="ltr"] .ic-stage-card { padding: 11px 11px 11px 13px; }
     </section>
 
     <footer class="ic-home-footer">
-      <span id="icFooterVersion">ItemCheck • الإصدار 19.0</span>
+      <span id="icFooterVersion">ItemCheck • الإصدار 20.0</span>
       <span>•</span>
       <button type="button" class="ic-footer-link" id="icFooterSupportBtn" data-i18n="support_title">الدعم والتواصل</button>
     </footer>
@@ -1816,7 +1825,7 @@ html[dir="ltr"] .ic-stage-card { padding: 11px 11px 11px 13px; }
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span data-i18n="quick_backup">نسخة احتياطية سريعة</span>
           </span>
-          <span class="ic-count-pill">ItemCheck v19.0</span>
+          <span class="ic-count-pill">ItemCheck v20.0</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="ic-btn ok" id="icSupExportBtn" data-i18n="export_backup">تصدير نسخة</button>
@@ -1981,7 +1990,10 @@ html[dir="ltr"] .ic-stage-card { padding: 11px 11px 11px 13px; }
     </div>
     <div class="ic-field" style="margin-bottom:12px;">
       <label for="icModalGeminiInput" data-i18n="ai_paste_key_lbl">الصق مفتاح Gemini API هنا</label>
-      <input type="text" class="ic-input" id="icModalGeminiInput" placeholder="AIza..." autocomplete="off" style="direction:ltr;">
+      <div class="ic-input-row">
+        <input type="text" class="ic-input" id="icModalGeminiInput" placeholder="AQ.Ab8... / AIza..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="direction:ltr;">
+        <button type="button" class="ic-btn sm" id="icModalGeminiClearBtn" data-i18n="clear">مسح</button>
+      </div>
     </div>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
       <button type="button" class="ic-btn ok" id="icModalGeminiSaveBtn" data-i18n="ai_save_continue">حفظ ومتابعة</button>
@@ -2046,6 +2058,8 @@ html[dir="ltr"] .ic-stage-card { padding: 11px 11px 11px 13px; }
    - MOD-18.1: Removed iOS 26 sticky scroll-edge blur on sub-window topbars + clean subtitle ellipsis
    - MOD-18.2: Added 4th CacheStorage persistence layer + full items & staging auto-recovery for iOS Home Screen PWA
    - MOD-19.1: Replaced official app icon across all placements with ItemCheck_Icon_v2.png (+ 180x180 PNG apple-touch-icon)
+   - MOD-20.1: Prevented accidental UI text selection on mobile + added Clear button & strict AQ./AIza key validation
+   - MOD-20.2: Slowed splash screen icon & logo animation by 3x for a graceful entrance
                including numbers, dates, currencies, categories, and all dynamic messages
    ============================================================================ */
 (function(global){
@@ -2071,7 +2085,7 @@ html[dir="ltr"] .ic-stage-card { padding: 11px 11px 11px 13px; }
   /* === [MOD-7.10 START] Complete Trilingual Dictionary (AR / EN / KU) === */
   const I18N = {
     ar: {
-      app_ver: 'ItemCheck • الإصدار ١٩.٠',
+      app_ver: 'ItemCheck • الإصدار ٢٠.٠',
       support_title: 'الدعم والتواصل',
       support_sub: 'معلومات المطور والدعم المباشر',
       theme_toggle: 'الوضع المظلم / الفاتح',
@@ -2402,10 +2416,11 @@ html[dir="ltr"] .ic-stage-card { padding: 11px 11px 11px 13px; }
       toast_role_mgr: 'تم التبديل إلى نسخة المدير (كامل الصلاحيات)',
       toast_role_staff: 'تم التبديل إلى نسخة الموظف (إخفاء أسعار الشراء)',
       err_staff_import_mgr: 'نسختك مفعّلة كـ (موظف) — لا يمكن استيراد قائمة المدير لحماية أسعار الشراء. اطلب من المدير تصدير نسخة مخصصة للموظف.',
+      toast_key_invalid_fmt: 'النص الملصق ليس مفتاح Gemini API صحيحاً (يجب أن يبدأ بـ AQ. أو AIza بدون حروف عربية)',
       notif_test_ok: 'إشعار تجريبي من ItemCheck — الإشعارات والتراكب جاهزان للعمل.'
     },
     en: {
-      app_ver: 'ItemCheck • Version 19.0',
+      app_ver: 'ItemCheck • Version 20.0',
       support_title: 'Support & Contact',
       support_sub: 'Developer Info & Direct Support',
       theme_toggle: 'Dark / Light Mode',
@@ -2736,10 +2751,11 @@ html[dir="ltr"] .ic-stage-card { padding: 11px 11px 11px 13px; }
       toast_role_mgr: 'Switched to Manager Mode (Full Access)',
       toast_role_staff: 'Switched to Employee Mode (Purchase Prices Hidden)',
       err_staff_import_mgr: 'Your app is in Employee Mode — Manager packages cannot be imported to protect purchase prices. Ask the Manager to export an Employee package.',
+      toast_key_invalid_fmt: 'Invalid Gemini API key format (must start with AQ. or AIza without extra text)',
       notif_test_ok: 'Test notification from ItemCheck — Alerts & overlay are ready.'
     },
     ku: {
-      app_ver: 'ItemCheck • وەشانی ١٩.٠',
+      app_ver: 'ItemCheck • وەشانی ٢٠.٠',
       support_title: 'پاڵپشتی و پەیوەندی',
       support_sub: 'زانیاری گەشەپێدەر و پاڵپشتی ڕاستەوخۆ',
       theme_toggle: 'دۆخی تاریک / ڕووناک',
@@ -3070,6 +3086,7 @@ html[dir="ltr"] .ic-stage-card { padding: 11px 11px 11px 13px; }
       toast_role_mgr: 'گۆڕدرا بۆ وەشانی بەڕێوەبەر (دەسەڵاتی تەواو)',
       toast_role_staff: 'گۆڕدرا بۆ وەشانی کارمەند (شاردنەوەی نرخی کڕین)',
       err_staff_import_mgr: 'بەرنامەکەت لە دۆخی (کارمەند)دایە — ناتوانرێت پاکێجی بەڕێوەبەر هاوردە بکرێت بۆ پاراستنی نرخی کڕین. داوای پاکێجی کارمەند لە بەڕێوەبەر بکە.',
+      toast_key_invalid_fmt: 'ئەم دەقە کلیلی دروستی Gemini API نییە (دەبێت بە AQ. یان AIza دەستپێبکات)',
       notif_test_ok: 'ئاگادارکردنەوەی تاقیکاری لە ItemCheck — ئاگادارکردنەوە و سەرشاشە ئامادەن.'
     }
   };
@@ -3390,6 +3407,9 @@ html[dir="ltr"] .ic-stage-card { padding: 11px 11px 11px 13px; }
       if (!state.settings.usdRate || Number(state.settings.usdRate) <= 0) state.settings.usdRate = 1500;
       if (!state.settings.backupFolder) state.settings.backupFolder = DEFAULT_BACKUP_FOLDER;
       if (state.settings.lang !== 'en' && state.settings.lang !== 'ku') state.settings.lang = 'ar';
+      if (state.settings.geminiApiKey && !/^(AQ\.|AIza)[A-Za-z0-9._-]{16,}$/.test(state.settings.geminiApiKey)) {
+        state.settings.geminiApiKey = '';
+      }
       state.settings.textScale = Math.max(85, Math.min(120, Number(state.settings.textScale) || 100));
     } catch(e) { state.settings = Object.assign({}, DEFAULT_SETTINGS); }
 
@@ -4665,7 +4685,7 @@ html[dir="ltr"] .ic-stage-card { padding: 11px 11px 11px 13px; }
     const fname = storeSlug ? `ItemCheck_${storeSlug}_${today}.json` : `ItemCheck_Backup_${today}.json`;
     const curRole = state.settings.appRole === 'staff' ? 'staff' : 'manager';
     const payload = {
-      app: 'ItemCheck', version: '19.0', packageRole: curRole,
+      app: 'ItemCheck', version: '20.0', packageRole: curRole,
       storeName: state.settings.storeName || '', backupFolder: state.settings.backupFolder || DEFAULT_BACKUP_FOLDER,
       exportedAt: new Date().toISOString(), settings: state.settings, categories: state.cats,
       items: buildExportItemsForRole(curRole)
@@ -4678,7 +4698,7 @@ html[dir="ltr"] .ic-stage-card { padding: 11px 11px 11px 13px; }
     const effectiveRole = (state.settings.appRole === 'staff') ? 'staff' : (targetRole === 'staff' ? 'staff' : 'manager');
     const fname = `ItemCheck_Items_${effectiveRole}_${today}.json`;
     const payload = {
-      app: 'ItemCheck', version: '19.0', exportType: 'items_list', packageRole: effectiveRole,
+      app: 'ItemCheck', version: '20.0', exportType: 'items_list', packageRole: effectiveRole,
       storeName: state.settings.storeName || '', exportedAt: new Date().toISOString(),
       categories: state.cats, items: buildExportItemsForRole(effectiveRole)
     };
@@ -4888,8 +4908,8 @@ html[dir="ltr"] .ic-stage-card { padding: 11px 11px 11px 13px; }
       if (sp) sp.style.display = 'none';
       if (root) root.classList.add('ready');
       setTimeout(maybeShowStartupAlert, 480);
-    }, 520);
-  }, 1150);
+    }, 1150);
+  }, 3450);
 
 
   /* === [MOD-10.1 START] Hybrid Smart Invoice/Table Importer, Keyword Classifier & Staging Engine === */
@@ -5980,8 +6000,22 @@ html[dir="ltr"] .ic-stage-card { padding: 11px 11px 11px 13px; }
   });
   document.getElementById('icModalGeminiCancelBtn').onclick = closeApiKeySetupModal;
   apiKeyModal.onclick = e => { if (e.target === apiKeyModal) closeApiKeySetupModal(); };
+  function isValidGeminiKeyShape(k) {
+    if (!k) return true;
+    return /^(AQ\.|AIza)[A-Za-z0-9._-]{16,}$/.test(k);
+  }
+  const clrModalKeyBtn = document.getElementById('icModalGeminiClearBtn');
+  if (clrModalKeyBtn) clrModalKeyBtn.onclick = () => {
+    const inp = document.getElementById('icModalGeminiInput');
+    if (inp) { inp.value = ''; inp.focus(); }
+  };
+
   document.getElementById('icModalGeminiSaveBtn').onclick = () => {
     const val = (document.getElementById('icModalGeminiInput').value || '').replace(/[\s"']+/g, '');
+    if (val && !isValidGeminiKeyShape(val)) {
+      showToast(tr('toast_key_invalid_fmt'), 'danger');
+      return;
+    }
     state.settings.geminiApiKey = val;
     saveSettings();
     renderSettingsUI();
@@ -6041,7 +6075,7 @@ html[dir="ltr"] .ic-stage-card { padding: 11px 11px 11px 13px; }
   document.getElementById('icExpPkgStaffBtn').onclick = () => { expRoleModal.classList.remove('open'); exportItemsPackage('staff'); };
 
   global.ItemCheckApp = {
-    version: '19.0',
+    version: '20.0',
     setTheme, setPalette, applyTextScale, exportJsonBackup, openCameraScanner,
     requestPhoneNotifPermission, requestOverlayPermission, pickBackupFolder
   };

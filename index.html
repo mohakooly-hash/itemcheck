@@ -58,7 +58,7 @@
 
 <style id="icMainStyle">
 /* ============================================================================
-   ITEMCHECK v12.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
+   ITEMCHECK v13.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
    MOD-7.1: Add-Item Form Order -> Item Name First, Barcode Second
    MOD-7.2: Support Window -> Removed 4 Pillars + Interactive Theme-Adaptive Golden Particles
    MOD-7.3: Borderless Enlarged Theme-Adaptive Store Name & Icon
@@ -1167,7 +1167,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
     </section>
 
     <footer class="ic-home-footer">
-      <span id="icFooterVersion">ItemCheck • الإصدار 12.0</span>
+      <span id="icFooterVersion">ItemCheck • الإصدار 13.0</span>
       <span>•</span>
       <button type="button" class="ic-footer-link" id="icFooterSupportBtn" data-i18n="support_title">الدعم والتواصل</button>
     </footer>
@@ -1739,7 +1739,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span data-i18n="quick_backup">نسخة احتياطية سريعة</span>
           </span>
-          <span class="ic-count-pill">ItemCheck v12.0</span>
+          <span class="ic-count-pill">ItemCheck v13.0</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="ic-btn ok" id="icSupExportBtn" data-i18n="export_backup">تصدير نسخة</button>
@@ -1943,6 +1943,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
    - MOD-10.1: Hybrid Smart Receipt/Table Staging Engine (Offline XLSX/DOCX/CSV/Text + Optional Gemini AI Camera/Photo/PDF + Editable Auto-Category Keywords)
    - MOD-11.1: Prominent Gemini API Key setup button & instant modal in Staging + moved Smart Import group to top of Settings + multi-line toast wrapping
    - MOD-12.1: Fixed Gemini key button click reliability (z-index 380 + delegated click), added menu/price-list extraction + HEIC raw fallback + gemini-2.0-flash fallback + real error display
+   - MOD-13.1: Support new AQ. Gemini API keys via x-goog-api-key header + automatic whitespace/quote sanitization
                including numbers, dates, currencies, categories, and all dynamic messages
    ============================================================================ */
 (function(global){
@@ -1968,7 +1969,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
   /* === [MOD-7.10 START] Complete Trilingual Dictionary (AR / EN / KU) === */
   const I18N = {
     ar: {
-      app_ver: 'ItemCheck • الإصدار ١٢.٠',
+      app_ver: 'ItemCheck • الإصدار ١٣.٠',
       support_title: 'الدعم والتواصل',
       support_sub: 'معلومات المطور والدعم المباشر',
       theme_toggle: 'الوضع المظلم / الفاتح',
@@ -2290,7 +2291,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
       notif_test_ok: 'إشعار تجريبي من ItemCheck — الإشعارات والتراكب جاهزان للعمل.'
     },
     en: {
-      app_ver: 'ItemCheck • Version 12.0',
+      app_ver: 'ItemCheck • Version 13.0',
       support_title: 'Support & Contact',
       support_sub: 'Developer Info & Direct Support',
       theme_toggle: 'Dark / Light Mode',
@@ -2612,7 +2613,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
       notif_test_ok: 'Test notification from ItemCheck — Alerts & overlay are ready.'
     },
     ku: {
-      app_ver: 'ItemCheck • وەشانی ١٢.٠',
+      app_ver: 'ItemCheck • وەشانی ١٣.٠',
       support_title: 'پاڵپشتی و پەیوەندی',
       support_sub: 'زانیاری گەشەپێدەر و پاڵپشتی ڕاستەوخۆ',
       theme_toggle: 'دۆخی تاریک / ڕووناک',
@@ -4452,7 +4453,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
     const today = new Date().toISOString().slice(0, 10);
     const storeSlug = (state.settings.storeName || '').trim().replace(/[^\u0600-\u06FFa-zA-Z0-9_-]+/g, '_');
     const fname = storeSlug ? `ItemCheck_${storeSlug}_${today}.json` : `ItemCheck_Backup_${today}.json`;
-    const payload = { app: 'ItemCheck', version: '12.0', storeName: state.settings.storeName || '', backupFolder: state.settings.backupFolder || DEFAULT_BACKUP_FOLDER, exportedAt: new Date().toISOString(), settings: state.settings, categories: state.cats, items: state.items };
+    const payload = { app: 'ItemCheck', version: '13.0', storeName: state.settings.storeName || '', backupFolder: state.settings.backupFolder || DEFAULT_BACKUP_FOLDER, exportedAt: new Date().toISOString(), settings: state.settings, categories: state.cats, items: state.items };
     executeReliableExport(tr('export_json_title'), fname, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8', true);
   }
 
@@ -4964,14 +4965,26 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
   }
 
   async function callGeminiModel(model, apiKey, prompt, mime, b64) {
-    return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: b64 } }] }],
-        generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
-      })
+    const cleanKey = String(apiKey || '').replace(/[\s"']+/g, '');
+    const bodyStr = JSON.stringify({
+      contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: b64 } }] }],
+      generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
     });
+    // [MOD-13.1] Prefer x-goog-api-key header for new AQ. keys; fallback to ?key= if needed
+    let r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cleanKey },
+      body: bodyStr
+    });
+    if (!r.ok && (r.status === 400 || r.status === 401)) {
+      const r2 = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: bodyStr
+      });
+      if (r2.ok) return r2;
+    }
+    return r;
   }
 
   async function extractWithGeminiAI(file, isImage) {
@@ -5692,7 +5705,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
   document.getElementById('icModalGeminiCancelBtn').onclick = closeApiKeySetupModal;
   apiKeyModal.onclick = e => { if (e.target === apiKeyModal) closeApiKeySetupModal(); };
   document.getElementById('icModalGeminiSaveBtn').onclick = () => {
-    const val = (document.getElementById('icModalGeminiInput').value || '').trim();
+    const val = (document.getElementById('icModalGeminiInput').value || '').replace(/[\s"']+/g, '');
     state.settings.geminiApiKey = val;
     saveSettings();
     renderSettingsUI();
@@ -5704,7 +5717,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
   };
 
   document.getElementById('icSaveGeminiKeyBtn').onclick = () => {
-    state.settings.geminiApiKey = (document.getElementById('icGeminiKeyInput').value || '').trim();
+    state.settings.geminiApiKey = (document.getElementById('icGeminiKeyInput').value || '').replace(/[\s"']+/g, '');
     saveSettings(); renderStagingList();
     showToast(state.settings.geminiApiKey ? tr('toast_key_saved') : tr('toast_key_cleared'), 'ok');
   };
@@ -5722,7 +5735,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
   };
 
   global.ItemCheckApp = {
-    version: '12.0',
+    version: '13.0',
     setTheme, setPalette, applyTextScale, exportJsonBackup, openCameraScanner,
     requestPhoneNotifPermission, requestOverlayPermission, pickBackupFolder
   };

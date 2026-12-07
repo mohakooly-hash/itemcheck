@@ -32,6 +32,7 @@
     document.documentElement.setAttribute('data-palette', p);
     document.documentElement.setAttribute('lang', lang);
     document.documentElement.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+    document.documentElement.setAttribute('data-role', state.settings.appRole === 'staff' ? 'staff' : 'manager');
     try { window.scrollTo(0, window.scrollY || 0); } catch(e){}
     document.documentElement.style.setProperty('--ic-ts', (sc / 100).toFixed(2));
     var mc = document.querySelector('meta[name="theme-color"]');
@@ -58,7 +59,7 @@
 
 <style id="icMainStyle">
 /* ============================================================================
-   ITEMCHECK v14.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
+   ITEMCHECK v15.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
    MOD-7.1: Add-Item Form Order -> Item Name First, Barcode Second
    MOD-7.2: Support Window -> Removed 4 Pillars + Interactive Theme-Adaptive Golden Particles
    MOD-7.3: Borderless Enlarged Theme-Adaptive Store Name & Icon
@@ -1063,6 +1064,45 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
 @keyframes icSpin { to { transform: rotate(360deg); } }
 /* === [MOD-10.1 END] === */
 
+
+/* === [MOD-15.2 / MOD-15.3 / MOD-15.4 START] Role Mode, Staging Toggle Button & Zero-Clip Staging Cards === */
+html[data-role="staff"] .ic-mgr-only { display: none !important; }
+html[data-role="staff"] .ic-item-metrics.two-only { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.ic-stage-toggle-btn {
+  width: 100%; min-height: 44px; padding: 8px 13px; border-radius: 13px;
+  border: 1px solid var(--ic-border-strong); background: var(--ic-accent-soft);
+  color: var(--ic-accent); font-size: clamp(13px, calc(14px * var(--ic-ts)), 15.5px); font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  transition: transform 0.14s ease, background 0.18s ease;
+}
+.ic-stage-toggle-btn:active { transform: scale(0.985); }
+.ic-stage-toggle-btn svg { width: 17px; height: 17px; transition: transform 0.22s ease; flex-shrink: 0; }
+.ic-stage-toggle-btn.open svg.ic-chev { transform: rotate(180deg); }
+
+.ic-stage-drawer { display: none; flex-direction: column; gap: 8px; }
+.ic-stage-drawer.open { display: flex; animation: icPaneFade 0.22s ease; }
+
+.ic-stage-card { padding: 11px 13px 11px 11px; gap: 9px; }
+html[dir="ltr"] .ic-stage-card { padding: 11px 11px 11px 13px; }
+.ic-stage-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ic-stage-grid-2 > div { min-width: 0; }
+.ic-stage-inp {
+  width: 100%; min-width: 0; max-width: 100%; height: 38px; padding: 0 9px; border-radius: 10px;
+  border: 1px solid var(--ic-border); background: var(--ic-input-bg);
+  color: var(--ic-ink); font-size: 13.5px; font-weight: 700; outline: none;
+  box-sizing: border-box;
+}
+.ic-stage-inp[type="date"] {
+  -webkit-appearance: none; appearance: none; font-size: 12.5px; padding: 0 7px;
+}
+.ic-stage-cur-btn { height: 38px; min-width: 36px; padding: 0 6px; font-size: 12px; }
+.ic-role-badge {
+  font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px;
+  background: var(--ic-accent-soft); color: var(--ic-accent); border: 1px solid var(--ic-border-strong);
+}
+/* === [MOD-15.2 / MOD-15.3 / MOD-15.4 END] === */
+
 </style>
 </head>
 <body>
@@ -1167,7 +1207,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
     </section>
 
     <footer class="ic-home-footer">
-      <span id="icFooterVersion">ItemCheck • الإصدار 14.0</span>
+      <span id="icFooterVersion">ItemCheck • الإصدار 15.0</span>
       <span>•</span>
       <button type="button" class="ic-footer-link" id="icFooterSupportBtn" data-i18n="support_title">الدعم والتواصل</button>
     </footer>
@@ -1239,7 +1279,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
           <!-- [MOD-7.1 END] -->
 
           <div class="ic-prices-pair">
-            <div class="ic-field">
+            <div class="ic-field ic-mgr-only">
               <label for="icInBuy"><span data-i18n="lbl_buy_price">سعر الشراء</span></label>
               <div class="ic-input-row">
                 <input type="number" step="any" min="0" class="ic-input" id="icInBuy" placeholder="0">
@@ -1375,11 +1415,17 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
               <button type="button" class="ic-btn xs danger-soft" id="icStageClearAllBtn" data-i18n="stage_clear">تفريغ</button>
             </div>
           </div>
+          <button type="button" class="ic-stage-toggle-btn" id="icStageDrawerBtn">
+            <span id="icStageDrawerLabel">المواد المستخرجة غير المكتملة (0)</span>
+            <svg class="ic-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
           <div style="font-size:11.5px; color:var(--ic-muted); font-weight:700; line-height:1.45;" data-i18n="stage_hint">
             المواد هنا معزولة مؤقتاً ولا تُدرج في قائمة المواد إلا بعد إكمال سعر البيع والضغط على «اعتماد».
           </div>
         </div>
-        <div class="ic-item-list" id="icStagingListEl"></div>
+        <div class="ic-stage-drawer" id="icStageDrawer">
+          <div class="ic-item-list" id="icStagingListEl"></div>
+        </div>
       </div>
       <!-- === [MOD-10.1 END] === -->
     </div>
@@ -1473,6 +1519,14 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
         <div class="ic-field">
           <label for="icStoreTypeSelect" data-i18n="lbl_store_type">صنف المتجر (الأيقونة بجانب الاسم)</label>
           <select class="ic-select" id="icStoreTypeSelect"></select>
+        </div>
+        <!-- [MOD-15.2] App Version Role: Manager vs Employee -->
+        <div class="ic-field">
+          <label><span data-i18n="lbl_app_role">نسخة التطبيق (الصلاحية)</span><span class="ic-role-badge" id="icRoleBadge">المدير</span></label>
+          <div class="ic-seg-pair" id="icRolePair">
+            <button type="button" class="ic-seg-opt active" data-set-role="manager" data-i18n="role_manager">نسخة المدير</button>
+            <button type="button" class="ic-seg-opt" data-set-role="staff" data-i18n="role_staff">نسخة الموظف</button>
+          </div>
         </div>
       </div>
 
@@ -1660,6 +1714,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
         <div class="ic-backup-compact-grid">
           <button type="button" class="ic-btn ok" id="icExportJsonBtn" data-i18n="btn_export_json">تصدير JSON</button>
           <button type="button" class="ic-btn" id="icExportCsvBtn" data-i18n="btn_export_csv">تصدير CSV</button>
+          <button type="button" class="ic-btn primary" id="icExportItemsPkgBtn" style="grid-column:span 2;" data-i18n="btn_export_items_pkg">تصدير قائمة المواد (للمدير أو الموظف)</button>
           <label for="icImportFile" class="ic-btn" style="cursor:pointer;" data-i18n="btn_import_file">استيراد ملف</label>
           <button type="button" class="ic-btn" id="icImportTextBtn" data-i18n="btn_import_text">استيراد نص</button>
         </div>
@@ -1739,7 +1794,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span data-i18n="quick_backup">نسخة احتياطية سريعة</span>
           </span>
-          <span class="ic-count-pill">ItemCheck v14.0</span>
+          <span class="ic-count-pill">ItemCheck v15.0</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="ic-btn ok" id="icSupExportBtn" data-i18n="export_backup">تصدير نسخة</button>
@@ -1913,6 +1968,21 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
   </div>
 </div>
 
+<!-- [MOD-15.1 / MOD-15.2] Export Items Package Modal (Manager vs Staff) -->
+<div class="ic-modal-bg center-modal z-confirm" id="icExportRoleModal" aria-hidden="true">
+  <div class="ic-sheet">
+    <h3 data-i18n="exp_role_title">تصدير قائمة المواد لتطبيق آخر</h3>
+    <p class="ic-confirm-msg" style="margin-bottom:14px;" data-i18n="exp_role_desc">
+      اختر نوع الحزمة المصدرة لتحديد البيانات المسموح بعرضها وإدراجها في الجهاز الآخر:
+    </p>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="ic-btn primary ic-mgr-only" id="icExpPkgManagerBtn" data-i18n="exp_pkg_manager">نسخة للمدير (بكافة التفاصيل وأسعار الشراء)</button>
+      <button type="button" class="ic-btn ok" id="icExpPkgStaffBtn" data-i18n="exp_pkg_staff">نسخة للموظف (بدون أسعار الشراء)</button>
+      <button type="button" class="ic-btn" id="icExpPkgCancelBtn" data-i18n="cancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+
 <div class="ic-toast" id="icToast"></div>
 
 <script>
@@ -1945,6 +2015,10 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
    - MOD-12.1: Fixed Gemini key button click reliability (z-index 380 + delegated click), added menu/price-list extraction + HEIC raw fallback + gemini-2.0-flash fallback + real error display
    - MOD-13.1: Support new AQ. Gemini API keys via x-goog-api-key header + automatic whitespace/quote sanitization
    - MOD-14.1: Updated to active Gemini 3.6/3.8/3.5-Lite/4-Hydrogen models + automatic dynamic ListModels fallback
+   - MOD-15.1: Dedicated Items List export package for easy transfer to other apps
+   - MOD-15.2: Manager vs Employee mode in Settings (hides buy prices in Employee mode, blocks Manager package import in Employee mode)
+   - MOD-15.3: Incomplete extracted items grouped inside expandable toggle button in Staging
+   - MOD-15.4: Fixed iOS field clipping inside Staging extracted items cards
                including numbers, dates, currencies, categories, and all dynamic messages
    ============================================================================ */
 (function(global){
@@ -1970,7 +2044,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
   /* === [MOD-7.10 START] Complete Trilingual Dictionary (AR / EN / KU) === */
   const I18N = {
     ar: {
-      app_ver: 'ItemCheck • الإصدار ١٤.٠',
+      app_ver: 'ItemCheck • الإصدار ١٥.٠',
       support_title: 'الدعم والتواصل',
       support_sub: 'معلومات المطور والدعم المباشر',
       theme_toggle: 'الوضع المظلم / الفاتح',
@@ -2289,10 +2363,22 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
       ai_get_key_link: 'الحصول على مفتاح مجاني من Google AI Studio ↗',
       ai_paste_key_lbl: 'الصق مفتاح Gemini API هنا',
       ai_save_continue: 'حفظ ومتابعة',
+      lbl_app_role: 'نسخة التطبيق (الصلاحية)',
+      role_manager: 'نسخة المدير',
+      role_staff: 'نسخة الموظف',
+      btn_export_items_pkg: 'تصدير قائمة المواد (للمدير أو الموظف)',
+      exp_role_title: 'تصدير قائمة المواد لتطبيق آخر',
+      exp_role_desc: 'اختر نوع الحزمة المصدرة لتحديد البيانات المسموح بعرضها وإدراجها في الجهاز الآخر:',
+      exp_pkg_manager: 'نسخة للمدير (بكافة التفاصيل وأسعار الشراء)',
+      exp_pkg_staff: 'نسخة للموظف (بدون أسعار الشراء)',
+      stage_drawer_lbl: (c) => `المواد المستخرجة غير المكتملة (${c})`,
+      toast_role_mgr: 'تم التبديل إلى نسخة المدير (كامل الصلاحيات)',
+      toast_role_staff: 'تم التبديل إلى نسخة الموظف (إخفاء أسعار الشراء)',
+      err_staff_import_mgr: 'نسختك مفعّلة كـ (موظف) — لا يمكن استيراد قائمة المدير لحماية أسعار الشراء. اطلب من المدير تصدير نسخة مخصصة للموظف.',
       notif_test_ok: 'إشعار تجريبي من ItemCheck — الإشعارات والتراكب جاهزان للعمل.'
     },
     en: {
-      app_ver: 'ItemCheck • Version 14.0',
+      app_ver: 'ItemCheck • Version 15.0',
       support_title: 'Support & Contact',
       support_sub: 'Developer Info & Direct Support',
       theme_toggle: 'Dark / Light Mode',
@@ -2611,10 +2697,22 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
       ai_get_key_link: 'Get Free Key from Google AI Studio ↗',
       ai_paste_key_lbl: 'Paste Gemini API Key here',
       ai_save_continue: 'Save & Continue',
+      lbl_app_role: 'App Mode (Access Role)',
+      role_manager: 'Manager Mode',
+      role_staff: 'Employee Mode',
+      btn_export_items_pkg: 'Export Items List (Manager / Employee)',
+      exp_role_title: 'Export Items List for Another App',
+      exp_role_desc: 'Choose the export package type to control whether purchase prices are included:',
+      exp_pkg_manager: 'For Manager (Full Details + Purchase Prices)',
+      exp_pkg_staff: 'For Employee (Purchase Prices Hidden)',
+      stage_drawer_lbl: (c) => `Incomplete Extracted Items (${c})`,
+      toast_role_mgr: 'Switched to Manager Mode (Full Access)',
+      toast_role_staff: 'Switched to Employee Mode (Purchase Prices Hidden)',
+      err_staff_import_mgr: 'Your app is in Employee Mode — Manager packages cannot be imported to protect purchase prices. Ask the Manager to export an Employee package.',
       notif_test_ok: 'Test notification from ItemCheck — Alerts & overlay are ready.'
     },
     ku: {
-      app_ver: 'ItemCheck • وەشانی ١٤.٠',
+      app_ver: 'ItemCheck • وەشانی ١٥.٠',
       support_title: 'پاڵپشتی و پەیوەندی',
       support_sub: 'زانیاری گەشەپێدەر و پاڵپشتی ڕاستەوخۆ',
       theme_toggle: 'دۆخی تاریک / ڕووناک',
@@ -2933,6 +3031,18 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
       ai_get_key_link: 'وەرگرتنی کلیلی بێبەرامبەر لە Google AI Studio ↗',
       ai_paste_key_lbl: 'کلیلی Gemini API لێرە دابنێ',
       ai_save_continue: 'پاشەکەوت و بەردەوامبوون',
+      lbl_app_role: 'وەشانی بەرنامە (دەسەڵات)',
+      role_manager: 'وەشانی بەڕێوەبەر',
+      role_staff: 'وەشانی کارمەند',
+      btn_export_items_pkg: 'هەناردەی لیستی کاڵاکان (بەڕێوەبەر / کارمەند)',
+      exp_role_title: 'هەناردەی لیستی کاڵاکان بۆ بەرنامەیەکی تر',
+      exp_role_desc: 'جۆری پاکێجی هەناردەکراو هەڵبژێرە بۆ دیاریکردنی زانیارییە ڕێگەپێدراوەکان:',
+      exp_pkg_manager: 'بۆ بەڕێوەبەر (هەموو وردەکارییەکان و نرخی کڕین)',
+      exp_pkg_staff: 'بۆ کارمەند (بێ نرخی کڕین)',
+      stage_drawer_lbl: (c) => `کاڵا دەرهێنراوە تەواونەکراوەکان (${c})`,
+      toast_role_mgr: 'گۆڕدرا بۆ وەشانی بەڕێوەبەر (دەسەڵاتی تەواو)',
+      toast_role_staff: 'گۆڕدرا بۆ وەشانی کارمەند (شاردنەوەی نرخی کڕین)',
+      err_staff_import_mgr: 'بەرنامەکەت لە دۆخی (کارمەند)دایە — ناتوانرێت پاکێجی بەڕێوەبەر هاوردە بکرێت بۆ پاراستنی نرخی کڕین. داوای پاکێجی کارمەند لە بەڕێوەبەر بکە.',
       notif_test_ok: 'ئاگادارکردنەوەی تاقیکاری لە ItemCheck — ئاگادارکردنەوە و سەرشاشە ئامادەن.'
     }
   };
@@ -3003,6 +3113,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
     defaultCurrency: 'IQD',
     usdRate: 1500,
     backupFolder: DEFAULT_BACKUP_FOLDER,
+    appRole: 'manager',
     geminiApiKey: '',
     catKeywords: Object.assign({}, DEFAULT_CAT_KEYWORDS),
     lastBackupAt: 0
@@ -3020,6 +3131,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
   let state = {
     items: [],
     stagingItems: [],
+    stagingDrawerOpen: false,
     cats: [],
     settings: Object.assign({}, DEFAULT_SETTINGS),
     listCatFilter: 'all',
@@ -3711,8 +3823,8 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
           <button type="button" class="ic-btn mini-ico danger-soft" data-del-item="${escHtml(it.id)}" title="${escHtml(tr('delete_short'))}" aria-label="${escHtml(tr('delete_short'))}">${SVG_ICONS.trash}</button>
         </div>
       </div>
-      <div class="ic-item-metrics">
-        <div class="ic-metric"><span>${escHtml(tr('buy_short'))}</span><strong>${fmtPriceHtml(it.buyPrice, it.buyCurrency)}</strong></div>
+      <div class="ic-item-metrics ${state.settings.appRole === 'staff' ? 'two-only' : ''}">
+        <div class="ic-metric ic-mgr-only"><span>${escHtml(tr('buy_short'))}</span><strong>${fmtPriceHtml(it.buyPrice, it.buyCurrency)}</strong></div>
         <div class="ic-metric"><span>${escHtml(tr('sell_short'))}</span><strong>${fmtPriceHtml(it.sellPrice, it.sellCurrency)}</strong></div>
         <div class="ic-metric"><span>${escHtml(tr('exp_short'))}</span><strong style="direction:ltr;">${it.expiry ? escHtml(fmtDate(it.expiry)) : '—'}</strong></div>
       </div>
@@ -3821,6 +3933,13 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
     renderPalGrid();
     const gk = document.getElementById('icGeminiKeyInput');
     if (gk) gk.value = state.settings.geminiApiKey || '';
+    const role = state.settings.appRole === 'staff' ? 'staff' : 'manager';
+    document.documentElement.setAttribute('data-role', role);
+    const rb = document.getElementById('icRoleBadge');
+    if (rb) rb.textContent = tr(role === 'staff' ? 'role_staff' : 'role_manager');
+    document.querySelectorAll('#icRolePair [data-set-role]').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-set-role') === role);
+    });
     renderKeywordSettingsUI();
     updateNotifStatusUI();
   }
@@ -4282,7 +4401,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
             <span class="ic-status-pill ${exp.cls}">${escHtml(exp.text)}</span>
           </div>
           <div class="ic-item-metrics" style="grid-template-columns:1fr 1fr;">
-            <div class="ic-metric" style="flex-direction:column; align-items:flex-start; padding:7px 9px;"><span>${escHtml(tr('lbl_buy_price'))}</span><strong>${fmtPriceWithEquiv(found.buyPrice, found.buyCurrency)}</strong></div>
+            <div class="ic-metric ic-mgr-only" style="flex-direction:column; align-items:flex-start; padding:7px 9px;"><span>${escHtml(tr('lbl_buy_price'))}</span><strong>${fmtPriceWithEquiv(found.buyPrice, found.buyCurrency)}</strong></div>
             <div class="ic-metric" style="flex-direction:column; align-items:flex-start; padding:7px 9px;"><span>${escHtml(tr('lbl_sell_price'))}</span><strong>${fmtPriceWithEquiv(found.sellPrice, found.sellCurrency)}</strong></div>
           </div>
           <div class="ic-metric" style="padding:7px 9px;"><span>${escHtml(tr('lbl_expiry'))}</span><strong style="direction:ltr;">${found.expiry ? escHtml(fmtDate(found.expiry)) : '—'}</strong></div>
@@ -4450,12 +4569,54 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
     openExportSheet(title, filename, content, mime);
   }
 
+  function buildExportItemsForRole(targetRole) {
+    const isStaffPkg = targetRole === 'staff' || state.settings.appRole === 'staff';
+    return state.items.map(it => {
+      const cat = getCategory(it.catId);
+      const out = {
+        id: it.id,
+        name: it.name,
+        barcode: it.barcode || '',
+        barcodes: getItemBarcodes(it),
+        sellPrice: it.sellPrice,
+        sellCurrency: it.sellCurrency || 'IQD',
+        expiry: it.expiry || '',
+        catId: it.catId || 'cat_general',
+        categoryName: getCatDisplayName(cat),
+        updatedAt: it.updatedAt || Date.now()
+      };
+      if (!isStaffPkg) {
+        out.buyPrice = it.buyPrice;
+        out.buyCurrency = it.buyCurrency || 'IQD';
+      }
+      return out;
+    });
+  }
+
   function exportJsonBackup() {
     const today = new Date().toISOString().slice(0, 10);
     const storeSlug = (state.settings.storeName || '').trim().replace(/[^\u0600-\u06FFa-zA-Z0-9_-]+/g, '_');
     const fname = storeSlug ? `ItemCheck_${storeSlug}_${today}.json` : `ItemCheck_Backup_${today}.json`;
-    const payload = { app: 'ItemCheck', version: '14.0', storeName: state.settings.storeName || '', backupFolder: state.settings.backupFolder || DEFAULT_BACKUP_FOLDER, exportedAt: new Date().toISOString(), settings: state.settings, categories: state.cats, items: state.items };
+    const curRole = state.settings.appRole === 'staff' ? 'staff' : 'manager';
+    const payload = {
+      app: 'ItemCheck', version: '15.0', packageRole: curRole,
+      storeName: state.settings.storeName || '', backupFolder: state.settings.backupFolder || DEFAULT_BACKUP_FOLDER,
+      exportedAt: new Date().toISOString(), settings: state.settings, categories: state.cats,
+      items: buildExportItemsForRole(curRole)
+    };
     executeReliableExport(tr('export_json_title'), fname, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8', true);
+  }
+
+  function exportItemsPackage(targetRole) {
+    const today = new Date().toISOString().slice(0, 10);
+    const effectiveRole = (state.settings.appRole === 'staff') ? 'staff' : (targetRole === 'staff' ? 'staff' : 'manager');
+    const fname = `ItemCheck_Items_${effectiveRole}_${today}.json`;
+    const payload = {
+      app: 'ItemCheck', version: '15.0', exportType: 'items_list', packageRole: effectiveRole,
+      storeName: state.settings.storeName || '', exportedAt: new Date().toISOString(),
+      categories: state.cats, items: buildExportItemsForRole(effectiveRole)
+    };
+    executeReliableExport(tr('btn_export_items_pkg'), fname, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8', true);
   }
 
   function exportCsvBackup() {
@@ -4464,7 +4625,8 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
     const rows = state.items.map(it => {
       const cat = getCatDisplayName(getCategory(it.catId));
       const bcs = getItemBarcodes(it).join(' | ');
-      return [bcs, it.name || '', cat, it.buyPrice ?? '', it.buyCurrency || 'IQD', it.sellPrice ?? '', it.sellCurrency || 'IQD', it.expiry || '']
+      const isStf = state.settings.appRole === 'staff';
+      return [bcs, it.name || '', cat, isStf ? '' : (it.buyPrice ?? ''), isStf ? '' : (it.buyCurrency || 'IQD'), it.sellPrice ?? '', it.sellCurrency || 'IQD', it.expiry || '']
         .map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',');
     });
     const csv = '\uFEFF' + [header.join(','), ...rows].join('\r\n');
@@ -4477,6 +4639,18 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
       const data = JSON.parse(cleaned);
       const itemsArr = Array.isArray(data.items) ? data.items : (data.data && Array.isArray(data.data.items) ? data.data.items : null);
       if (!itemsArr) throw new Error('invalid');
+      const pkgRole = data.packageRole || (itemsArr.some(x => x && x.buyPrice !== undefined && x.buyPrice !== '' && x.buyPrice !== null) ? 'manager' : 'staff');
+      if (state.settings.appRole === 'staff' && pkgRole === 'manager') {
+        showDangerConfirm({
+          title: tr('role_staff'),
+          message: tr('err_staff_import_mgr'),
+          cancelLabel: tr('ok_btn'),
+          continueLabel: tr('ok_btn'),
+          amber: true,
+          onConfirm: () => {}
+        });
+        return false;
+      }
       const catsArr = Array.isArray(data.categories) ? data.categories : (data.data && Array.isArray(data.data.cats) ? data.data.cats : null);
       showDangerConfirm({
         title: tr('warn_import_title'),
@@ -5103,6 +5277,15 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
     }
   }
 
+  function syncStagingDrawerUI() {
+    const btn = document.getElementById('icStageDrawerBtn');
+    const drw = document.getElementById('icStageDrawer');
+    const lbl = document.getElementById('icStageDrawerLabel');
+    if (lbl) lbl.textContent = tr('stage_drawer_lbl')(fmtNum(state.stagingItems.length));
+    if (btn) btn.classList.toggle('open', !!state.stagingDrawerOpen);
+    if (drw) drw.classList.toggle('open', !!state.stagingDrawerOpen);
+  }
+
   function renderStagingList() {
     const el = document.getElementById('icStagingListEl');
     const pill = document.getElementById('icStageCountPill');
@@ -5110,6 +5293,7 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
     const total = state.stagingItems.length;
     const readyCnt = state.stagingItems.filter(s => s.name && s.sellPrice !== '' && s.sellPrice != null && Number(s.sellPrice) > 0).length;
     pill.textContent = tr('stage_cnt_lbl')(fmtNum(total), fmtNum(readyCnt));
+    syncStagingDrawerUI();
     const aiBtn = document.getElementById('icStageAiKeyBtn');
     if (aiBtn) {
       const hasK = !!(state.settings.geminiApiKey || '').trim();
@@ -5157,9 +5341,9 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
         </div>
         <div class="ic-stage-row">
           <input type="text" class="ic-stage-inp" data-stg-field="barcode" value="${escHtml(s.barcode || '')}" placeholder="${escHtml(tr('ph_barcode'))}" style="flex:1;">
-          <button type="button" class="ic-btn xs" data-stg-scan="${escHtml(s.id)}">${SVG_ICONS.camera}</button>
-          <button type="button" class="ic-btn xs ${isReady ? 'ok' : ''}" data-stg-approve="${escHtml(s.id)}">${escHtml(tr('stage_approve_one'))}</button>
+          <button type="button" class="ic-btn sm" style="height:38px; padding:0 10px;" data-stg-scan="${escHtml(s.id)}">${SVG_ICONS.camera}</button>
         </div>
+        <button type="button" class="ic-btn sm ${isReady ? 'ok' : ''}" style="width:100%; height:38px;" data-stg-approve="${escHtml(s.id)}">${escHtml(tr('stage_approve_one'))}</button>
       </article>`;
     }).join('');
   }
@@ -5759,8 +5943,38 @@ html[dir="ltr"] .ic-stage-card::before { right: auto; left: 0; }
     showToast(tr('toast_kw_saved'), 'ok');
   };
 
+
+  /* === [MOD-15.1 / MOD-15.2 / MOD-15.3] Role, Staging Drawer & Items Package Export Wiring === */
+  document.getElementById('icStageDrawerBtn').onclick = () => {
+    state.stagingDrawerOpen = !state.stagingDrawerOpen;
+    syncStagingDrawerUI();
+  };
+
+  document.getElementById('icRolePair').addEventListener('click', e => {
+    const b = e.target.closest('[data-set-role]'); if (!b) return;
+    const role = b.getAttribute('data-set-role') === 'staff' ? 'staff' : 'manager';
+    state.settings.appRole = role;
+    saveSettings();
+    renderAll();
+    showToast(tr(role === 'staff' ? 'toast_role_staff' : 'toast_role_mgr'), 'ok');
+  });
+
+  const expRoleModal = document.getElementById('icExportRoleModal');
+  document.getElementById('icExportItemsPkgBtn').onclick = () => {
+    if (state.settings.appRole === 'staff') {
+      exportItemsPackage('staff');
+      return;
+    }
+    expRoleModal.classList.add('open');
+    expRoleModal.setAttribute('aria-hidden', 'false');
+  };
+  document.getElementById('icExpPkgCancelBtn').onclick = () => { expRoleModal.classList.remove('open'); };
+  expRoleModal.onclick = e => { if (e.target === expRoleModal) expRoleModal.classList.remove('open'); };
+  document.getElementById('icExpPkgManagerBtn').onclick = () => { expRoleModal.classList.remove('open'); exportItemsPackage('manager'); };
+  document.getElementById('icExpPkgStaffBtn').onclick = () => { expRoleModal.classList.remove('open'); exportItemsPackage('staff'); };
+
   global.ItemCheckApp = {
-    version: '14.0',
+    version: '15.0',
     setTheme, setPalette, applyTextScale, exportJsonBackup, openCameraScanner,
     requestPhoneNotifPermission, requestOverlayPermission, pickBackupFolder
   };

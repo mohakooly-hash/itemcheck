@@ -63,7 +63,7 @@
 
 <style id="icMainStyle">
 /* ============================================================================
-   ITEMCHECK v40.4 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
+   ITEMCHECK v41.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
    MOD-7.1: Add-Item Form Order -> Item Name First, Barcode Second
    MOD-7.2: Support Window -> Removed 4 Pillars + Interactive Theme-Adaptive Golden Particles
    MOD-7.3: Borderless Enlarged Theme-Adaptive Store Name & Icon
@@ -1680,6 +1680,55 @@ html[data-palette="frosted_glass"] .ic-sel-opt-btn:not(.active) {
 .ic-load-more-wrap { display: flex; justify-content: center; padding: 10px 0 4px; }
 /* === [MOD-38.6 END] === */
 
+
+    /* === [MOD-41.1 START] Centered Large Price-Check Result Card === */
+    #icResultModal .ic-sheet { max-width: 420px; width: calc(100% - 28px); padding: 20px 18px 16px; border-radius: 24px; }
+    #icResultModal .ic-sheet-handle { display: none; }
+    #icResultModal #icResTitle { display: none; }
+    .ic-price-hero {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      gap: 10px; padding: 8px 4px 12px;
+    }
+    .ic-price-hero-cat {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: var(--ic-surface-2, rgba(128,128,128,0.1)); color: var(--ic-muted);
+    }
+    .ic-price-hero-name {
+      margin: 4px 0 2px; font-size: clamp(22px, 6.4vw, 29px); font-weight: 800;
+      line-height: 1.3; color: var(--ic-ink); word-break: break-word;
+    }
+    .ic-price-hero-box {
+      width: 100%; padding: 16px 14px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(var(--ic-accent-rgb, 37,99,235), 0.13), rgba(var(--ic-accent-rgb, 37,99,235), 0.05));
+      border: 1.5px solid rgba(var(--ic-accent-rgb, 37,99,235), 0.34);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    }
+    .ic-price-hero-lbl { font-size: 12px; font-weight: 700; color: var(--ic-muted); }
+    .ic-price-hero-val {
+      font-size: clamp(32px, 9.5vw, 44px); font-weight: 900; line-height: 1.15;
+      color: var(--ic-accent); letter-spacing: -0.5px; direction: ltr;
+    }
+    .ic-price-hero-val small, .ic-price-hero-val .ic-eq-sub {
+      display: block; font-size: 14px; font-weight: 700; color: var(--ic-muted); margin-top: 4px; letter-spacing: 0;
+    }
+    .ic-price-hero-foot {
+      width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 8px 14px; padding-top: 6px; border-top: 1px dashed var(--ic-border, rgba(128,128,128,0.2));
+      font-size: 12px; color: var(--ic-muted); font-weight: 700;
+    }
+    .ic-price-hero-foot .ic-status-pill { font-size: 10.5px; padding: 2px 8px; }
+    /* === [MOD-41.1 END] === */
+    /* === [MOD-41.2 START] Prevent Text Clipping on Remote Activation & WhatsApp Buttons === */
+    .ic-remote-btn-stack { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+    .ic-remote-btn-stack .ic-btn {
+      width: 100% !important; height: auto !important; min-height: 42px;
+      padding: 9px 14px !important; white-space: normal !important;
+      overflow: visible !important; text-overflow: clip !important;
+      line-height: 1.4 !important; text-align: center; justify-content: center;
+    }
+    /* === [MOD-41.2 END] === */
+
 </style>
 </head>
 <body>
@@ -2377,9 +2426,9 @@ html[data-palette="frosted_glass"] .ic-sel-opt-btn:not(.active) {
             <button type="button" class="ic-btn sm" id="icCopyDeviceIdBtn" data-i18n="remote_copy_id">نسخ المعرّف</button>
           </div>
           <input type="hidden" id="icRemoteWorkerInput" value="">
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="ic-btn primary sm" id="icCheckRemoteActBtn" style="flex:1;" data-i18n="remote_check_btn">فحص وتحديث التفعيل الآن</button>
-            <button type="button" class="ic-btn ok sm" id="icSetRequestKeyWaBtn" style="flex:1;" data-i18n="ai_get_key_link">طلب التفعيل عبر واتساب ↗</button>
+          <div class="ic-remote-btn-stack">
+            <button type="button" class="ic-btn primary" id="icCheckRemoteActBtn" data-i18n="remote_check_btn">فحص وتحديث التفعيل الآن</button>
+            <button type="button" class="ic-btn ok" id="icSetRequestKeyWaBtn" data-i18n="ai_get_key_link">طلب التفعيل عبر واتساب ↗</button>
           </div>
         </div>
         <div class="ic-field" id="icLegacyManualKeyWrap" style="display:none !important;">
@@ -2772,7 +2821,7 @@ html[data-palette="frosted_glass"] .ic-sel-opt-btn:not(.active) {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span data-i18n="quick_backup">نسخة احتياطية سريعة</span>
           </span>
-          <span class="ic-count-pill">ItemCheck v40.4</span>
+          <span class="ic-count-pill">ItemCheck v41.0</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="ic-btn ok" id="icSupExportBtn" data-i18n="export_backup">تصدير نسخة</button>
@@ -2834,7 +2883,7 @@ html[data-palette="frosted_glass"] .ic-sel-opt-btn:not(.active) {
 </div>
 
 <!-- SCAN RESULT SHEET -->
-<div class="ic-modal-bg" id="icResultModal">
+<div class="ic-modal-bg center-modal" id="icResultModal">
   <div class="ic-sheet">
     <div class="ic-sheet-handle"></div>
     <h3 id="icResTitle" data-i18n="scan_result">نتيجة الفحص</h3>
@@ -6688,28 +6737,32 @@ html[data-palette="frosted_glass"] .ic-sel-opt-btn:not(.active) {
     if (found) {
       const cat = getCategory(found.catId);
       const exp = getExpiryMeta(found.expiry);
-      const bcs = getItemBarcodes(found);
+      /* === [MOD-41.1 START] Centered Large Product Name + Sell Price with Small Bottom Expiry === */
       titleEl.textContent = tr('item_details');
+      const expRowHtml = found.expiry
+        ? `<span>${escHtml(tr('lbl_expiry'))}: <strong style="direction:ltr; unicode-bidi:embed;">${escHtml(fmtDate(found.expiry))}</strong></span><span class="ic-status-pill ${exp.cls}">${escHtml(exp.text)}</span>`
+        : `<span>${escHtml(tr('lbl_expiry'))}: —</span>`;
+      const mgrBuyHtml = (state.settings.appRole === 'manager' && found.buyPrice !== '' && found.buyPrice != null)
+        ? `<span class="ic-mgr-only" style="opacity:0.85;">${escHtml(tr('lbl_buy_price'))}: <strong>${fmtPriceWithEquiv(found.buyPrice, found.buyCurrency)}</strong></span>`
+        : '';
       bodyEl.innerHTML = `
-        <div class="ic-item-card" style="--strip-col:${cat.color}; margin-bottom:14px; padding:12px 15px 12px 12px; gap:8px;">
-          <div class="ic-item-top">
-            <div class="ic-item-head-col">
-              <h4 class="ic-item-name" style="white-space:normal;">${escHtml(found.name)}</h4>
-              <span class="ic-cat-inline"><span class="ic-cat-dot" style="background:${cat.color};"></span>${escHtml(getCatDisplayName(cat))}</span>
-            </div>
-            <span class="ic-status-pill ${exp.cls}">${escHtml(exp.text)}</span>
+        <div class="ic-price-hero">
+          <span class="ic-price-hero-cat"><span class="ic-cat-dot" style="background:${cat.color};"></span>${escHtml(getCatDisplayName(cat))}</span>
+          <h2 class="ic-price-hero-name">${escHtml(found.name)}</h2>
+          <div class="ic-price-hero-box">
+            <span class="ic-price-hero-lbl">${escHtml(tr('lbl_sell_price'))}</span>
+            <div class="ic-price-hero-val">${fmtPriceWithEquiv(found.sellPrice, found.sellCurrency)}</div>
           </div>
-          <div class="ic-item-metrics" style="grid-template-columns:1fr 1fr;">
-            <div class="ic-metric ic-mgr-only" style="flex-direction:column; align-items:flex-start; padding:7px 9px;"><span>${escHtml(tr('lbl_buy_price'))}</span><strong>${fmtPriceWithEquiv(found.buyPrice, found.buyCurrency)}</strong></div>
-            <div class="ic-metric" style="flex-direction:column; align-items:flex-start; padding:7px 9px;"><span>${escHtml(tr('lbl_sell_price'))}</span><strong>${fmtPriceWithEquiv(found.sellPrice, found.sellCurrency)}</strong></div>
+          <div class="ic-price-hero-foot">
+            ${expRowHtml}
+            ${mgrBuyHtml}
           </div>
-          <div class="ic-metric" style="padding:7px 9px;"><span>${escHtml(tr('lbl_expiry'))}</span><strong style="direction:ltr;">${found.expiry ? escHtml(fmtDate(found.expiry)) : '—'}</strong></div>
-          <div class="ic-bc-chips">${bcs.map(b => `<span class="ic-bc-chip" style="font-size:12px; padding:3px 8px;">${escHtml(b)}</span>`).join('')}</div>
         </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px;">
           <button type="button" class="ic-btn ok" id="icResScanAgain">${SVG_ICONS.camera}<span>${escHtml(tr('scan_again'))}</span></button>
           <button type="button" class="ic-btn primary" id="icResEditBtn">${SVG_ICONS.edit}<span>${escHtml(tr('edit_short'))}</span></button>
         </div>`;
+      /* === [MOD-41.1 END] === */
       modal.classList.add('open');
       document.getElementById('icResScanAgain').onclick = () => { modal.classList.remove('open'); openCameraScanner(tr('scan_formats'), lookupAndShowBarcode); };
       document.getElementById('icResEditBtn').onclick = () => { modal.classList.remove('open'); startEditItem(found.id); };
@@ -6938,7 +6991,7 @@ html[data-palette="frosted_glass"] .ic-sel-opt-btn:not(.active) {
     const fname = storeSlug ? `ItemCheck_${storeSlug}_${today}.json` : `ItemCheck_Backup_${today}.json`;
     const curRole = state.settings.appRole === 'staff' ? 'staff' : 'manager';
     const payload = {
-      app: 'ItemCheck', version: '40.4', packageRole: curRole,
+      app: 'ItemCheck', version: '41.0', packageRole: curRole,
       storeName: state.settings.storeName || '',
       storeType: state.settings.storeType || 'general',
       backupFolder: state.settings.backupFolder || DEFAULT_BACKUP_FOLDER,
@@ -6960,7 +7013,7 @@ html[data-palette="frosted_glass"] .ic-sel-opt-btn:not(.active) {
       ? `ItemCheck_ForManager_${today}.json`
       : `ItemCheck_${pkgRole === 'staff' ? 'Employee' : 'Manager'}_${today}.json`;
     const payload = {
-      app: 'ItemCheck', version: '40.4',
+      app: 'ItemCheck', version: '41.0',
       exportType: isStaffToMgr ? 'staff_to_manager' : (pkgRole === 'staff' ? 'staff_sync' : 'manager_full'),
       packageRole: pkgRole,
       storeName: state.settings.storeName || '',
@@ -9894,7 +9947,7 @@ html[data-palette="frosted_glass"] .ic-sel-opt-btn:not(.active) {
   if (state.settings.syncEnabled) setTimeout(() => { startRealtimeSyncListener(); syncPullNow(true); }, 1200);
 
   global.ItemCheckApp = {
-    version: '40.4',
+    version: '41.0',
     setTheme, setPalette, applyTextScale, exportJsonBackup, openCameraScanner,
     requestPhoneNotifPermission, requestOverlayPermission, pickBackupFolder,
     onAndroidBackPress: () => handleSystemBackNavigation(true),

@@ -63,7 +63,7 @@
 
 <style id="icMainStyle">
 /* ============================================================================
-   ITEMCHECK v40.3 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
+   ITEMCHECK v40.4 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
    MOD-7.1: Add-Item Form Order -> Item Name First, Barcode Second
    MOD-7.2: Support Window -> Removed 4 Pillars + Interactive Theme-Adaptive Golden Particles
    MOD-7.3: Borderless Enlarged Theme-Adaptive Store Name & Icon
@@ -2772,7 +2772,7 @@ html[data-palette="frosted_glass"] .ic-sel-opt-btn:not(.active) {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span data-i18n="quick_backup">نسخة احتياطية سريعة</span>
           </span>
-          <span class="ic-count-pill">ItemCheck v40.3</span>
+          <span class="ic-count-pill">ItemCheck v40.4</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="ic-btn ok" id="icSupExportBtn" data-i18n="export_backup">تصدير نسخة</button>
@@ -6938,7 +6938,7 @@ html[data-palette="frosted_glass"] .ic-sel-opt-btn:not(.active) {
     const fname = storeSlug ? `ItemCheck_${storeSlug}_${today}.json` : `ItemCheck_Backup_${today}.json`;
     const curRole = state.settings.appRole === 'staff' ? 'staff' : 'manager';
     const payload = {
-      app: 'ItemCheck', version: '40.3', packageRole: curRole,
+      app: 'ItemCheck', version: '40.4', packageRole: curRole,
       storeName: state.settings.storeName || '',
       storeType: state.settings.storeType || 'general',
       backupFolder: state.settings.backupFolder || DEFAULT_BACKUP_FOLDER,
@@ -6960,7 +6960,7 @@ html[data-palette="frosted_glass"] .ic-sel-opt-btn:not(.active) {
       ? `ItemCheck_ForManager_${today}.json`
       : `ItemCheck_${pkgRole === 'staff' ? 'Employee' : 'Manager'}_${today}.json`;
     const payload = {
-      app: 'ItemCheck', version: '40.3',
+      app: 'ItemCheck', version: '40.4',
       exportType: isStaffToMgr ? 'staff_to_manager' : (pkgRole === 'staff' ? 'staff_sync' : 'manager_full'),
       packageRole: pkgRole,
       storeName: state.settings.storeName || '',
@@ -9428,15 +9428,59 @@ html[data-palette="frosted_glass"] .ic-sel-opt-btn:not(.active) {
   const selCloseBtn = document.getElementById('icSelectCloseBtn');
   if (selCloseBtn) selCloseBtn.onclick = () => { selSheetEl.classList.remove('open'); activeSelectEl = null; };
 
-  ['mousedown', 'touchstart'].forEach(evName => {
-    document.addEventListener(evName, e => {
-      const sel = e.target && e.target.closest ? e.target.closest('select') : null;
-      if (!sel || sel.disabled) return;
-      e.preventDefault();
-      try { sel.blur(); } catch(err){}
-      openCustomSelectSheet(sel);
-    }, { passive: false });
-  });
+  /* === [MOD-40.5 START] Scroll-Safe Intentional Tap Detection for Custom Select (Never Opens on Scroll/Accidental Touch) === */
+  let selTouchState = null;
+  let lastSelTouchAt = 0;
+
+  document.addEventListener('touchstart', e => {
+    const sel = e.target && e.target.closest ? e.target.closest('select') : null;
+    if (!sel || sel.disabled || !e.touches || e.touches.length !== 1) { selTouchState = null; return; }
+    const t = e.touches[0];
+    selTouchState = { sel, x: t.clientX, y: t.clientY, time: Date.now(), moved: false };
+  }, { passive: true });
+
+  document.addEventListener('touchmove', e => {
+    if (!selTouchState || !e.touches || !e.touches.length) return;
+    const t = e.touches[0];
+    if (Math.abs(t.clientX - selTouchState.x) > 8 || Math.abs(t.clientY - selTouchState.y) > 8) {
+      selTouchState.moved = true;
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchcancel', () => { selTouchState = null; }, { passive: true });
+
+  window.addEventListener('scroll', () => {
+    if (selTouchState) selTouchState.moved = true;
+  }, { passive: true, capture: true });
+
+  document.addEventListener('touchend', e => {
+    const st = selTouchState;
+    selTouchState = null;
+    if (!st) return;
+    lastSelTouchAt = Date.now();
+    const dt = Date.now() - st.time;
+    if (st.moved || dt > 420) return; // User was scrolling or holding — do NOT open picker
+    e.preventDefault();
+    try { st.sel.blur(); } catch(err){}
+    openCustomSelectSheet(st.sel);
+  }, { passive: false });
+
+  document.addEventListener('mousedown', e => {
+    const sel = e.target && e.target.closest ? e.target.closest('select') : null;
+    if (!sel || sel.disabled) return;
+    if (Date.now() - lastSelTouchAt < 700) { e.preventDefault(); return; }
+    e.preventDefault();
+    try { sel.blur(); } catch(err){}
+    openCustomSelectSheet(sel);
+  }, { passive: false });
+
+  document.addEventListener('click', e => {
+    const sel = e.target && e.target.closest ? e.target.closest('select') : null;
+    if (!sel || sel.disabled) return;
+    e.preventDefault();
+    try { sel.blur(); } catch(err){}
+  }, { passive: false });
+  /* === [MOD-40.5 END] === */
   /* === [MOD-38.1 END] === */
 
   /* === [MOD-38.3 START] Duplicate Item Name Warning Dialog === */
@@ -9850,7 +9894,7 @@ html[data-palette="frosted_glass"] .ic-sel-opt-btn:not(.active) {
   if (state.settings.syncEnabled) setTimeout(() => { startRealtimeSyncListener(); syncPullNow(true); }, 1200);
 
   global.ItemCheckApp = {
-    version: '40.3',
+    version: '40.4',
     setTheme, setPalette, applyTextScale, exportJsonBackup, openCameraScanner,
     requestPhoneNotifPermission, requestOverlayPermission, pickBackupFolder,
     onAndroidBackPress: () => handleSystemBackNavigation(true),

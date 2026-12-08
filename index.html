@@ -63,7 +63,7 @@
 
 <style id="icMainStyle">
 /* ============================================================================
-   ITEMCHECK v35.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
+   ITEMCHECK v40.3 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
    MOD-7.1: Add-Item Form Order -> Item Name First, Barcode Second
    MOD-7.2: Support Window -> Removed 4 Pillars + Interactive Theme-Adaptive Golden Particles
    MOD-7.3: Borderless Enlarged Theme-Adaptive Store Name & Icon
@@ -1618,6 +1618,68 @@ html[data-palette="frosted_glass"] .ic-note-card {
 }
 /* === [MOD-35.6 END] === */
 
+/* === [MOD-38.1 START] Luxury Theme-Adaptive Custom Dropdown Picker Sheet (Replaces Ugly Native Android <select>) === */
+#icSelectSheet { z-index: 520; }
+#icSelectSheet .ic-sheet {
+  max-height: 76dvh; display: flex; flex-direction: column; gap: 10px;
+  padding-bottom: calc(16px + var(--ic-safe-b));
+}
+.ic-sel-search {
+  width: 100%; height: 42px; padding: 0 13px; border-radius: 12px;
+  border: 1px solid var(--ic-border); background: var(--ic-input-bg);
+  color: var(--ic-ink); font-size: 14px; font-weight: 700; outline: none;
+}
+.ic-sel-search:focus { border-color: var(--ic-accent); }
+.ic-sel-opts-list {
+  display: flex; flex-direction: column; gap: 6px;
+  overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 2px 1px;
+}
+.ic-sel-opt-btn {
+  width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 13px;
+  border: 1px solid var(--ic-border); background: var(--ic-surface-2);
+  color: var(--ic-ink); font-size: clamp(13.5px, calc(14.5px * var(--ic-ts)), 16px); font-weight: 700;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  text-align: start; cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.ic-sel-opt-btn.active {
+  background: var(--ic-accent-soft); border-color: var(--ic-accent); color: var(--ic-accent);
+}
+.ic-sel-opt-btn .ic-sel-check {
+  width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+  border: 1.5px solid var(--ic-border); color: transparent;
+}
+.ic-sel-opt-btn.active .ic-sel-check {
+  background: var(--ic-accent); border-color: var(--ic-accent); color: #FFFFFF;
+}
+html[data-palette="frosted_glass"] #icSelectSheet .ic-sheet {
+  background: rgba(248, 251, 255, 0.88);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border-color: rgba(255, 255, 255, 0.90);
+}
+html[data-palette="frosted_glass"] .ic-sel-opt-btn:not(.active) {
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+/* === [MOD-38.1 END] === */
+
+/* === [MOD-38.6 START] Live Cloud Sync Status & Progressive List Load-More === */
+.ic-sync-card {
+  margin-top: 10px; padding: 12px; border-radius: 14px;
+  background: var(--ic-surface-2); border: 1px solid var(--ic-border-strong);
+  display: flex; flex-direction: column; gap: 9px;
+}
+.ic-sync-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ic-sync-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 700; background: var(--ic-surface); border: 1px solid var(--ic-border); color: var(--ic-muted);
+}
+.ic-sync-pill.live { background: var(--ic-ok-soft); color: var(--ic-ok); border-color: rgba(var(--ic-ok-rgb), 0.35); }
+.ic-sync-pill.err  { background: var(--ic-danger-soft); color: var(--ic-danger); border-color: rgba(var(--ic-danger-rgb), 0.35); }
+.ic-load-more-wrap { display: flex; justify-content: center; padding: 10px 0 4px; }
+/* === [MOD-38.6 END] === */
+
 </style>
 </head>
 <body>
@@ -1734,7 +1796,7 @@ html[data-palette="frosted_glass"] .ic-note-card {
     </section>
 
     <footer class="ic-home-footer">
-      <span id="icFooterVersion">ItemCheck • الإصدار 35.0</span>
+      <span id="icFooterVersion">ItemCheck • الإصدار 40.0</span>
       <span>•</span>
       <button type="button" class="ic-footer-link" id="icFooterSupportBtn" data-i18n="support_title">الدعم والتواصل</button>
     </footer>
@@ -2301,13 +2363,35 @@ html[data-palette="frosted_glass"] .ic-note-card {
             <span data-i18n="grp_smart_import">القراءة الذكية والكلمات المفتاحية</span>
           </span>
         </div>
-        <div class="ic-field">
-          <label for="icGeminiKeyInput" data-i18n="lbl_gemini_key">مفتاح التفعيل (للكشف الذكي عن المنتجات)</label>
-          <div class="ic-input-row">
-            <input type="password" class="ic-input" id="icGeminiKeyInput" placeholder="••••••••••••" autocomplete="off">
-            <button type="button" class="ic-btn primary" id="icSaveGeminiKeyBtn" data-i18n="save">حفظ</button>
+        <!-- === [MOD-40.3 START] Unified Remote Smart Activation Card (Manual Key Hidden) === -->
+        <div class="ic-sync-card" id="icRemoteActBox" style="margin-top:0; margin-bottom:4px;">
+          <div class="ic-sync-head">
+            <strong style="font-size:13.5px; color:var(--ic-ink);" data-i18n="remote_act_title">التفعيل عن بُعد بواسطة المطور</strong>
+            <span class="ic-sync-pill" id="icRemoteActPill" data-i18n="sync_off">متوقفة</span>
+          </div>
+          <div class="ic-folder-row">
+            <div style="min-width:0; flex:1;">
+              <span class="ic-folder-lbl" data-i18n="remote_dev_id_lbl">معرّف هذا الجهاز (أرسله للمطور للتفعيل)</span>
+              <div class="ic-folder-path" id="icDeviceIdDisp" style="direction:ltr; letter-spacing:0.5px;">IC-0000-0000</div>
+            </div>
+            <button type="button" class="ic-btn sm" id="icCopyDeviceIdBtn" data-i18n="remote_copy_id">نسخ المعرّف</button>
+          </div>
+          <input type="hidden" id="icRemoteWorkerInput" value="">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="ic-btn primary sm" id="icCheckRemoteActBtn" style="flex:1;" data-i18n="remote_check_btn">فحص وتحديث التفعيل الآن</button>
+            <button type="button" class="ic-btn ok sm" id="icSetRequestKeyWaBtn" style="flex:1;" data-i18n="ai_get_key_link">طلب التفعيل عبر واتساب ↗</button>
           </div>
         </div>
+        <div class="ic-field" id="icLegacyManualKeyWrap" style="display:none !important;">
+          <div id="icGeminiKeyEntryBox">
+            <input type="password" class="ic-input" id="icGeminiKeyInput" autocomplete="off">
+            <button type="button" class="ic-btn primary" id="icSaveGeminiKeyBtn"></button>
+          </div>
+          <div id="icGeminiKeyActiveBox" style="display:none;">
+            <button type="button" class="ic-btn sm danger-soft" id="icDeleteGeminiKeyBtn"></button>
+          </div>
+        </div>
+        <!-- === [MOD-40.3 END] === -->
         <div class="ic-field">
           <label for="icKwCatSelect" data-i18n="lbl_kw_cat">الكلمات المفتاحية للتصنيف التلقائي حسب القسم</label>
           <select class="ic-select" id="icKwCatSelect"></select>
@@ -2458,6 +2542,22 @@ html[data-palette="frosted_glass"] .ic-note-card {
           <button type="button" class="ic-btn primary" id="icEnableNotifBtn" data-i18n="btn_enable_notif">تفعيل الإذن</button>
           <button type="button" class="ic-btn" id="icEnableOverlayBtn" data-i18n="btn_enable_overlay">إذن التراكب</button>
         </div>
+        <!-- === [MOD-36.6 START] Custom Alert/Notification Tone Selector from Phone === -->
+        <div class="ic-folder-row" style="flex-direction:column; align-items:stretch; gap:8px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div style="min-width:0; flex:1;">
+              <span class="ic-folder-lbl" data-i18n="lbl_custom_tone">نغمة التنبيه المخصصة</span>
+              <div class="ic-folder-path" id="icCustomToneName" data-i18n="tone_default">النغمة الافتراضية</div>
+            </div>
+            <button type="button" class="ic-btn sm primary" id="icPickToneBtn" data-i18n="btn_pick_tone">اختيار نغمة</button>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <button type="button" class="ic-btn sm ok" id="icTestToneBtn" data-i18n="btn_test_tone">تجربة النغمة</button>
+            <button type="button" class="ic-btn sm" id="icResetToneBtn" data-i18n="btn_reset_tone">الافتراضية</button>
+          </div>
+          <input type="file" id="icToneFileInput" class="ic-sr-file" accept="audio/*">
+        </div>
+        <!-- === [MOD-36.6 END] === -->
         <button type="button" class="ic-btn" id="icTestNotifBtn" data-i18n="btn_test_notif">اختبار إشعار</button>
       </div>
 
@@ -2490,6 +2590,40 @@ html[data-palette="frosted_glass"] .ic-note-card {
           <button type="button" class="ic-btn" id="icImportTextBtn" data-i18n="btn_import_text">استيراد نص</button>
         </div>
         <input type="file" id="icImportFile" class="ic-sr-file" accept="*/*">
+        
+        <!-- === [MOD-38.6 START] Instant Cloud Sync (Firebase Realtime DB — Offline-First) === -->
+        <div class="ic-sync-card" id="icCloudSyncBox">
+          <div class="ic-sync-head">
+            <strong style="font-size:13.5px; color:var(--ic-ink);" data-i18n="sync_title">المزامنة السحابية الفورية (Firebase)</strong>
+            <span class="ic-sync-pill" id="icSyncStatusPill" data-i18n="sync_off">متوقفة</span>
+          </div>
+          <div class="ic-set-row" style="padding:4px 0;">
+            <div>
+              <strong data-i18n="sync_enable_lbl">تفعيل المزامنة الفورية بين الأجهزة</strong>
+              <small data-i18n="sync_enable_sub">تحديث لحظي للأسعار والمواد مع عزل كامل لأسعار الشراء</small>
+            </div>
+            <button type="button" class="ic-switch" id="icToggleSyncBtn" data-i18n-aria="sync_enable_lbl"></button>
+          </div>
+          <div class="ic-field">
+            <label for="icSyncDbUrlInput" data-i18n="sync_url_lbl">رابط قاعدة بيانات Firebase</label>
+            <input type="url" class="ic-input" id="icSyncDbUrlInput" style="direction:ltr;" placeholder="https://your-app-default-rtdb.firebaseio.com" autocomplete="off">
+          </div>
+          <div class="ic-field">
+            <label for="icSyncStoreCodeInput" data-i18n="sync_code_lbl">رمز المتجر المشترك</label>
+            <input type="text" class="ic-input" id="icSyncStoreCodeInput" style="direction:ltr;" placeholder="IC-2026" maxlength="32" autocomplete="off">
+          </div>
+          <div class="ic-field ic-mgr-only">
+            <label for="icSyncMgrPinInput" data-i18n="sync_pin_lbl">رمز سرية المدير (لعزل أسعار الشراء)</label>
+            <input type="password" class="ic-input" id="icSyncMgrPinInput" style="direction:ltr;" placeholder="••••••" maxlength="32" autocomplete="off">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
+            <button type="button" class="ic-btn primary sm" id="icSaveSyncBtn" data-i18n="sync_save_connect">حفظ واتصال</button>
+            <button type="button" class="ic-btn ok sm" id="icSyncNowBtn" data-i18n="sync_now_btn">مزامنة الآن</button>
+          </div>
+          <button type="button" class="ic-btn sm ic-mgr-only" id="icCopyStaffSyncBtn" data-i18n="sync_copy_staff">نسخ إعدادات ربط الموظف (بدون رمز المدير)</button>
+        </div>
+        <!-- === [MOD-38.6 END] === -->
+
         <button type="button" class="ic-btn danger-soft ic-mgr-only" id="icClearAllItemsBtn" data-i18n="btn_clear_all">مسح جميع المواد المسجلة</button>
       </div>
 
@@ -2638,7 +2772,7 @@ html[data-palette="frosted_glass"] .ic-note-card {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span data-i18n="quick_backup">نسخة احتياطية سريعة</span>
           </span>
-          <span class="ic-count-pill">ItemCheck v35.0</span>
+          <span class="ic-count-pill">ItemCheck v40.3</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="ic-btn ok" id="icSupExportBtn" data-i18n="export_backup">تصدير نسخة</button>
@@ -2903,6 +3037,38 @@ html[data-palette="frosted_glass"] .ic-note-card {
   </div>
 </div>
 
+
+<!-- === [MOD-38.1 START] Luxury Theme-Adaptive Custom Select Picker Sheet === -->
+<div class="ic-modal-bg" id="icSelectSheet" aria-hidden="true">
+  <div class="ic-sheet">
+    <div class="ic-sheet-handle"></div>
+    <h3 id="icSelectSheetTitle" style="margin-bottom:2px;">—</h3>
+    <input type="text" class="ic-sel-search" id="icSelectSearchInput" style="display:none;" data-i18n-ph="sel_search_ph" placeholder="بحث سريع..." autocomplete="off">
+    <div class="ic-sel-opts-list" id="icSelectOptsList"></div>
+    <button type="button" class="ic-btn" id="icSelectCloseBtn" data-i18n="close">إغلاق</button>
+  </div>
+</div>
+<!-- === [MOD-38.1 END] === -->
+
+<!-- === [MOD-38.3 START] Duplicate Item Name Warning Modal === -->
+<div class="ic-modal-bg center-modal z-confirm" id="icDupNameModal" style="z-index:490;" aria-hidden="true">
+  <div class="ic-sheet">
+    <div class="ic-warn-icon-ring amber">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </div>
+    <h3 data-i18n="dup_name_title">اسم المادة مسجل مسبقاً</h3>
+    <p class="ic-confirm-msg" id="icDupNameMsg"></p>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="ic-btn primary" id="icDupViewExistingBtn" data-i18n="dup_view_existing">عرض المادة الموجودة</button>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button type="button" class="ic-btn ok" id="icDupSaveAnywayBtn" data-i18n="dup_save_anyway">حفظ على أي حال</button>
+        <button type="button" class="ic-btn" id="icDupCancelBtn" data-i18n="undo_cancel">تراجع</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- === [MOD-38.3 END] === -->
+
 <div id="icPrintSheetArea"></div>
 <div class="ic-toast" id="icToast"></div>
 
@@ -2979,6 +3145,24 @@ html[data-palette="frosted_glass"] .ic-note-card {
    - MOD-35.5: Added dual first-launch Onboarding flow (Manager full setup vs Employee mandatory Manager-package import)
    - MOD-35.6: Added new Employees & Notes Home card and sub-window with 4-layer storage & backup support
    - MOD-35.7: Renamed List card & window title to Items List (قائمة المواد) across all 3 languages
+   - MOD-36.1: Native Android Hardware Back button navigation + incomplete-work warning + double-tap to exit
+   - MOD-36.2: Preserved scroll position when navigating into items/sub-views and returning to lists
+   - MOD-36.3: Fixed Android Camera runtime permission & BridgeWebChromeClient for barcode scanner
+   - MOD-36.4: Added Developer WhatsApp Smart Key Request button inside Settings -> Smart Detection
+   - MOD-36.5: Fixed Android native file picker for Excel/PDF/Images/JSON imports
+   - MOD-36.6: Added Custom Notification/Alert Tone picker from phone ringtones/audio in Settings
+   - MOD-36.7: Connected Backup Folder Picker to native Android Storage Access Framework (ACTION_OPEN_DOCUMENT_TREE)
+   - MOD-36.8: Connected Export directly to native Android Share Sheet (FileProvider) & picked backup folder
+   - MOD-36.9: Fixed WhatsApp, Phone Call (tel:), and Email (mailto:) buttons via native Android Intents
+   - MOD-37.1: Replaced blurry WebView scanner on Android with Native Full-HD CameraX + Offline Google ML Kit Barcode Scanner (glossy/low-light/1D-priority + tap-to-focus + hardware flash & zoom) & upgraded web camera to Full-HD 1080p
+   - MOD-38.1: Replaced ugly native Android <select> popups with luxury theme-adaptive custom bottom-sheet picker across the entire app
+   - MOD-38.2: Added 1-tap Generate Barcode button inside Pending/Staging completion cards
+   - MOD-38.3: Added duplicate item name warning on save with direct View Existing Item action
+   - MOD-38.4: Auto-cleared Home quick barcode input after scanning/looking up an item
+   - MOD-38.5: Fixed Smart Import spinner freeze when pending items already exist (added timeout protection, real model fallback & clean busy state reset)
+   - MOD-38.6: Added O(1) barcode Map index, 50-item progressive list rendering, and Instant Offline-First Firebase Cloud Sync with isolated Manager purchase prices
+   - MOD-39.1: Concealed Smart Detection activation key in Settings once activated (non-viewable & non-copyable) with protected Delete Key confirmation warning
+   - MOD-40.1: Added Remote Smart Detection Activation via Cloudflare Worker + unique Device ID (zero API key on client phones, remote enable/disable/expiry by developer)
                including numbers, dates, currencies, categories, and all dynamic messages
    ============================================================================ */
 (function(global){
@@ -3008,7 +3192,7 @@ html[data-palette="frosted_glass"] .ic-note-card {
   /* === [MOD-7.10 START] Complete Trilingual Dictionary (AR / EN / KU) === */
   const I18N = {
     ar: {
-      app_ver: 'ItemCheck • الإصدار ٣٥.٠',
+      app_ver: 'ItemCheck • الإصدار ٤٠.٠',
       support_title: 'الدعم والتواصل',
       support_sub: 'معلومات المطور والدعم المباشر',
       theme_toggle: 'الوضع المظلم / الفاتح',
@@ -3202,6 +3386,63 @@ html[data-palette="frosted_glass"] .ic-note-card {
       toast_note_deleted: 'تم حذف الملاحظة',
       warn_del_note_title: 'حذف ملاحظة',
       warn_del_note_msg: 'هل تريد حذف هذه الملاحظة نهائياً؟',
+      /* === [MOD-36.1..36.9 START] v36.0 AR Strings === */
+      toast_press_back_again: 'اضغط زر الرجوع مرة أخرى للخروج من التطبيق',
+      lbl_custom_tone: 'نغمة التنبيه المخصصة',
+      tone_default: 'النغمة الافتراضية',
+      btn_pick_tone: 'اختيار من الهاتف',
+      btn_test_tone: 'تجربة النغمة',
+      btn_reset_tone: 'استعادة الافتراضي',
+      toast_tone_saved: n => `تم تعيين نغمة التنبيه: ${n}`,
+      toast_tone_reset: 'تمت استعادة النغمة الافتراضية',
+      toast_cam_perm_denied: 'يرجى السماح بصلاحية الكاميرا من إعدادات الهاتف لتشغيل الماسح',
+      /* === [MOD-38.1..38.6 START] v38.0 AR Strings === */
+      sel_search_ph: 'بحث سريع في الخيارات...',
+      dup_name_title: 'اسم المادة مسجل مسبقاً',
+      dup_name_msg: n => `توجد مادة بنفس الاسم «${n}» مسجلة بالفعل في قائمة المواد. هل تريد عرضها أم حفظ هذه المادة على أي حال؟`,
+      dup_view_existing: 'عرض المادة الموجودة',
+      dup_save_anyway: 'حفظ على أي حال',
+      btn_load_more: rem => `عرض المزيد (${rem} متبقية)`,
+      sync_title: 'المزامنة السحابية الفورية (Firebase)',
+      sync_off: 'متوقفة',
+      sync_live: 'متصل • مزامنة فورية',
+      sync_offline: 'أوفلاين • بانتظار الإنترنت',
+      sync_err: 'تعذر الاتصال',
+      sync_enable_lbl: 'تفعيل المزامنة الفورية بين الأجهزة',
+      sync_enable_sub: 'تحديث لحظي للأسعار والمواد مع عزل كامل لأسعار الشراء',
+      sync_url_lbl: 'رابط قاعدة بيانات Firebase',
+      sync_code_lbl: 'رمز المتجر المشترك',
+      sync_pin_lbl: 'رمز سرية المدير (لعزل أسعار الشراء)',
+      sync_save_connect: 'حفظ واتصال',
+      sync_now_btn: 'مزامنة الآن',
+      sync_copy_staff: 'نسخ إعدادات ربط الموظف (بدون رمز المدير)',
+      toast_sync_saved: 'تم حفظ إعدادات المزامنة وبدء الاتصال',
+      toast_sync_done: 'تمت المزامنة السحابية بنجاح',
+      toast_sync_need_cfg: 'يرجى إدخال رابط Firebase ورمز المتجر أولاً',
+      toast_sync_staff_copied: 'تم نسخ رابط ورمز ربط الموظف (بدون رمز المدير)',
+      toast_sync_updated_live: 'تم تحديث قائمة المواد والأسعار تلقائياً',
+      /* === [MOD-39.1 START] Protected Smart Key AR Strings === */
+      smart_key_locked_lbl: 'الكشف الذكي مفعّل ومحمي ✓',
+      smart_key_locked_sub: 'الكود مخفي بالكامل ولا يمكن عرضه أو نسخه حفاظاً على أمان التفعيل.',
+      btn_del_smart_key: 'حذف مفتاح التفعيل',
+      warn_del_key_title: 'تحذير: حذف مفتاح التفعيل',
+      warn_del_key_msg: 'هل أنت متأكد من حذف مفتاح الكشف الذكي؟ سيتوقف قارئ الصور والفواتير الذكي ولن تتمكن من استرجاع الكود السابق من التطبيق.',
+      /* === [MOD-40.1 START] Remote Smart Activation AR Strings === */
+      remote_act_title: 'التفعيل عن بُعد بواسطة المطور',
+      remote_dev_id_lbl: 'معرّف هذا الجهاز (أرسله للمطور للتفعيل)',
+      remote_copy_id: 'نسخ المعرّف',
+      remote_worker_lbl: 'رابط خادم التفعيل (اختياري — من المطور)',
+      remote_check_btn: 'فحص وتحديث التفعيل الآن',
+      remote_status_on: exp => exp ? `مفعّل عن بُعد ✓ (حتى ${exp})` : 'مفعّل عن بُعد بواسطة المطور ✓',
+      remote_status_off: 'غير مفعّل عن بُعد — أرسل معرّف الجهاز للمطور',
+      toast_id_copied: 'تم نسخ معرّف الجهاز بنجاح',
+      toast_remote_active: 'تم التحقق: الكشف الذكي مفعّل عن بُعد ✓',
+      toast_remote_inactive: 'هذا الجهاز غير مفعّل بعد — تواصل مع المطور عبر واتساب',
+      toast_remote_need_url: 'يرجى إدخال رابط خادم التفعيل المرسل من المطور أولاً',
+      /* === [MOD-40.1 END] === */
+      /* === [MOD-39.1 END] === */
+      /* === [MOD-38.1..38.6 END] === */
+      /* === [MOD-36.1..36.9 END] === */
       /* === [MOD-35.2..35.7 END] === */
       /* === [MOD-32.2 END] === */
       cat_food: 'مواد غذائية',
@@ -3459,7 +3700,7 @@ html[data-palette="frosted_glass"] .ic-note-card {
       notif_test_ok: 'إشعار تجريبي من ItemCheck — الإشعارات والتراكب جاهزان للعمل.'
     },
     en: {
-      app_ver: 'ItemCheck • Version 35.0',
+      app_ver: 'ItemCheck • Version 40.0',
       support_title: 'Support & Contact',
       support_sub: 'Developer Info & Direct Support',
       theme_toggle: 'Dark / Light Mode',
@@ -3653,6 +3894,63 @@ html[data-palette="frosted_glass"] .ic-note-card {
       toast_note_deleted: 'Note deleted',
       warn_del_note_title: 'Delete Note',
       warn_del_note_msg: 'Delete this note permanently?',
+      /* === [MOD-36.1..36.9 START] v36.0 EN Strings === */
+      toast_press_back_again: 'Press Back again to exit the app',
+      lbl_custom_tone: 'Custom Alert Tone',
+      tone_default: 'Default Tone',
+      btn_pick_tone: 'Pick from Phone',
+      btn_test_tone: 'Test Tone',
+      btn_reset_tone: 'Reset Default',
+      toast_tone_saved: n => `Alert tone set: ${n}`,
+      toast_tone_reset: 'Default tone restored',
+      toast_cam_perm_denied: 'Please allow Camera permission in phone settings to scan',
+      /* === [MOD-38.1..38.6 START] v38.0 EN Strings === */
+      sel_search_ph: 'Quick search options...',
+      dup_name_title: 'Item Name Already Exists',
+      dup_name_msg: n => `An item named "${n}" already exists in Items List. View the existing item or save anyway?`,
+      dup_view_existing: 'View Existing Item',
+      dup_save_anyway: 'Save Anyway',
+      btn_load_more: rem => `Load More (${rem} remaining)`,
+      sync_title: 'Instant Cloud Sync (Firebase)',
+      sync_off: 'Off',
+      sync_live: 'Connected • Live Sync',
+      sync_offline: 'Offline • Waiting for Internet',
+      sync_err: 'Connection Error',
+      sync_enable_lbl: 'Enable Instant Multi-Device Sync',
+      sync_enable_sub: 'Real-time price & item updates with isolated purchase prices',
+      sync_url_lbl: 'Firebase Database URL',
+      sync_code_lbl: 'Shared Store Code',
+      sync_pin_lbl: 'Manager Secret PIN (Isolates Purchase Prices)',
+      sync_save_connect: 'Save & Connect',
+      sync_now_btn: 'Sync Now',
+      sync_copy_staff: 'Copy Employee Sync Setup (No Manager PIN)',
+      toast_sync_saved: 'Sync settings saved & connecting...',
+      toast_sync_done: 'Cloud sync completed successfully',
+      toast_sync_need_cfg: 'Please enter Firebase URL and Store Code first',
+      toast_sync_staff_copied: 'Employee sync info copied (Manager PIN excluded)',
+      toast_sync_updated_live: 'Items & prices synced live automatically',
+      /* === [MOD-39.1 START] Protected Smart Key EN Strings === */
+      smart_key_locked_lbl: 'Smart Detection Active & Protected ✓',
+      smart_key_locked_sub: 'The activation key is completely hidden and cannot be viewed or copied.',
+      btn_del_smart_key: 'Delete Activation Key',
+      warn_del_key_title: 'Warning: Delete Activation Key',
+      warn_del_key_msg: 'Are you sure you want to delete the Smart Detection key? Smart photo/invoice scanning will stop and the key cannot be recovered from the app.',
+      /* === [MOD-40.1 START] Remote Smart Activation EN Strings === */
+      remote_act_title: 'Remote Activation by Developer',
+      remote_dev_id_lbl: 'This Device ID (Send to developer to activate)',
+      remote_copy_id: 'Copy ID',
+      remote_worker_lbl: 'Activation Server URL (From developer)',
+      remote_check_btn: 'Check & Refresh Activation',
+      remote_status_on: exp => exp ? `Remotely Active ✓ (Until ${exp})` : 'Remotely Active by Developer ✓',
+      remote_status_off: 'Not Remotely Activated — Send Device ID to developer',
+      toast_id_copied: 'Device ID copied',
+      toast_remote_active: 'Verified: Smart Detection is remotely active ✓',
+      toast_remote_inactive: 'This device is not activated yet — contact developer on WhatsApp',
+      toast_remote_need_url: 'Please enter the activation server URL from developer first',
+      /* === [MOD-40.1 END] === */
+      /* === [MOD-39.1 END] === */
+      /* === [MOD-38.1..38.6 END] === */
+      /* === [MOD-36.1..36.9 END] === */
       /* === [MOD-35.2..35.7 END] === */
       /* === [MOD-32.2 END] === */
       cat_food: 'Groceries',
@@ -3910,7 +4208,7 @@ html[data-palette="frosted_glass"] .ic-note-card {
       notif_test_ok: 'Test notification from ItemCheck — Alerts & overlay are ready.'
     },
     ku: {
-      app_ver: 'ItemCheck • وەشانی ٣٥.٠',
+      app_ver: 'ItemCheck • وەشانی ٤٠.٠',
       support_title: 'پاڵپشتی و پەیوەندی',
       support_sub: 'زانیاری گەشەپێدەر و پاڵپشتی ڕاستەوخۆ',
       theme_toggle: 'دۆخی تاریک / ڕووناک',
@@ -4104,6 +4402,63 @@ html[data-palette="frosted_glass"] .ic-note-card {
       toast_note_deleted: 'تێبینی سڕایەوە',
       warn_del_note_title: 'سڕینەوەی تێبینی',
       warn_del_note_msg: 'دەتەوێت ئەم تێبینییە بە تەواوی بسڕیتەوە؟',
+      /* === [MOD-36.1..36.9 START] v36.0 KU Strings === */
+      toast_press_back_again: 'جارێکی تر پەنجە بنێ بە گەڕانەوە بۆ دەرچوون لە بەرنامە',
+      lbl_custom_tone: 'دەنگی ئاگادارکردنەوەی تایبەت',
+      tone_default: 'دەنگی بنەڕەتی',
+      btn_pick_tone: 'هەڵبژاردن لە مۆبایل',
+      btn_test_tone: 'تاقیکردنەوەی دەنگ',
+      btn_reset_tone: 'گەڕاندنەوەی بنەڕەتی',
+      toast_tone_saved: n => `دەنگی ئاگاداری دیاری کرا: ${n}`,
+      toast_tone_reset: 'دەنگی بنەڕەتی گەڕێندرایەوە',
+      toast_cam_perm_denied: 'تکایە مۆڵەتی کامێرا لە ڕێکخستنەکانی مۆبایل چالاک بکە',
+      /* === [MOD-38.1..38.6 START] v38.0 KU Strings === */
+      sel_search_ph: 'گەڕانی خێرا...',
+      dup_name_title: 'ناوی کاڵا پێشتر تۆمارکراوە',
+      dup_name_msg: n => `کاڵایەک بە هەمان ناوی «${n}» پێشتر تۆمارکراوە. دەتەوێت پیشانی بدەیت یان هەر پاشەکەوتی بکەیت؟`,
+      dup_view_existing: 'پیشاندانی کاڵا هەبووەکە',
+      dup_save_anyway: 'هەر پاشەکەوت بکە',
+      btn_load_more: rem => `پیشاندانی زیاتر (${rem} ماوە)`,
+      sync_title: 'هاوکاتکردنی خێرای هەور (Firebase)',
+      sync_off: 'ناچالاکە',
+      sync_live: 'پەیوەستە • هاوکاتکردنی ڕاستەوخۆ',
+      sync_offline: 'ئۆفلاین • چاوەڕوانی ئینتەرنێت',
+      sync_err: 'هەڵەی پەیوەندی',
+      sync_enable_lbl: 'چالاککردنی هاوکاتکردنی خێرا لە نێوان مۆبایلەکان',
+      sync_enable_sub: 'نوێکردنەوەی خێرای نرخ و کاڵاکان بە جیاکردنەوەی نرخی کڕین',
+      sync_url_lbl: 'بەستەری بنکەدراوەی Firebase',
+      sync_code_lbl: 'کۆدی هاوبەشی فرۆشگا',
+      sync_pin_lbl: 'کۆدی نهێنی بەڕێوەبەر (بۆ نرخی کڕین)',
+      sync_save_connect: 'پاشەکەوت و پەیوەندی',
+      sync_now_btn: 'هاوکاتکردن ئێستا',
+      sync_copy_staff: 'کۆپیکردنی ڕێکخستنی کارمەند (بێ کۆدی بەڕێوەبەر)',
+      toast_sync_saved: 'ڕێکخستنەکانی هاوکاتکردن پاشەکەوت کران',
+      toast_sync_done: 'هاوکاتکردنی هەور بە سەرکەوتوویی تەواو بوو',
+      toast_sync_need_cfg: 'تکایە سەرەتا بەستەری Firebase و کۆدی فرۆشگا بنووسە',
+      toast_sync_staff_copied: 'زانیاری پەیوەندی کارمەند کۆپی کرا',
+      toast_sync_updated_live: 'لیستی کاڵا و نرخەکان بە شێوەی خۆکار نوێکرانەوە',
+      /* === [MOD-39.1 START] Protected Smart Key KU Strings === */
+      smart_key_locked_lbl: 'ناسینەوەی زیرەک چالاک و پارێزراوە ✓',
+      smart_key_locked_sub: 'کلیلەکە بە تەواوی شاراوەتەوە و ناتوانرێت ببینرێت یان کۆپی بکرێت.',
+      btn_del_smart_key: 'سڕینەوەی کلیلی چالاککردن',
+      warn_del_key_title: 'ئاگادارکردنەوە: سڕینەوەی کلیل',
+      warn_del_key_msg: 'دڵنیایت لە سڕینەوەی کلیلی ناسینەوەی زیرەک؟ خوێندنەوەی وێنە و پسوولە دەوەستێت و ناتوانیت کلیلەکە بگەڕێنیتەوە.',
+      /* === [MOD-40.1 START] Remote Smart Activation KU Strings === */
+      remote_act_title: 'چالاککردنی دوورەوە لەلایەن گەشەپێدەر',
+      remote_dev_id_lbl: 'ناسنامەی ئەم مۆبایلە (بینێرە بۆ گەشەپێدەر)',
+      remote_copy_id: 'کۆپیکردنی ناسنامە',
+      remote_worker_lbl: 'بەستەری سێرڤەری چالاککردن (لە گەشەپێدەرەوە)',
+      remote_check_btn: 'پشکنین و نوێکردنەوەی چالاککردن',
+      remote_status_on: exp => exp ? `چالاکە لە دوورەوە ✓ (تا ${exp})` : 'چالاکە لە دوورەوە لەلایەن گەشەپێدەر ✓',
+      remote_status_off: 'هێشتا چالاک نەکراوە — ناسنامەی مۆبایل بنێرە بۆ گەشەپێدەر',
+      toast_id_copied: 'ناسنامەی مۆبایل کۆپی کرا',
+      toast_remote_active: 'دڵنیاکرایەوە: ناسینەوەی زیرەک لە دوورەوە چالاکە ✓',
+      toast_remote_inactive: 'ئەم مۆبایلە هێشتا چالاک نەکراوە — پەیوەندی بە گەشەپێدەر بکە',
+      toast_remote_need_url: 'تکایە سەرەتا بەستەری سێرڤەری چالاککردن بنووسە',
+      /* === [MOD-40.1 END] === */
+      /* === [MOD-39.1 END] === */
+      /* === [MOD-38.1..38.6 END] === */
+      /* === [MOD-36.1..36.9 END] === */
       /* === [MOD-35.2..35.7 END] === */
       /* === [MOD-32.2 END] === */
       cat_food: 'خواردەمەنی',
@@ -4642,7 +4997,24 @@ html[data-palette="frosted_glass"] .ic-note-card {
     appRole: 'manager',
     geminiApiKey: '',
     catKeywords: Object.assign({}, DEFAULT_CAT_KEYWORDS),
-    lastBackupAt: 0
+    lastBackupAt: 0,
+    /* === [MOD-36.6 / MOD-36.7 START] Custom Alert Tone & Native Android Backup Tree URI === */
+    customToneName: '',
+    customToneUri: '',
+    backupTreeUri: '',
+    /* === [MOD-38.6 START] Cloud Sync Settings === */
+    syncEnabled: false,
+    syncDbUrl: '',
+    syncStoreCode: '',
+    syncMgrPin: '',
+    /* === [MOD-40.1 START] Remote Smart Activation (Cloudflare Worker + Device ID) === */
+    deviceId: '',
+    remoteWorkerUrl: '',
+    remoteSmartActive: false,
+    remoteSmartExpires: ''
+    /* === [MOD-40.1 END] === */
+    /* === [MOD-38.6 END] === */
+    /* === [MOD-36.6 / MOD-36.7 END] === */
   };
 
   const SVG_ICONS = {
@@ -4950,7 +5322,9 @@ html[data-palette="frosted_glass"] .ic-note-card {
     if (!snap) return;
 
     let restoredSomething = false;
-    if (state.items.length === 0 && Array.isArray(snap.items) && snap.items.length > 0) {
+    let explicitEmpty = false;
+    try { explicitEmpty = localStorage.getItem('ic_explicit_empty_items') === '1'; } catch(e){}
+    if (!explicitEmpty && state.items.length === 0 && Array.isArray(snap.items) && snap.items.length > 0) {
       state.items = snap.items.map(normalizeItem);
       restoredSomething = true;
     }
@@ -4972,15 +5346,34 @@ html[data-palette="frosted_glass"] .ic-note-card {
     }
   }
 
+  /* === [MOD-40.4 START] Auto-Push Mutations & Deletions to Cloud Sync (Prevents Deleted Items Returning) === */
+  function scheduleCloudSyncPush() {
+    if (!state.settings.syncEnabled) return;
+    lastLocalMutationAt = Date.now();
+    state.settings.syncPendingPush = true;
+    clearTimeout(cloudPushDebounce);
+    cloudPushDebounce = setTimeout(() => {
+      if (typeof syncPushFullNow === 'function') syncPushFullNow();
+    }, 350);
+  }
   function saveItems(isMutation) {
-    if (isMutation !== false) markDirtyForBackup();
+    if (typeof rebuildBarcodeIndex === 'function') rebuildBarcodeIndex();
+    if (isMutation !== false) {
+      markDirtyForBackup();
+      try { localStorage.setItem('ic_explicit_empty_items', state.items.length === 0 ? '1' : '0'); } catch(e){}
+      scheduleCloudSyncPush();
+    }
     persistAllLayers();
     scheduleBackgroundNotifications();
   }
   function saveCats(isMutation) {
-    if (isMutation !== false) markDirtyForBackup();
+    if (isMutation !== false) {
+      markDirtyForBackup();
+      scheduleCloudSyncPush();
+    }
     persistAllLayers();
   }
+  /* === [MOD-40.4 END] === */
   function saveSettings() { persistAllLayers(); scheduleBackgroundNotifications(); }
 
   /* === Draft Auto-Save === */
@@ -5488,12 +5881,25 @@ html[data-palette="frosted_glass"] .ic-note-card {
       catPill.style.display = ''; catPill.textContent = tr('cat_filter_pill')(getCatDisplayName(c));
     } else { catPill.style.display = 'none'; }
 
+    /* === [MOD-38.6 START] Fast Progressive 50-Item Rendering for Large Inventories === */
     const el = document.getElementById('icItemsListEl');
     if (!filtered.length) {
       el.innerHTML = `<div class="ic-empty">${escHtml(state.items.length ? tr('empty_search') : tr('empty_items'))}</div>`;
       return;
     }
-    el.innerHTML = filtered.map(it => buildItemCardHtml(it, false)).join('');
+    const querySig = q + '|' + state.listCatFilter;
+    if (window.__icListQuerySig !== querySig) {
+      window.__icListQuerySig = querySig;
+      window.__icListVisibleCount = 50;
+    }
+    const lim = Math.max(50, window.__icListVisibleCount || 50);
+    const slice = filtered.slice(0, lim);
+    const rem = filtered.length - slice.length;
+    el.innerHTML = slice.map(it => buildItemCardHtml(it, false)).join('') +
+      (rem > 0 ? `<div class="ic-load-more-wrap"><button type="button" class="ic-btn sm primary" id="icLoadMoreItemsBtn">${escHtml(tr('btn_load_more')(fmtNum(rem)))}</button></div>` : '');
+    const lmBtn = document.getElementById('icLoadMoreItemsBtn');
+    if (lmBtn) lmBtn.onclick = () => { window.__icListVisibleCount = lim + 50; renderItemsList(); };
+    /* === [MOD-38.6 END] === */
   }
 
   function renderNearExpiryList() {
@@ -5555,6 +5961,8 @@ html[data-palette="frosted_glass"] .ic-note-card {
     document.getElementById('icUsdRateInput').value = state.settings.usdRate || 1500;
     document.getElementById('icUsdRateBadge').textContent = `${fmtNum(state.settings.usdRate || 1500, 0)} ${fmtCurSym('IQD')}`;
     document.getElementById('icBackupFolderLabel').textContent = state.settings.backupFolder || DEFAULT_BACKUP_FOLDER;
+    const toneLbl = document.getElementById('icCustomToneName');
+    if (toneLbl) toneLbl.textContent = state.settings.customToneName || tr('tone_default');
 
     document.querySelectorAll('#icDefaultCurPair .ic-seg-opt').forEach(b => {
       b.classList.toggle('active', b.getAttribute('data-def-cur') === (state.settings.defaultCurrency || 'IQD'));
@@ -5573,8 +5981,15 @@ html[data-palette="frosted_glass"] .ic-note-card {
     applyTextScale(state.settings.textScale || 100);
     syncThemeUI();
     renderPalGrid();
+    /* === [MOD-39.1 START] Conceal Smart Key when Active (Never Display or Populate in Input) === */
+    const hasSmartKey = !!(state.settings.geminiApiKey || '').trim();
     const gk = document.getElementById('icGeminiKeyInput');
-    if (gk) gk.value = state.settings.geminiApiKey || '';
+    if (gk) gk.value = '';
+    const entryBox = document.getElementById('icGeminiKeyEntryBox');
+    const activeBox = document.getElementById('icGeminiKeyActiveBox');
+    if (entryBox) entryBox.style.display = hasSmartKey ? 'none' : '';
+    if (activeBox) activeBox.style.display = hasSmartKey ? 'flex' : 'none';
+    /* === [MOD-39.1 END] === */
     const role = state.settings.appRole === 'staff' ? 'staff' : 'manager';
     document.documentElement.setAttribute('data-role', role);
     const rb = document.getElementById('icRoleBadge');
@@ -5588,6 +6003,8 @@ html[data-palette="frosted_glass"] .ic-note-card {
     });
     renderKeywordSettingsUI();
     updateNotifStatusUI();
+    if (typeof renderSyncSettingsUI === 'function') renderSyncSettingsUI();
+    if (typeof renderRemoteActUI === 'function') renderRemoteActUI();
   }
 
   function renderAll() {
@@ -5803,9 +6220,29 @@ html[data-palette="frosted_glass"] .ic-note-card {
     b.onclick = () => switchSettingsView(b.getAttribute('data-set-view'));
   });
 
+  /* === [MOD-36.2 START] Scroll Position Preservation Across Lists & Views === */
+  const paneScrollMemory = {};
+  let lastItemListView = 'list';
+  function saveSubwinScroll(winId, key) {
+    const body = document.querySelector('#' + winId + ' .ic-subwin-body');
+    if (body) paneScrollMemory[winId + ':' + key] = body.scrollTop;
+  }
+  function restoreSubwinScroll(winId, key) {
+    const pos = paneScrollMemory[winId + ':' + key] || 0;
+    requestAnimationFrame(() => {
+      const body = document.querySelector('#' + winId + ' .ic-subwin-body');
+      if (body) body.scrollTop = pos;
+    });
+  }
+  /* === [MOD-36.2 END] === */
+
   let currentItemView = 'hub';
   function switchItemTab(tabName) {
     if (tabName === 'staging') tabName = 'pending';
+    if (currentItemView === 'list' || currentItemView === 'near' || currentItemView === 'pending') {
+      saveSubwinScroll('icItemsWindow', currentItemView);
+      lastItemListView = currentItemView;
+    }
     currentItemView = tabName || 'hub';
     document.getElementById('icItemsHubPane').classList.toggle('active', currentItemView === 'hub');
     document.getElementById('icPaneAdd').classList.toggle('active', currentItemView === 'add');
@@ -5824,9 +6261,13 @@ html[data-palette="frosted_glass"] .ic-note-card {
       const bf = document.getElementById('icBuyPriceField');
       if (bf) bf.style.display = '';
     }
-    if (currentItemView === 'list') renderItemsList();
-    if (currentItemView === 'near') renderNearExpiryList();
-    if (currentItemView === 'pending') renderStagingList();
+    if (currentItemView === 'list') { renderItemsList(); restoreSubwinScroll('icItemsWindow', 'list'); }
+    if (currentItemView === 'near') { renderNearExpiryList(); restoreSubwinScroll('icItemsWindow', 'near'); }
+    if (currentItemView === 'pending') { renderStagingList(); restoreSubwinScroll('icItemsWindow', 'pending'); }
+    if (currentItemView === 'add' || currentItemView === 'hub' || currentItemView === 'smart') {
+      const body = document.querySelector('#icItemsWindow .ic-subwin-body');
+      if (body) body.scrollTop = 0;
+    }
     if (currentItemView === 'smart') {
       renderStagingList();
       const spc = document.getElementById('icSmartPendingCnt');
@@ -6065,6 +6506,15 @@ html[data-palette="frosted_glass"] .ic-note-card {
   }
 
   async function openCameraScanner(modeLabel, onCode) {
+    /* === [MOD-37.1 START] Launch Native Full-HD CameraX + Offline ML Kit Scanner on Android === */
+    if (window.AndroidNative && typeof window.AndroidNative.openNativeScanner === 'function') {
+      camCallback = onCode;
+      try {
+        window.AndroidNative.openNativeScanner(String(modeLabel || tr('cam_title')));
+        return;
+      } catch(e){}
+    }
+    /* === [MOD-37.1 END] === */
     document.body.classList.add('ic-cam-open');
     camCallback = onCode; camTorchOn = false;
     camFrameIdx = 0; camPendingQr = null; camPendingQrTs = 0;
@@ -6080,21 +6530,43 @@ html[data-palette="frosted_glass"] .ic-note-card {
     modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
     pushNavGuard();
 
+    /* === [MOD-36.3 START] Android Native Camera Runtime Permission & 3-Tier getUserMedia Fallback === */
+    if (window.AndroidNative && typeof window.AndroidNative.hasCameraPermission === 'function') {
+      try {
+        if (!window.AndroidNative.hasCameraPermission()) {
+          await new Promise(resolve => {
+            window.__icPendingCamPermResolve = resolve;
+            window.AndroidNative.requestCameraPermission();
+            setTimeout(() => { if (window.__icPendingCamPermResolve) { const r = window.__icPendingCamPermResolve; window.__icPendingCamPermResolve = null; r(false); } }, 25000);
+          });
+          if (!window.AndroidNative.hasCameraPermission()) {
+            statusEl.textContent = tr('toast_cam_perm_denied');
+            showToast(tr('toast_cam_perm_denied'), 'danger');
+            return;
+          }
+        }
+      } catch(pe){}
+    }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       statusEl.textContent = tr('cam_no_media'); return;
     }
     try {
       try {
         camStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920, min: 1280 }, height: { ideal: 1080, min: 720 } },
           audio: false
         });
       } catch(e1) {
-        camStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'environment' },
-          audio: false
-        });
+        try {
+          camStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'environment' },
+            audio: false
+          });
+        } catch(e2) {
+          camStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        }
       }
+    /* === [MOD-36.3 END] === */
       const video = document.getElementById('icCamVideo');
       video.srcObject = camStream;
       await video.play();
@@ -6201,9 +6673,14 @@ html[data-palette="frosted_glass"] .ic-note-card {
   function lookupAndShowBarcode(code) {
     const clean = String(code || '').trim();
     if (!clean) { showToast(tr('toast_enter_bc'), 'warn'); return; }
-    document.getElementById('icQuickBarcodeInput').value = clean;
+    /* === [MOD-38.4 START] Auto-clear Home quick barcode input on lookup === */
+    const qInp = document.getElementById('icQuickBarcodeInput');
+    if (qInp) { qInp.value = ''; qInp.blur(); }
+    /* === [MOD-38.4 END] === */
 
-    const found = state.items.find(it => getItemBarcodes(it).some(b => b.toLowerCase() === clean.toLowerCase()));
+    /* === [MOD-38.6 START] Instant O(1) Barcode Map Lookup === */
+    const found = findItemByBarcodeFast(clean);
+    /* === [MOD-38.6 END] === */
     const modal = document.getElementById('icResultModal');
     const titleEl = document.getElementById('icResTitle');
     const bodyEl = document.getElementById('icResBody');
@@ -6254,7 +6731,11 @@ html[data-palette="frosted_glass"] .ic-note-card {
   }
 
   /* === [MOD-7.8] Reliable Export, Folder Picker & Exit Backup Reminder === */
+  /* === [MOD-36.7 START] Native Android SAF Backup Folder Picker === */
   async function pickBackupFolder() {
+    if (window.AndroidNative && typeof window.AndroidNative.pickBackupFolder === 'function') {
+      try { window.AndroidNative.pickBackupFolder(); return; } catch(e){}
+    }
     if (window.AndroidBackup && typeof window.AndroidBackup.pickDirectory === 'function') {
       try {
         const picked = await window.AndroidBackup.pickDirectory(state.settings.backupFolder || DEFAULT_BACKUP_FOLDER);
@@ -6350,15 +6831,37 @@ html[data-palette="frosted_glass"] .ic-note-card {
       }
       showToast(msg, 'ok');
     };
+    /* === [MOD-36.8 START] Native Android Backup Folder Write + Native Android Share Sheet === */
+    if (window.AndroidNative) {
+      let savedToFolder = false;
+      if (state.settings.backupTreeUri && typeof window.AndroidNative.saveToBackupFolder === 'function') {
+        try {
+          savedToFolder = !!window.AndroidNative.saveToBackupFolder(filename, content, mime.split(';')[0]);
+        } catch(e){}
+      }
+      if (typeof window.AndroidNative.shareFile === 'function') {
+        try {
+          const ok = window.AndroidNative.shareFile(filename, content, mime.split(';')[0], title || filename);
+          if (ok) {
+            markDone(savedToFolder ? tr('toast_saved_folder')(state.settings.backupFolder || DEFAULT_BACKUP_FOLDER) : tr('toast_shared'));
+            return;
+          }
+        } catch(e){}
+      }
+    }
     const capFS = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem;
+    const capShare = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
     if (capFS && typeof capFS.writeFile === 'function') {
       try {
-        const folder = state.settings.backupFolder || DEFAULT_BACKUP_FOLDER;
-        await capFS.writeFile({ path: `${folder}/${filename}`, data: content, directory: 'DOCUMENTS', encoding: 'utf8', recursive: true });
-        markDone(tr('toast_saved_folder')(folder));
-        return;
+        const res = await capFS.writeFile({ path: filename, data: content, directory: 'CACHE', encoding: 'utf8' });
+        if (capShare && typeof capShare.share === 'function' && res && res.uri) {
+          await capShare.share({ title: title || filename, url: res.uri });
+          markDone(tr('toast_shared'));
+          return;
+        }
       } catch(e){}
     }
+    /* === [MOD-36.8 END] === */
     if (await writeToSelectedDirHandle(filename, content, mime)) {
       markDone(tr('toast_saved_folder')(state.settings.backupFolder || DEFAULT_BACKUP_FOLDER));
       return;
@@ -6435,7 +6938,7 @@ html[data-palette="frosted_glass"] .ic-note-card {
     const fname = storeSlug ? `ItemCheck_${storeSlug}_${today}.json` : `ItemCheck_Backup_${today}.json`;
     const curRole = state.settings.appRole === 'staff' ? 'staff' : 'manager';
     const payload = {
-      app: 'ItemCheck', version: '35.0', packageRole: curRole,
+      app: 'ItemCheck', version: '40.3', packageRole: curRole,
       storeName: state.settings.storeName || '',
       storeType: state.settings.storeType || 'general',
       backupFolder: state.settings.backupFolder || DEFAULT_BACKUP_FOLDER,
@@ -6457,7 +6960,7 @@ html[data-palette="frosted_glass"] .ic-note-card {
       ? `ItemCheck_ForManager_${today}.json`
       : `ItemCheck_${pkgRole === 'staff' ? 'Employee' : 'Manager'}_${today}.json`;
     const payload = {
-      app: 'ItemCheck', version: '35.0',
+      app: 'ItemCheck', version: '40.3',
       exportType: isStaffToMgr ? 'staff_to_manager' : (pkgRole === 'staff' ? 'staff_sync' : 'manager_full'),
       packageRole: pkgRole,
       storeName: state.settings.storeName || '',
@@ -6581,8 +7084,34 @@ html[data-palette="frosted_glass"] .ic-note-card {
   function pushNavGuard() {
     try { history.pushState({ icGuard: Date.now() }, ''); } catch(e){}
   }
-  function handleSystemBackNavigation() {
-    const obEl = document.getElementById('icOnboardingOverlay');
+  /* === [MOD-36.1 START] Native Android Hardware Back + Incomplete Work Guard + Double-Tap Exit === */
+  let lastHomeBackTapAt = 0;
+  function hasIncompleteWork() {
+    if (state.dirtySinceBackup) return true;
+    if (state.stagingItems && state.stagingItems.length > 0) return true;
+    try {
+      const rawDraft = localStorage.getItem(STORAGE_KEYS.draft);
+      if (rawDraft) {
+        const d = JSON.parse(rawDraft);
+        if (d && (d.name || d.sellPrice || (d.barcodes && d.barcodes.length))) return true;
+      }
+    } catch(e){}
+    return false;
+  }
+
+  function exitAndroidOrWebApp() {
+    allowExitNow = true;
+    if (window.AndroidNative && typeof window.AndroidNative.exitApp === 'function') {
+      window.AndroidNative.exitApp();
+      return;
+    }
+    const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (capApp && typeof capApp.exitApp === 'function') { capApp.exitApp(); return; }
+    history.back();
+  }
+
+  function handleSystemBackNavigation(fromAndroidHardware) {
+    const obEl = document.getElementById('icOnboardingModal');
     if (obEl && obEl.classList.contains('open')) return true;
     if (confirmModalEl.classList.contains('open')) { closeDangerConfirm(); return true; }
     const exitMod = document.getElementById('icExitBackupModal');
@@ -6596,13 +7125,25 @@ html[data-palette="frosted_glass"] .ic-note-card {
       closeSubWindow(openWins[openWins.length - 1].id);
       return true;
     }
-    if (state.dirtySinceBackup && !allowExitNow) {
+    if (hasIncompleteWork() && !allowExitNow) {
       exitMod.classList.add('open');
       exitMod.setAttribute('aria-hidden', 'false');
+      lastHomeBackTapAt = 0;
+      return true;
+    }
+    const now = Date.now();
+    if (now - lastHomeBackTapAt > 2200) {
+      lastHomeBackTapAt = now;
+      showToast(tr('toast_press_back_again'), 'warn');
+      return true;
+    }
+    if (fromAndroidHardware) {
+      exitAndroidOrWebApp();
       return true;
     }
     return false;
   }
+  /* === [MOD-36.1 END] === */
 
   window.addEventListener('popstate', () => {
     if (!navGuardReady || allowExitNow) return;
@@ -6628,10 +7169,7 @@ html[data-palette="frosted_glass"] .ic-note-card {
   };
   document.getElementById('icExitLeaveBtn').onclick = () => {
     exitModal.classList.remove('open');
-    allowExitNow = true;
-    const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
-    if (capApp && typeof capApp.exitApp === 'function') { capApp.exitApp(); return; }
-    history.back();
+    exitAndroidOrWebApp();
   };
   /* === [MOD-7.8 END] === */
 
@@ -6669,6 +7207,17 @@ html[data-palette="frosted_glass"] .ic-note-card {
     if (prev) prev.textContent = tr('wheel_preview')(formatDayLabel(wheelSelectedDays), fmtDate(isoDateAfterDays(wheelSelectedDays)));
   }
 
+  /* === [MOD-40.2 START] Pre-Boot Initialization (Prevents TDZ Crash on Splash) & Live Worker URL === */
+  var DEFAULT_REMOTE_WORKER_URL = 'https://itemcheck-activate.moh-akooly.workers.dev';
+  var barcodeIndexMap = new Map();
+  var syncEventSource = null;
+  var syncPushTimer = null;
+  var syncBusy = false;
+  var lastLocalMutationAt = 0;
+  var lastCloudPushDoneAt = 0;
+  var cloudPushDebounce = null;
+  /* === [MOD-40.2 END] === */
+
   /* === Boot === */
   loadDataSync();
   requestPersistentStorage();
@@ -6676,7 +7225,7 @@ html[data-palette="frosted_glass"] .ic-note-card {
   applyTextScale(state.settings.textScale || 100);
   syncThemeUI();
   renderPalGrid();
-  renderAll();
+  try { renderAll(); } catch (bootErr) { console.error('ItemCheck boot render error:', bootErr); }
   restoreItemDraftIfAny();
   recoverFromIDBIfNeeded();
   scheduleBackgroundNotifications();
@@ -6989,13 +7538,20 @@ html[data-palette="frosted_glass"] .ic-note-card {
     return parseTableRowsSmart(rows);
   }
 
+  /* === [MOD-38.5 START] Timeout-Protected Image Compression (Never Hangs on Android) === */
   async function compressImageToBase64(file) {
     return new Promise((resolve, reject) => {
-      const img = new Image();
+      let settled = false;
       const url = URL.createObjectURL(file);
+      const timer = setTimeout(() => {
+        if (!settled) { settled = true; try { URL.revokeObjectURL(url); } catch(e){} reject(new Error('timeout')); }
+      }, 6000);
+      const img = new Image();
       img.onload = () => {
+        if (settled) return;
+        settled = true; clearTimeout(timer);
         try {
-          const maxDim = 1500;
+          const maxDim = 1400;
           let w = img.width, h = img.height;
           if (w > maxDim || h > maxDim) {
             const r = Math.min(maxDim / w, maxDim / h);
@@ -7004,15 +7560,20 @@ html[data-palette="frosted_glass"] .ic-note-card {
           const c = document.createElement('canvas');
           c.width = w; c.height = h;
           c.getContext('2d').drawImage(img, 0, 0, w, h);
-          const dataUrl = c.toDataURL('image/jpeg', 0.84);
+          const dataUrl = c.toDataURL('image/jpeg', 0.82);
           URL.revokeObjectURL(url);
           resolve({ mime: 'image/jpeg', b64: dataUrl.split(',')[1] });
         } catch(e) { URL.revokeObjectURL(url); reject(e); }
       };
-      img.onerror = (e) => { URL.revokeObjectURL(url); reject(e); };
+      img.onerror = (e) => {
+        if (settled) return;
+        settled = true; clearTimeout(timer);
+        URL.revokeObjectURL(url); reject(e);
+      };
       img.src = url;
     });
   }
+  /* === [MOD-38.5 END] === */
 
   async function fileToBase64Raw(file) {
     return new Promise((resolve, reject) => {
@@ -7030,11 +7591,17 @@ html[data-palette="frosted_glass"] .ic-note-card {
       generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
     });
     // [MOD-13.1] Prefer x-goog-api-key header for new AQ. keys; fallback to ?key= if needed
-    let r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cleanKey },
-      body: bodyStr
-    });
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const tId = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch(e){} }, 25000) : null;
+    let r;
+    try {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cleanKey },
+        body: bodyStr,
+        signal: ctrl ? ctrl.signal : undefined
+      });
+    } finally { if (tId) clearTimeout(tId); }
     if (!r.ok && (r.status === 400 || r.status === 401)) {
       const r2 = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`, {
         method: 'POST',
@@ -7047,11 +7614,18 @@ html[data-palette="frosted_glass"] .ic-note-card {
   }
 
   async function extractWithGeminiAI(file, isImage) {
+    /* === [MOD-40.3 START] Auto-Verify Remote Activation Before Extraction === */
+    const workerUrl = cleanSyncUrl(state.settings.remoteWorkerUrl || DEFAULT_REMOTE_WORKER_URL);
     const apiKey = (state.settings.geminiApiKey || '').trim();
-    if (!apiKey) {
-      showToast(tr('toast_smart_key_in_settings'), 'warn');
+    if (workerUrl && !state.settings.remoteSmartActive && navigator.onLine) {
+      try { await checkRemoteActivation(true); } catch(e){}
+    }
+    const useRemote = !!(workerUrl && state.settings.remoteSmartActive);
+    if (!useRemote && !apiKey) {
+      showToast(tr('toast_remote_inactive'), 'warn');
       return null;
     }
+    /* === [MOD-40.3 END] === */
     setStageBusy(true, tr('stage_reading'));
     try {
       let mime = file.type || (isImage ? 'image/jpeg' : 'application/pdf');
@@ -7071,7 +7645,35 @@ html[data-palette="frosted_glass"] .ic-note-card {
 
       const prompt = 'Extract every item, product, or dish along with its price from this image or document (whether it is a purchase receipt, invoice, restaurant menu, price list, catalog, or table). Return ONLY a valid JSON array with no markdown fences. Each element must be: {"name": string, "buyPrice": number, "currency": "IQD" or "USD", "barcode": string, "expiry": "YYYY-MM-DD" or ""}. Keep item names in their original language (Arabic, English, or Kurdish). Convert Arabic-Indic digits to standard digits and remove currency words like د.ع or IQD from numbers. If currency is د.ع or IQD or unspecified, use "IQD"; if $ or USD, use "USD". Exclude section titles, totals, dates, and phone numbers.';
 
-      const candidateModels = ['gemini-3.6-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-4-hydrogen'];
+      /* === [MOD-40.3 START] Resilient Remote Worker Extraction (60s Timeout + Detailed Error Info) === */
+      if (useRemote) {
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const tId = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch(e){} }, 60000) : null;
+        let wRes;
+        try {
+          wRes = await fetch(`${workerUrl}/extract`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ deviceId: ensureDeviceId(), mime, b64, prompt }),
+            signal: ctrl ? ctrl.signal : undefined
+          });
+        } finally { if (tId) clearTimeout(tId); }
+        if (wRes.status === 403) {
+          state.settings.remoteSmartActive = false;
+          saveSettings(); renderSettingsUI(); renderStagingList();
+          showToast(tr('toast_remote_inactive'), 'danger');
+          return null;
+        }
+        const wData = await wRes.json().catch(() => ({}));
+        if (!wRes.ok) {
+          const reason = (wData && (wData.detail || wData.error)) ? String(wData.detail || wData.error).slice(0, 70) : ('HTTP ' + wRes.status);
+          showToast(tr('toast_stage_ai_err') + ' (' + reason + ')', 'danger');
+          return null;
+        }
+        return Array.isArray(wData.items) ? wData.items : [];
+      }
+      /* === [MOD-40.3 END] === */
+      const candidateModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite', 'gemini-1.5-flash'];
       let resp = null;
       for (const mName of candidateModels) {
         resp = await callGeminiModel(mName, apiKey, prompt, mime, b64);
@@ -7142,10 +7744,8 @@ html[data-palette="frosted_glass"] .ic-note-card {
         const txt = await file.text();
         extracted = name.endsWith('.txt') ? parseInvoiceLinesOffline(txt) : parseCsvOffline(txt);
       } else if (mime.startsWith('image/') || /\.(jpg|jpeg|png|webp|heic)$/i.test(name)) {
-        setStageBusy(false);
         extracted = await extractWithGeminiAI(file, true);
       } else if (name.endsWith('.pdf') || mime === 'application/pdf') {
-        setStageBusy(false);
         extracted = await extractWithGeminiAI(file, false);
       } else {
         const txt = await file.text();
@@ -7178,7 +7778,7 @@ html[data-palette="frosted_glass"] .ic-note-card {
     const aiSt = document.getElementById('icStageAiKeyStatus');
     const aiStTxt = document.getElementById('icStageAiKeyStatusTxt');
     if (aiSt && aiStTxt) {
-      const hasK = !!(state.settings.geminiApiKey || '').trim();
+      const hasK = !!(state.settings.remoteSmartActive || (state.settings.geminiApiKey || '').trim());
       aiSt.classList.toggle('on', hasK);
       aiStTxt.textContent = hasK ? tr('smart_status_on') : tr('smart_status_off');
     }
@@ -7224,7 +7824,10 @@ html[data-palette="frosted_glass"] .ic-note-card {
         </div>
         <div class="ic-stage-row">
           <input type="text" class="ic-stage-inp" data-stg-field="barcode" value="${escHtml(s.barcode || '')}" placeholder="${escHtml(tr('ph_barcode'))}" style="flex:1;">
-          <button type="button" class="ic-btn sm" style="height:38px; padding:0 10px;" data-stg-scan="${escHtml(s.id)}">${SVG_ICONS.camera}</button>
+          <!-- === [MOD-38.2 START] Generate Barcode Button inside Pending/Staging Card === -->
+          <button type="button" class="ic-btn sm" style="height:38px; padding:0 9px;" data-stg-gen-bc="${escHtml(s.id)}" title="${escHtml(tr('gen_bc_btn'))}">${escHtml(tr('gen_bc_btn'))}</button>
+          <!-- === [MOD-38.2 END] === -->
+          <button type="button" class="ic-btn sm primary" style="height:38px; padding:0 10px;" data-stg-scan="${escHtml(s.id)}">${SVG_ICONS.camera}</button>
         </div>
         <button type="button" class="ic-btn sm ${isReady ? 'ok' : ''}" style="width:100%; height:38px;" data-stg-approve="${escHtml(s.id)}">${escHtml(tr('stage_approve_one'))}</button>
       </article>`;
@@ -7754,6 +8357,10 @@ html[data-palette="frosted_glass"] .ic-note-card {
     catch(e) { ta.select(); document.execCommand('copy'); showToast(tr('toast_selected_copy'), 'ok'); }
   };
   document.getElementById('icBackupShareBtn').onclick = async () => {
+    if (window.AndroidNative && typeof window.AndroidNative.shareFile === 'function') {
+      const ok = window.AndroidNative.shareFile(state.lastExport.filename || 'ItemCheck_Backup.json', state.lastExport.content || '', (state.lastExport.mime || 'application/json').split(';')[0], state.lastExport.filename || 'ItemCheck');
+      if (ok) { showToast(tr('toast_shared'), 'ok'); return; }
+    }
     const { filename, content, mime } = state.lastExport;
     try {
       if (navigator.share) {
@@ -7836,7 +8443,7 @@ html[data-palette="frosted_glass"] .ic-note-card {
       title: tr('warn_cancel_edit_title'),
       message: tr('warn_cancel_edit_msg'),
       amber: true,
-      onConfirm: () => resetItemForm()
+      onConfirm: () => { resetItemForm(); switchItemTab(lastItemListView || 'list'); }
     });
   };
 
@@ -7888,10 +8495,20 @@ html[data-palette="frosted_glass"] .ic-note-card {
       sellPrice: sellVal, sellCurrency: state.formSellCur,
       expiry: expiry || '', catId: catId || (state.cats[0] ? state.cats[0].id : 'cat_general'), updatedAt: Date.now()
     };
-    /* === [MOD-35.3 END] === */
-    if (editId) { const idx = state.items.findIndex(x => x.id === editId); if (idx !== -1) state.items[idx] = record; showToast(tr('toast_item_updated'), 'ok'); }
-    else { state.items.unshift(record); showToast(tr('toast_item_added'), 'ok'); }
-    saveItems(true); resetItemForm(); renderAll(); switchItemTab('list');
+    const commitRecord = () => {
+      if (editId) { const idx = state.items.findIndex(x => x.id === editId); if (idx !== -1) state.items[idx] = record; showToast(tr('toast_item_updated'), 'ok'); }
+      else { state.items.unshift(record); showToast(tr('toast_item_added'), 'ok'); }
+      saveItems(true); resetItemForm(); renderAll(); switchItemTab('list');
+      if (typeof syncPushItemNow === 'function') syncPushItemNow(record);
+    };
+    /* === [MOD-38.3 START] Duplicate Item Name Detection & View Existing Option === */
+    const dupNameItem = state.items.find(x => x.id !== editId && (x.name || '').trim().toLowerCase() === name.toLowerCase());
+    if (dupNameItem) {
+      openDupNameWarning(dupNameItem, commitRecord);
+      return;
+    }
+    /* === [MOD-38.3 END] === */
+    commitRecord();
   };
 
   document.getElementById('icSearchInput').addEventListener('input', renderItemsList);
@@ -8111,6 +8728,24 @@ html[data-palette="frosted_glass"] .ic-note-card {
       s[fld] = s[fld] === 'USD' ? 'IQD' : 'USD';
       persistAllLayers(); renderStagingList(); return;
     }
+    /* === [MOD-38.2 START] Handle Generate Barcode inside Pending Card === */
+    const genBtn = e.target.closest('[data-stg-gen-bc]');
+    if (genBtn) {
+      const stgId = genBtn.getAttribute('data-stg-gen-bc');
+      const s = state.stagingItems.find(x => x.id === stgId);
+      if (s) {
+        let code = generateUniqueStoreBarcode();
+        let tries = 0;
+        while (tries < 20 && state.stagingItems.some(x => x.id !== stgId && x.barcode === code)) {
+          code = generateUniqueStoreBarcode(); tries++;
+        }
+        s.barcode = code;
+        persistAllLayers(); renderStagingList();
+        showToast(tr('toast_bc_generated')(code), 'ok');
+      }
+      return;
+    }
+    /* === [MOD-38.2 END] === */
     const scanBtn = e.target.closest('[data-stg-scan]');
     if (scanBtn) {
       const stgId = scanBtn.getAttribute('data-stg-scan');
@@ -8175,7 +8810,7 @@ html[data-palette="frosted_glass"] .ic-note-card {
   function openApiKeySetupModal(fileToResume) {
     pendingAiFile = fileToResume || null;
     const inp = document.getElementById('icModalGeminiInput');
-    if (inp) inp.value = state.settings.geminiApiKey || '';
+    if (inp) inp.value = '';
     apiKeyModal.classList.add('open');
     apiKeyModal.setAttribute('aria-hidden', 'false');
     setTimeout(() => { if (inp) inp.focus(); }, 80);
@@ -8192,8 +8827,8 @@ html[data-palette="frosted_glass"] .ic-note-card {
   if (reqWaBtn) reqWaBtn.onclick = () => {
     const sn = (state.settings.storeName || '').trim();
     const st = tr(getStoreTypeObj(state.settings.storeType).key);
-    const msg = tr('wa_key_req_msg')(sn, st);
-    window.open('https://wa.me/mrat9?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+    const msg = tr('wa_key_req_msg')(sn, st) + '\nDevice ID: ' + ensureDeviceId();
+    openExternalUrl('https://wa.me/mrat9?text=' + encodeURIComponent(msg));
   };
 
   document.getElementById('icModalGeminiCancelBtn').onclick = closeApiKeySetupModal;
@@ -8239,11 +8874,29 @@ html[data-palette="frosted_glass"] .ic-note-card {
     if (val && resumeFile) handleSmartStageFile(resumeFile);
   };
 
+  /* === [MOD-39.1 START] Save & Protected Delete of Smart Activation Key === */
   document.getElementById('icSaveGeminiKeyBtn').onclick = () => {
-    state.settings.geminiApiKey = (document.getElementById('icGeminiKeyInput').value || '').replace(/[\s"']+/g, '');
-    saveSettings(); renderStagingList();
-    showToast(state.settings.geminiApiKey ? tr('toast_key_saved') : tr('toast_key_cleared'), 'ok');
+    const raw = (document.getElementById('icGeminiKeyInput').value || '').replace(/[\s"']+/g, '');
+    if (!raw) { showToast(tr('toast_key_invalid_fmt'), 'warn'); return; }
+    if (!isValidGeminiKeyShape(raw)) { showToast(tr('toast_key_invalid_fmt'), 'danger'); return; }
+    state.settings.geminiApiKey = raw;
+    document.getElementById('icGeminiKeyInput').value = '';
+    saveSettings(); renderSettingsUI(); renderStagingList();
+    showToast(tr('toast_key_saved'), 'ok');
   };
+  const delKeyBtn = document.getElementById('icDeleteGeminiKeyBtn');
+  if (delKeyBtn) delKeyBtn.onclick = () => {
+    showDangerConfirm({
+      title: tr('warn_del_key_title'),
+      message: tr('warn_del_key_msg'),
+      onConfirm: () => {
+        state.settings.geminiApiKey = '';
+        saveSettings(); renderSettingsUI(); renderStagingList();
+        showToast(tr('toast_key_cleared'), 'danger');
+      }
+    });
+  };
+  /* === [MOD-39.1 END] === */
   document.getElementById('icKwCatSelect').addEventListener('change', () => {
     const cid = document.getElementById('icKwCatSelect').value;
     const map = state.settings.catKeywords || DEFAULT_CAT_KEYWORDS;
@@ -8624,10 +9277,617 @@ html[data-palette="frosted_glass"] .ic-note-card {
   };
   document.getElementById('icDoPrintBtn').onclick = executeLabelPrint;
 
+
+  /* === [MOD-36.9 START] Native Android External URL Bridge (WhatsApp, Phone Dialer, Email) === */
+  function openExternalUrl(url) {
+    if (!url) return;
+    if (window.AndroidNative && typeof window.AndroidNative.openExternalUrl === 'function') {
+      try {
+        if (window.AndroidNative.openExternalUrl(String(url))) return;
+      } catch(e){}
+    }
+    if (/^(tel:|mailto:)/i.test(url)) {
+      window.location.href = url;
+    } else {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  }
+
+  document.addEventListener('click', e => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (/^(tel:|mailto:|https:\/\/wa\.me\/|whatsapp:)/i.test(href)) {
+      if (window.AndroidNative && typeof window.AndroidNative.openExternalUrl === 'function') {
+        e.preventDefault();
+        openExternalUrl(href);
+      }
+    }
+  });
+  /* === [MOD-36.9 END] === */
+
+  /* === [MOD-36.4 START] Settings -> Smart Detection WhatsApp Key Request Button === */
+  const setReqWaBtn = document.getElementById('icSetRequestKeyWaBtn');
+  if (setReqWaBtn) setReqWaBtn.onclick = () => {
+    const sn = (state.settings.storeName || '').trim();
+    const st = tr(getStoreTypeObj(state.settings.storeType).key);
+    const msg = tr('wa_key_req_msg')(sn, st) + '\nDevice ID: ' + ensureDeviceId();
+    openExternalUrl('https://wa.me/mrat9?text=' + encodeURIComponent(msg));
+  };
+  /* === [MOD-36.4 END] === */
+
+  /* === [MOD-36.6 START] Custom Alert/Notification Tone Picker & Preview === */
+  let previewAudioObj = null;
+  async function playCurrentAlertTone() {
+    const uri = (state.settings.customToneUri || '').trim();
+    if (uri && window.AndroidNative && typeof window.AndroidNative.playAlertTone === 'function') {
+      try { window.AndroidNative.playAlertTone(uri); return; } catch(e){}
+    }
+    try {
+      const savedData = await readIDBKey('customAlertToneData');
+      if (savedData) {
+        if (previewAudioObj) { try { previewAudioObj.pause(); } catch(e){} }
+        previewAudioObj = new Audio(savedData);
+        previewAudioObj.play().catch(() => {});
+        return;
+      }
+    } catch(e){}
+    if (typeof playScanSuccessBeep === 'function') playScanSuccessBeep();
+  }
+
+  const pickToneBtn = document.getElementById('icPickToneBtn');
+  if (pickToneBtn) pickToneBtn.onclick = () => {
+    if (window.AndroidNative && typeof window.AndroidNative.pickAlertTone === 'function') {
+      try { window.AndroidNative.pickAlertTone(); return; } catch(e){}
+    }
+    const inp = document.getElementById('icToneFileInput');
+    if (inp) inp.click();
+  };
+  const toneFileInp = document.getElementById('icToneFileInput');
+  if (toneFileInp) toneFileInp.addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      writeIDBKey('customAlertToneData', reader.result);
+      state.settings.customToneName = file.name;
+      state.settings.customToneUri = 'idb://customAlertToneData';
+      saveSettings(); renderSettingsUI();
+      showToast(tr('toast_tone_saved')(file.name), 'ok');
+    };
+    reader.readAsDataURL(file);
+  });
+  const testToneBtn = document.getElementById('icTestToneBtn');
+  if (testToneBtn) testToneBtn.onclick = playCurrentAlertTone;
+  const resetToneBtn = document.getElementById('icResetToneBtn');
+  if (resetToneBtn) resetToneBtn.onclick = () => {
+    state.settings.customToneName = '';
+    state.settings.customToneUri = '';
+    writeIDBKey('customAlertToneData', null);
+    saveSettings(); renderSettingsUI();
+    showToast(tr('toast_tone_reset'), 'ok');
+  };
+  /* === [MOD-36.6 END] === */
+
+
+  /* === [MOD-38.1 START] Luxury Theme-Adaptive Custom Select Picker Engine === */
+  let activeSelectEl = null;
+  function openCustomSelectSheet(sel) {
+    if (!sel || sel.disabled) return;
+    activeSelectEl = sel;
+    const sheet = document.getElementById('icSelectSheet');
+    const titleEl = document.getElementById('icSelectSheetTitle');
+    const searchEl = document.getElementById('icSelectSearchInput');
+    const listEl = document.getElementById('icSelectOptsList');
+    if (!sheet || !listEl) return;
+
+    let labelTxt = '';
+    const field = sel.closest('.ic-field') || sel.parentElement;
+    if (field) {
+      const lbl = field.querySelector('label, .ic-stage-lbl, .ic-print-ctrl-lbl');
+      if (lbl) labelTxt = (lbl.textContent || '').trim();
+    }
+    titleEl.textContent = labelTxt || 'ItemCheck';
+
+    const opts = Array.from(sel.options || []).map(o => ({ value: o.value, text: (o.textContent || o.label || o.value).trim() }));
+    const showSearch = opts.length > 7;
+    searchEl.style.display = showSearch ? '' : 'none';
+    searchEl.value = '';
+
+    const renderOpts = (q) => {
+      const qq = (q || '').trim().toLowerCase();
+      const filtered = qq ? opts.filter(o => o.text.toLowerCase().includes(qq)) : opts;
+      listEl.innerHTML = filtered.map(o => {
+        const isAct = o.value === sel.value;
+        return `<button type="button" class="ic-sel-opt-btn ${isAct ? 'active' : ''}" data-pick-val="${escHtml(o.value)}">
+          <span>${escHtml(o.text)}</span>
+          <span class="ic-sel-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+        </button>`;
+      }).join('');
+    };
+    renderOpts('');
+    searchEl.oninput = () => renderOpts(searchEl.value);
+    listEl.onclick = e => {
+      const btn = e.target.closest('[data-pick-val]');
+      if (!btn || !activeSelectEl) return;
+      const val = btn.getAttribute('data-pick-val');
+      activeSelectEl.value = val;
+      activeSelectEl.dispatchEvent(new Event('change', { bubbles: true }));
+      sheet.classList.remove('open');
+      sheet.setAttribute('aria-hidden', 'true');
+      activeSelectEl = null;
+    };
+    sheet.classList.add('open');
+    sheet.setAttribute('aria-hidden', 'false');
+  }
+  const selSheetEl = document.getElementById('icSelectSheet');
+  if (selSheetEl) {
+    selSheetEl.onclick = e => { if (e.target === selSheetEl) { selSheetEl.classList.remove('open'); activeSelectEl = null; } };
+  }
+  const selCloseBtn = document.getElementById('icSelectCloseBtn');
+  if (selCloseBtn) selCloseBtn.onclick = () => { selSheetEl.classList.remove('open'); activeSelectEl = null; };
+
+  ['mousedown', 'touchstart'].forEach(evName => {
+    document.addEventListener(evName, e => {
+      const sel = e.target && e.target.closest ? e.target.closest('select') : null;
+      if (!sel || sel.disabled) return;
+      e.preventDefault();
+      try { sel.blur(); } catch(err){}
+      openCustomSelectSheet(sel);
+    }, { passive: false });
+  });
+  /* === [MOD-38.1 END] === */
+
+  /* === [MOD-38.3 START] Duplicate Item Name Warning Dialog === */
+  let pendingDupSaveFn = null;
+  let pendingDupItem = null;
+  const dupModalEl = document.getElementById('icDupNameModal');
+  function openDupNameWarning(existingItem, saveAnywayFn) {
+    pendingDupItem = existingItem;
+    pendingDupSaveFn = saveAnywayFn;
+    const msgEl = document.getElementById('icDupNameMsg');
+    if (msgEl) msgEl.textContent = tr('dup_name_msg')(existingItem.name || '');
+    if (dupModalEl) { dupModalEl.classList.add('open'); dupModalEl.setAttribute('aria-hidden', 'false'); }
+  }
+  if (dupModalEl) {
+    dupModalEl.onclick = e => { if (e.target === dupModalEl) { dupModalEl.classList.remove('open'); pendingDupSaveFn = null; } };
+  }
+  document.getElementById('icDupCancelBtn').onclick = () => { dupModalEl.classList.remove('open'); pendingDupSaveFn = null; };
+  document.getElementById('icDupSaveAnywayBtn').onclick = () => {
+    dupModalEl.classList.remove('open');
+    const fn = pendingDupSaveFn; pendingDupSaveFn = null; pendingDupItem = null;
+    if (typeof fn === 'function') fn();
+  };
+  document.getElementById('icDupViewExistingBtn').onclick = () => {
+    dupModalEl.classList.remove('open');
+    const it = pendingDupItem; pendingDupSaveFn = null; pendingDupItem = null;
+    if (!it) return;
+    const bcs = getItemBarcodes(it);
+    if (bcs.length) {
+      lookupAndShowBarcode(bcs[0]);
+    } else {
+      state.listCatFilter = 'all';
+      document.getElementById('icSearchInput').value = it.name || '';
+      switchItemTab('list');
+    }
+  };
+  /* === [MOD-38.3 END] === */
+
+  /* === [MOD-38.6 START] O(1) Barcode Hash Index + Instant Firebase Realtime Cloud Sync === */
+  // barcodeIndexMap initialized before Boot (MOD-40.2)
+  function rebuildBarcodeIndex() {
+    barcodeIndexMap = new Map();
+    for (let i = 0; i < state.items.length; i++) {
+      const it = state.items[i];
+      const bcs = getItemBarcodes(it);
+      for (let j = 0; j < bcs.length; j++) {
+        const key = bcs[j].toLowerCase();
+        if (!barcodeIndexMap.has(key)) barcodeIndexMap.set(key, it);
+      }
+    }
+  }
+  function findItemByBarcodeFast(code) {
+    const k = String(code || '').trim().toLowerCase();
+    if (!k) return null;
+    if (barcodeIndexMap.size === 0 && state.items.length > 0) rebuildBarcodeIndex();
+    const hit = barcodeIndexMap.get(k);
+    if (hit) return hit;
+    return state.items.find(it => getItemBarcodes(it).some(b => b.toLowerCase() === k)) || null;
+  }
+
+  // sync state vars initialized before Boot (MOD-40.2)
+
+  function cleanSyncUrl(u) { return String(u || '').trim().replace(/\/+$/, ''); }
+  function cleanSyncCode(c) { return String(c || '').trim().replace(/[^a-zA-Z0-9_-]/g, ''); }
+  function hashSyncPin(pin) {
+    let h = 2166136261;
+    const s = String(pin || '').trim();
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return 'p' + (h >>> 0).toString(16);
+  }
+  function setSyncPill(mode) {
+    const pill = document.getElementById('icSyncStatusPill');
+    if (!pill) return;
+    pill.className = 'ic-sync-pill' + (mode === 'live' ? ' live' : (mode === 'err' ? ' err' : ''));
+    pill.textContent = mode === 'live' ? tr('sync_live') : (mode === 'offline' ? tr('sync_offline') : (mode === 'err' ? tr('sync_err') : tr('sync_off')));
+  }
+
+  function renderSyncSettingsUI() {
+    const tog = document.getElementById('icToggleSyncBtn');
+    if (tog) tog.classList.toggle('on', !!state.settings.syncEnabled);
+    const u = document.getElementById('icSyncDbUrlInput');
+    if (u && document.activeElement !== u) u.value = state.settings.syncDbUrl || '';
+    const c = document.getElementById('icSyncStoreCodeInput');
+    if (c && document.activeElement !== c) c.value = state.settings.syncStoreCode || '';
+    const p = document.getElementById('icSyncMgrPinInput');
+    if (p && document.activeElement !== p) p.value = state.settings.syncMgrPin || '';
+    if (!state.settings.syncEnabled) setSyncPill('off');
+    else if (!navigator.onLine) setSyncPill('offline');
+  }
+
+  async function syncPushFullNow() {
+    if (!state.settings.syncEnabled) return false;
+    const base = cleanSyncUrl(state.settings.syncDbUrl);
+    const code = cleanSyncCode(state.settings.syncStoreCode);
+    if (!base || !code || !navigator.onLine) { setSyncPill(navigator.onLine ? 'off' : 'offline'); return false; }
+    syncBusy = true;
+    try {
+      const publicItems = {};
+      state.items.forEach(it => {
+        publicItems[it.id] = {
+          id: it.id, name: it.name, barcode: it.barcode || '', barcodes: getItemBarcodes(it),
+          sellPrice: it.sellPrice, sellCurrency: it.sellCurrency || 'IQD',
+          expiry: it.expiry || '', catId: it.catId || 'cat_general', updatedAt: it.updatedAt || Date.now()
+        };
+      });
+      const pubPayload = {
+        storeName: state.settings.storeName || '',
+        storeType: state.settings.storeType || 'general',
+        defaultCurrency: state.settings.defaultCurrency || 'IQD',
+        usdRate: state.settings.usdRate || 1500,
+        categories: state.cats,
+        employees: state.employees,
+        notes: state.notes,
+        items: publicItems,
+        updatedAt: Date.now()
+      };
+      const r1 = await fetch(`${base}/stores/${code}/public.json`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(pubPayload)
+      });
+      if (!r1.ok) throw new Error('pub_err');
+
+      if (state.settings.appRole === 'manager' && (state.settings.syncMgrPin || '').trim()) {
+        const pinHash = hashSyncPin(state.settings.syncMgrPin);
+        const buyMap = {};
+        state.items.forEach(it => {
+          if (it.buyPrice !== '' && it.buyPrice != null) {
+            buyMap[it.id] = { buyPrice: it.buyPrice, buyCurrency: it.buyCurrency || 'IQD', updatedAt: it.updatedAt || Date.now() };
+          }
+        });
+        await fetch(`${base}/stores/${code}/mgr_${pinHash}/buyPrices.json`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(buyMap)
+        });
+      }
+      state.settings.syncPendingPush = false;
+      lastCloudPushDoneAt = Date.now();
+      persistAllLayers();
+      setSyncPill('live');
+      return true;
+    } catch(e) {
+      setSyncPill('err');
+      return false;
+    } finally { syncBusy = false; }
+  }
+
+  async function syncPushItemNow(item) {
+    if (!state.settings.syncEnabled || !item || !navigator.onLine) return;
+    const base = cleanSyncUrl(state.settings.syncDbUrl);
+    const code = cleanSyncCode(state.settings.syncStoreCode);
+    if (!base || !code) return;
+    try {
+      const pubItem = {
+        id: item.id, name: item.name, barcode: item.barcode || '', barcodes: getItemBarcodes(item),
+        sellPrice: item.sellPrice, sellCurrency: item.sellCurrency || 'IQD',
+        expiry: item.expiry || '', catId: item.catId || 'cat_general', updatedAt: item.updatedAt || Date.now()
+      };
+      await fetch(`${base}/stores/${code}/public/items/${encodeURIComponent(item.id)}.json`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(pubItem)
+      });
+      if (item.buyPrice !== '' && item.buyPrice != null) {
+        const buyObj = { buyPrice: item.buyPrice, buyCurrency: item.buyCurrency || 'IQD', updatedAt: item.updatedAt || Date.now() };
+        if (state.settings.appRole === 'manager' && (state.settings.syncMgrPin || '').trim()) {
+          const pinHash = hashSyncPin(state.settings.syncMgrPin);
+          await fetch(`${base}/stores/${code}/mgr_${pinHash}/buyPrices/${encodeURIComponent(item.id)}.json`, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(buyObj)
+          });
+        } else if (state.settings.appRole === 'staff') {
+          await fetch(`${base}/stores/${code}/staff_inbox/${encodeURIComponent(item.id)}.json`, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(buyObj)
+          });
+        }
+      }
+      setSyncPill('live');
+    } catch(e) {}
+  }
+
+  async function syncPullNow(silent) {
+    if (!state.settings.syncEnabled) return false;
+    if (silent && (syncBusy || (Date.now() - lastLocalMutationAt < 3500) || (Date.now() - lastCloudPushDoneAt < 2500))) return false;
+    if (state.settings.syncPendingPush && navigator.onLine) {
+      await syncPushFullNow();
+      if (silent) return true;
+    }
+    const base = cleanSyncUrl(state.settings.syncDbUrl);
+    const code = cleanSyncCode(state.settings.syncStoreCode);
+    if (!base || !code || !navigator.onLine) { setSyncPill(navigator.onLine ? 'off' : 'offline'); return false; }
+    try {
+      const res = await fetch(`${base}/stores/${code}/public.json`);
+      if (!res.ok) throw new Error('pull_err');
+      const pub = await res.json();
+      if (!pub || typeof pub !== 'object') {
+        await syncPushFullNow();
+        return true;
+      }
+      let buyMap = {};
+      if (state.settings.appRole === 'manager' && (state.settings.syncMgrPin || '').trim()) {
+        const pinHash = hashSyncPin(state.settings.syncMgrPin);
+        try {
+          const rBuy = await fetch(`${base}/stores/${code}/mgr_${pinHash}/buyPrices.json`);
+          if (rBuy.ok) { const bm = await rBuy.json(); if (bm && typeof bm === 'object') buyMap = bm; }
+        } catch(e){}
+        try {
+          const rIn = await fetch(`${base}/stores/${code}/staff_inbox.json`);
+          if (rIn.ok) {
+            const inbox = await rIn.json();
+            if (inbox && typeof inbox === 'object' && Object.keys(inbox).length) {
+              Object.assign(buyMap, inbox);
+              await fetch(`${base}/stores/${code}/mgr_${pinHash}/buyPrices.json`, {
+                method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(inbox)
+              });
+              await fetch(`${base}/stores/${code}/staff_inbox.json`, { method: 'DELETE' });
+            }
+          }
+        } catch(e){}
+      }
+      const localBuyById = {};
+      state.items.forEach(it => { if (it.buyPrice !== '' && it.buyPrice != null) localBuyById[it.id] = { buyPrice: it.buyPrice, buyCurrency: it.buyCurrency || 'IQD' }; });
+      if (pub.items && typeof pub.items === 'object') {
+        const arr = Object.values(pub.items).map(it => {
+          const norm = normalizeItem(it);
+          if (state.settings.appRole === 'manager') {
+            const b = buyMap[norm.id] || localBuyById[norm.id];
+            if (b) { norm.buyPrice = safeNonNegNum(b.buyPrice); norm.buyCurrency = b.buyCurrency === 'USD' ? 'USD' : 'IQD'; }
+          } else {
+            norm.buyPrice = '';
+          }
+          return norm;
+        }).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        state.items = arr;
+      } else if (pub.updatedAt) {
+        state.items = [];
+      }
+      try { localStorage.setItem('ic_explicit_empty_items', state.items.length === 0 ? '1' : '0'); } catch(e){}
+      if (Array.isArray(pub.categories) && pub.categories.length) state.cats = pub.categories;
+      if (Array.isArray(pub.employees)) state.employees = pub.employees;
+      if (Array.isArray(pub.notes)) state.notes = pub.notes;
+      if (pub.storeName) state.settings.storeName = pub.storeName;
+      if (pub.storeType) state.settings.storeType = pub.storeType;
+      if (pub.defaultCurrency === 'USD' || pub.defaultCurrency === 'IQD') state.settings.defaultCurrency = pub.defaultCurrency;
+      if (pub.usdRate && Number(pub.usdRate) > 0) state.settings.usdRate = Number(pub.usdRate);
+      rebuildBarcodeIndex();
+      persistAllLayers();
+      renderAll();
+      setSyncPill('live');
+      if (!silent) showToast(tr('toast_sync_done'), 'ok');
+      return true;
+    } catch(e) {
+      setSyncPill('err');
+      return false;
+    }
+  }
+
+  function startRealtimeSyncListener() {
+    if (syncEventSource) { try { syncEventSource.close(); } catch(e){} syncEventSource = null; }
+    if (!state.settings.syncEnabled) { setSyncPill('off'); return; }
+    const base = cleanSyncUrl(state.settings.syncDbUrl);
+    const code = cleanSyncCode(state.settings.syncStoreCode);
+    if (!base || !code) { setSyncPill('off'); return; }
+    if (!navigator.onLine) { setSyncPill('offline'); return; }
+    try {
+      syncEventSource = new EventSource(`${base}/stores/${code}/public.json`);
+      syncEventSource.onopen = () => setSyncPill('live');
+      const onStreamUpdate = () => {
+        if (syncBusy || (Date.now() - lastLocalMutationAt < 3500) || (Date.now() - lastCloudPushDoneAt < 2500)) return;
+        clearTimeout(syncPushTimer);
+        syncPushTimer = setTimeout(() => { syncPullNow(true); }, 650);
+      };
+      syncEventSource.addEventListener('put', onStreamUpdate);
+      syncEventSource.addEventListener('patch', onStreamUpdate);
+      syncEventSource.onerror = () => { setSyncPill(navigator.onLine ? 'err' : 'offline'); };
+    } catch(e) { setSyncPill('err'); }
+  }
+
+  window.addEventListener('online', async () => {
+    if (state.settings.syncEnabled) {
+      if (state.settings.syncPendingPush) await syncPushFullNow();
+      else await syncPullNow(true);
+      startRealtimeSyncListener();
+    }
+  });
+  window.addEventListener('offline', () => {
+    if (state.settings.syncEnabled) setSyncPill('offline');
+  });
+
+  const togSyncBtn = document.getElementById('icToggleSyncBtn');
+  if (togSyncBtn) togSyncBtn.onclick = () => {
+    state.settings.syncEnabled = !state.settings.syncEnabled;
+    saveSettings(); renderSyncSettingsUI();
+    if (state.settings.syncEnabled) { startRealtimeSyncListener(); syncPullNow(true); }
+    else { if (syncEventSource) { try { syncEventSource.close(); } catch(e){} syncEventSource = null; } setSyncPill('off'); }
+  };
+  const saveSyncBtn = document.getElementById('icSaveSyncBtn');
+  if (saveSyncBtn) saveSyncBtn.onclick = async () => {
+    const u = cleanSyncUrl(document.getElementById('icSyncDbUrlInput').value);
+    const c = cleanSyncCode(document.getElementById('icSyncStoreCodeInput').value);
+    const p = (document.getElementById('icSyncMgrPinInput') ? document.getElementById('icSyncMgrPinInput').value : '').trim();
+    if (!u || !c) { showToast(tr('toast_sync_need_cfg'), 'warn'); return; }
+    state.settings.syncDbUrl = u;
+    state.settings.syncStoreCode = c;
+    if (state.settings.appRole === 'manager') state.settings.syncMgrPin = p;
+    state.settings.syncEnabled = true;
+    saveSettings(); renderSyncSettingsUI();
+    showToast(tr('toast_sync_saved'), 'ok');
+    await syncPullNow(false);
+    startRealtimeSyncListener();
+  };
+  const syncNowBtn = document.getElementById('icSyncNowBtn');
+  if (syncNowBtn) syncNowBtn.onclick = async () => {
+    const u = cleanSyncUrl(state.settings.syncDbUrl);
+    const c = cleanSyncCode(state.settings.syncStoreCode);
+    if (!u || !c) { showToast(tr('toast_sync_need_cfg'), 'warn'); return; }
+    await syncPushFullNow();
+    await syncPullNow(false);
+  };
+  const copyStaffSyncBtn = document.getElementById('icCopyStaffSyncBtn');
+  if (copyStaffSyncBtn) copyStaffSyncBtn.onclick = async () => {
+    const u = cleanSyncUrl(state.settings.syncDbUrl);
+    const c = cleanSyncCode(state.settings.syncStoreCode);
+    if (!u || !c) { showToast(tr('toast_sync_need_cfg'), 'warn'); return; }
+    const txt = `ItemCheck Sync\nURL: ${u}\nStore Code: ${c}`;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(txt);
+    } catch(e){}
+    showToast(tr('toast_sync_staff_copied'), 'ok');
+  };
+  /* === [MOD-38.6 END] === */
+
+  /* === [MOD-40.1 START] Remote Smart Activation Engine (Device ID + Cloudflare Worker) === */
+  // ضع رابط الـ Cloudflare Worker الخاص بك هنا مرة واحدة إن أردت أن يكون مدمجاً تلقائياً لجميع الزبائن:
+  // DEFAULT_REMOTE_WORKER_URL initialized before Boot (MOD-40.2)
+
+  function ensureDeviceId() {
+    if (state.settings.deviceId && /^IC-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(state.settings.deviceId)) {
+      return state.settings.deviceId;
+    }
+    try {
+      const cached = localStorage.getItem('ic_perm_device_id');
+      if (cached && /^IC-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(cached)) {
+        state.settings.deviceId = cached;
+        return cached;
+      }
+    } catch(e){}
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let a = '', b = '';
+    for (let i = 0; i < 4; i++) {
+      a += chars[Math.floor(Math.random() * chars.length)];
+      b += chars[Math.floor(Math.random() * chars.length)];
+    }
+    const id = `IC-${a}-${b}`;
+    state.settings.deviceId = id;
+    try { localStorage.setItem('ic_perm_device_id', id); } catch(e){}
+    try { saveSettings(); } catch(e){}
+    return id;
+  }
+
+  function renderRemoteActUI() {
+    const did = ensureDeviceId();
+    const disp = document.getElementById('icDeviceIdDisp');
+    if (disp) disp.textContent = did;
+    const inp = document.getElementById('icRemoteWorkerInput');
+    if (inp && document.activeElement !== inp) inp.value = state.settings.remoteWorkerUrl || DEFAULT_REMOTE_WORKER_URL || '';
+    const pill = document.getElementById('icRemoteActPill');
+    if (pill) {
+      const act = !!state.settings.remoteSmartActive;
+      pill.className = 'ic-sync-pill' + (act ? ' live' : '');
+      pill.textContent = act ? tr('remote_status_on')(state.settings.remoteSmartExpires || '') : tr('remote_status_off');
+    }
+  }
+
+  async function checkRemoteActivation(silent) {
+    const did = ensureDeviceId();
+    const url = cleanSyncUrl(state.settings.remoteWorkerUrl || DEFAULT_REMOTE_WORKER_URL);
+    if (!url) {
+      if (!silent) showToast(tr('toast_remote_need_url'), 'warn');
+      renderRemoteActUI();
+      return false;
+    }
+    if (!navigator.onLine) { renderRemoteActUI(); return false; }
+    try {
+      const res = await fetch(`${url}/status?deviceId=${encodeURIComponent(did)}`);
+      if (!res.ok) throw new Error('status_err');
+      const data = await res.json();
+      state.settings.remoteSmartActive = !!data.active;
+      state.settings.remoteSmartExpires = data.expiresAt || '';
+      saveSettings();
+      renderRemoteActUI();
+      renderStagingList();
+      if (!silent) showToast(data.active ? tr('toast_remote_active') : tr('toast_remote_inactive'), data.active ? 'ok' : 'warn');
+      return !!data.active;
+    } catch(e) {
+      if (!silent) showToast(tr('sync_err'), 'danger');
+      return false;
+    }
+  }
+
+  const copyDidBtn = document.getElementById('icCopyDeviceIdBtn');
+  if (copyDidBtn) copyDidBtn.onclick = async () => {
+    const did = ensureDeviceId();
+    try { if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(did); } catch(e){}
+    showToast(tr('toast_id_copied'), 'ok');
+  };
+  const checkRemBtn = document.getElementById('icCheckRemoteActBtn');
+  if (checkRemBtn) checkRemBtn.onclick = () => {
+    const inp = document.getElementById('icRemoteWorkerInput');
+    if (inp) { state.settings.remoteWorkerUrl = cleanSyncUrl(inp.value); saveSettings(); }
+    checkRemoteActivation(false);
+  };
+  /* === [MOD-40.1 END] === */
+
+  ensureDeviceId();
+  if (cleanSyncUrl(state.settings.remoteWorkerUrl || DEFAULT_REMOTE_WORKER_URL)) setTimeout(() => checkRemoteActivation(true), 1500);
+  rebuildBarcodeIndex();
+  if (state.settings.syncEnabled) setTimeout(() => { startRealtimeSyncListener(); syncPullNow(true); }, 1200);
+
   global.ItemCheckApp = {
-    version: '35.0',
+    version: '40.3',
     setTheme, setPalette, applyTextScale, exportJsonBackup, openCameraScanner,
-    requestPhoneNotifPermission, requestOverlayPermission, pickBackupFolder
+    requestPhoneNotifPermission, requestOverlayPermission, pickBackupFolder,
+    onAndroidBackPress: () => handleSystemBackNavigation(true),
+    /* === [MOD-37.1 START] Native ML Kit Barcode Result Callback === */
+    onNativeBarcodeScanned: code => {
+      const clean = String(code || '').trim();
+      if (!clean) return;
+      if (state.settings.scanBeep && typeof playScanSuccessBeep === 'function') {
+        try { playScanSuccessBeep(); } catch(e){}
+      }
+      if (state.settings.scanBeep && navigator.vibrate) {
+        try { navigator.vibrate(45); } catch(e){}
+      }
+      const cb = camCallback;
+      camCallback = null;
+      if (typeof cb === 'function') cb(clean);
+    },
+    /* === [MOD-37.1 END] === */
+    onCameraPermissionResult: granted => {
+      if (window.__icPendingCamPermResolve) {
+        const r = window.__icPendingCamPermResolve;
+        window.__icPendingCamPermResolve = null;
+        r(!!granted);
+      }
+    },
+    onBackupFolderPicked: (displayName, treeUri) => {
+      state.settings.backupFolder = displayName || DEFAULT_BACKUP_FOLDER;
+      state.settings.backupTreeUri = treeUri || '';
+      saveSettings(); renderSettingsUI();
+      showToast(tr('toast_folder_set')(state.settings.backupFolder), 'ok');
+    },
+    onAlertTonePicked: (title, uri) => {
+      state.settings.customToneName = title || tr('tone_default');
+      state.settings.customToneUri = uri || '';
+      saveSettings(); renderSettingsUI();
+      showToast(tr('toast_tone_saved')(state.settings.customToneName), 'ok');
+    }
   };
 })(window);
 </script>

@@ -63,7 +63,7 @@
 
 <style id="icMainStyle">
 /* ============================================================================
-   ITEMCHECK v34.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
+   ITEMCHECK v35.0 — SERENE LUXURY MOBILE INVENTORY & BARCODE CHECKER
    MOD-7.1: Add-Item Form Order -> Item Name First, Barcode Second
    MOD-7.2: Support Window -> Removed 4 Pillars + Interactive Theme-Adaptive Golden Particles
    MOD-7.3: Borderless Enlarged Theme-Adaptive Store Name & Icon
@@ -1539,6 +1539,85 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
 }
 /* === [MOD-32.3 END] === */
 
+/* === [MOD-35.2 START] Non-Clickable Smart Detection Informational Status Badge === */
+.ic-smart-status-note {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: 10px;
+  font-size: 12px; font-weight: 700; line-height: 1.3;
+  border: 1px solid var(--ic-border);
+  background: var(--ic-surface-2); color: var(--ic-muted);
+  user-select: none; pointer-events: none;
+}
+.ic-smart-status-note.on {
+  background: var(--ic-ok-soft); color: var(--ic-ok);
+  border-color: rgba(var(--ic-ok-rgb), 0.35);
+}
+.ic-smart-status-note .ic-st-dot {
+  width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+  background: var(--ic-muted);
+}
+.ic-smart-status-note.on .ic-st-dot { background: var(--ic-ok); }
+/* === [MOD-35.2 END] === */
+
+/* === [MOD-35.3 START] Role-Specific Visibility Helpers (Staff-Only & Locked Info) === */
+html[data-role="manager"] .ic-staff-only { display: none !important; }
+.ic-staff-store-readonly {
+  padding: 10px 12px; border-radius: 12px;
+  background: var(--ic-surface-2); border: 1px solid var(--ic-border);
+  display: flex; flex-direction: column; gap: 4px;
+  font-size: 13px; color: var(--ic-ink);
+}
+.ic-staff-store-readonly small { font-size: 11.5px; color: var(--ic-muted); font-weight: 700; }
+/* === [MOD-35.3 END] === */
+
+/* === [MOD-35.5 START] Employee Onboarding Import Panel === */
+.ic-ob-staff-box {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 12px; border-radius: 14px;
+  background: var(--ic-surface-2); border: 1px solid var(--ic-border-strong);
+}
+.ic-ob-staff-steps {
+  font-size: 12.5px; color: var(--ic-muted); font-weight: 700; line-height: 1.55; margin: 0;
+}
+/* === [MOD-35.5 END] === */
+
+/* === [MOD-35.6 START] Employees & Notes Sub-Window Styles === */
+.ic-emp-card, .ic-note-card {
+  position: relative; overflow: hidden;
+  padding: 12px 14px; border-radius: 15px;
+  background: var(--ic-surface); border: 1px solid var(--ic-border);
+  box-shadow: var(--ic-shadow-sm);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.ic-emp-card::before, .ic-note-card::before {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 3.5px;
+  background: var(--ic-accent);
+}
+html[dir="ltr"] .ic-emp-card::before, html[dir="ltr"] .ic-note-card::before { right: auto; left: 0; }
+.ic-emp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.ic-emp-name { font-size: clamp(14.5px, calc(15.5px * var(--ic-ts)), 17px); font-weight: 700; color: var(--ic-ink); margin: 0; }
+.ic-emp-meta { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: var(--ic-muted); font-weight: 700; }
+.ic-emp-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.ic-emp-meta svg { width: 14px; height: 14px; color: var(--ic-accent); flex-shrink: 0; }
+.ic-emp-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding-top: 4px; border-top: 1px solid var(--ic-border); }
+.ic-note-text {
+  font-size: clamp(13.5px, calc(14.5px * var(--ic-ts)), 16px);
+  color: var(--ic-ink); line-height: 1.6; white-space: pre-wrap; word-break: break-word; margin: 0;
+}
+.ic-note-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-top: 6px; border-top: 1px solid var(--ic-border);
+  font-size: 11.5px; color: var(--ic-muted); font-weight: 700;
+}
+html[data-palette="frosted_glass"] .ic-emp-card,
+html[data-palette="frosted_glass"] .ic-note-card {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-color: rgba(255, 255, 255, 0.82);
+}
+/* === [MOD-35.6 END] === */
+
 </style>
 </head>
 <body>
@@ -1610,13 +1689,15 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
           <span class="ic-hub-sub" id="icCardItemsSub">0</span>
         </button>
 
-        <button type="button" class="ic-hub-btn" id="icOpenCatsBtn">
+        <!-- === [MOD-35.1 / MOD-35.6 START] Moved Categories to Materials; Added Employees & Notes Home Card === -->
+        <button type="button" class="ic-hub-btn" id="icOpenStaffBtn">
           <div class="ic-hub-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
-          <h2 data-i18n="hub_cats">الأقسام</h2>
-          <span class="ic-hub-sub" id="icCardCatsSub">0</span>
+          <h2 data-i18n="hub_staff">الموظفون</h2>
+          <span class="ic-hub-sub" id="icCardStaffSub">0</span>
         </button>
+        <!-- === [MOD-35.1 / MOD-35.6 END] === -->
 
         <!-- [MOD-28.2] Barcode Printing Home Card -->
         <button type="button" class="ic-hub-btn" id="icOpenPrintBtn">
@@ -1653,7 +1734,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     </section>
 
     <footer class="ic-home-footer">
-      <span id="icFooterVersion">ItemCheck • الإصدار 30.0</span>
+      <span id="icFooterVersion">ItemCheck • الإصدار 35.0</span>
       <span>•</span>
       <button type="button" class="ic-footer-link" id="icFooterSupportBtn" data-i18n="support_title">الدعم والتواصل</button>
     </footer>
@@ -1669,7 +1750,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
         <span data-i18n="back">رجوع</span>
       </button>
       <div>
-        <h2 class="ic-subwin-title" data-i18n="hub_items">المواد</h2>
+        <h2 class="ic-subwin-title" id="icItemsWinTitle" data-i18n="hub_items">المواد</h2>
         <div class="ic-subwin-sub" data-i18n="items_sub">إضافة • قائمة المواد • قريبة النفاذ</div>
       </div>
     </div>
@@ -1719,6 +1800,16 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
               <h2 data-i18n="tab_smart">الإدراج الذكي</h2>
               <span class="ic-hub-sub" data-i18n="hub_smart_sub">صور / ملفات</span>
             </button>
+
+            <!-- === [MOD-35.1 START] Categories Card Inside Materials Hub === -->
+            <button type="button" class="ic-hub-btn" id="icOpenCatsBtn">
+              <div class="ic-hub-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              </div>
+              <h2 data-i18n="hub_cats">الأقسام</h2>
+              <span class="ic-hub-sub" id="icCardCatsSub">0</span>
+            </button>
+            <!-- === [MOD-35.1 END] === -->
           </div>
         </div>
       </div>
@@ -1768,7 +1859,8 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
           </div>
 
           <div class="ic-prices-pair">
-            <div class="ic-field ic-mgr-only">
+            <!-- === [MOD-35.3 START] Buy price visible when adding new item, hidden on saved/edit for staff === -->
+            <div class="ic-field" id="icBuyPriceField">
               <label for="icInBuy"><span data-i18n="lbl_buy_price">سعر الشراء</span></label>
               <div class="ic-input-row">
                 <input type="number" step="any" min="0" class="ic-input" id="icInBuy" placeholder="0">
@@ -1819,7 +1911,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
               <label for="icInCat"><span data-i18n="lbl_category">صنف المادة (القسم)</span></label>
               <div class="ic-input-row">
                 <select class="ic-select" id="icInCat"></select>
-                <button type="button" class="ic-btn icon-only" id="icQuickAddCatBtn" data-i18n-title="add_cat" data-i18n-aria="add_cat">
+                <button type="button" class="ic-btn icon-only ic-mgr-only" id="icQuickAddCatBtn" data-i18n-title="add_cat" data-i18n-aria="add_cat">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
                 </button>
               </div>
@@ -1914,7 +2006,9 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
           </div>
 
           <div class="ic-count-row">
-            <button type="button" class="ic-btn xs" id="icStageAiKeyBtn" data-i18n="stage_ai_key_btn">مفتاح التفعيل</button>
+            <!-- === [MOD-35.2 START] Non-clickable Smart Detection Status Info === -->
+            <span class="ic-smart-status-note" id="icStageAiKeyStatus"><span class="ic-st-dot"></span><span id="icStageAiKeyStatusTxt" data-i18n="smart_status_off">الكشف الذكي غير مفعل — التفعيل من الإعدادات</span></span>
+            <!-- === [MOD-35.2 END] === -->
             <button type="button" class="ic-btn xs primary" id="icOpenPendingFromSmartBtn"><span data-i18n="view_pending_btn">عرض المعلقة</span> (<span id="icSmartPendingCnt">0</span>)</button>
           </div>
         </div>
@@ -2055,7 +2149,8 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
   </div>
   <div class="ic-subwin-body">
     <div class="ic-subwin-inner">
-      <form class="ic-panel-card" id="icCatForm">
+      <!-- === [MOD-35.3 START] Categories Add/Edit Form restricted to Manager === -->
+      <form class="ic-panel-card ic-mgr-only" id="icCatForm">
         <div class="ic-panel-title">
           <span class="ic-panel-title-main">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -2107,7 +2202,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
             <span data-i18n="set_sub_store">الاسم • الصنف • الصلاحية</span>
           </button>
 
-          <button type="button" class="ic-set-hub-card" data-set-view="smart" style="--card-col:#7B63B8; --card-rgb:123,99,184;">
+          <button type="button" class="ic-set-hub-card ic-mgr-only" data-set-view="smart" style="--card-col:#7B63B8; --card-rgb:123,99,184;">
             <div class="ic-set-hub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></div>
             <h3 data-i18n="grp_smart_import">الكشف الذكي</h3>
             <span data-i18n="set_sub_smart">مفتاح التفعيل • الكلمات</span>
@@ -2167,7 +2262,13 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
             <button type="button" class="ic-seg-opt" data-set-lang="ku">کوردی</button>
           </div>
         </div>
-        <div class="ic-field">
+        <!-- === [MOD-35.3 START] Manager-Only Store Identity & Role Controls + Staff Read-Only Info === -->
+        <div class="ic-staff-store-readonly ic-staff-only" id="icStaffStoreReadonly">
+          <strong id="icStaffStoreNameDisp">—</strong>
+          <small id="icStaffStoreTypeDisp">—</small>
+          <small data-i18n="staff_role_locked_note">نسخة الموظف — إعدادات هوية المتجر والصلاحية تُدار من نسخة المدير فقط</small>
+        </div>
+        <div class="ic-field ic-mgr-only">
           <label for="icStoreNameInput" data-i18n="lbl_store_name">اسم المتجر (يظهر في الشاشة الرئيسية والنسخ الاحتياطي)</label>
           <div class="ic-input-row">
             <input type="text" class="ic-input" id="icStoreNameInput" data-i18n-ph="ph_store_name" placeholder="أدخل اسم المتجر..." maxlength="50">
@@ -2175,19 +2276,20 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
           </div>
         </div>
         <!-- [MOD-8.4] Store Category Selector -->
-        <div class="ic-field">
+        <div class="ic-field ic-mgr-only">
           <label for="icStoreTypeSelect" data-i18n="lbl_store_type">صنف المتجر (الأيقونة بجانب الاسم)</label>
           <select class="ic-select" id="icStoreTypeSelect"></select>
           <small id="icStoreTypeLockNote" style="display:none; color:var(--ic-warn); font-size:11.5px; font-weight:700; margin-top:3px;" data-i18n="store_type_locked_note">مقفل — تم إضافة مواد بالفعل ولا يمكن تبديل صنف المتجر لتجنّب تضارب الأصناف.</small>
         </div>
         <!-- [MOD-15.2] App Version Role: Manager vs Employee -->
-        <div class="ic-field">
+        <div class="ic-field ic-mgr-only">
           <label><span data-i18n="lbl_app_role">نسخة التطبيق (الصلاحية)</span><span class="ic-role-badge" id="icRoleBadge">المدير</span></label>
           <div class="ic-seg-pair" id="icRolePair">
             <button type="button" class="ic-seg-opt active" data-set-role="manager" data-i18n="role_manager">نسخة المدير</button>
             <button type="button" class="ic-seg-opt" data-set-role="staff" data-i18n="role_staff">نسخة الموظف</button>
           </div>
         </div>
+        <!-- === [MOD-35.3 END] === -->
       </div>
 
 </div>
@@ -2388,7 +2490,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
           <button type="button" class="ic-btn" id="icImportTextBtn" data-i18n="btn_import_text">استيراد نص</button>
         </div>
         <input type="file" id="icImportFile" class="ic-sr-file" accept="*/*">
-        <button type="button" class="ic-btn danger-soft" id="icClearAllItemsBtn" data-i18n="btn_clear_all">مسح جميع المواد المسجلة</button>
+        <button type="button" class="ic-btn danger-soft ic-mgr-only" id="icClearAllItemsBtn" data-i18n="btn_clear_all">مسح جميع المواد المسجلة</button>
       </div>
 
 </div>
@@ -2396,6 +2498,86 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
 </div>
   </div>
 </div>
+
+
+<!-- === [MOD-35.6 START] SUB-WINDOW 6: الموظفون والملاحظات === -->
+<div class="ic-subwin" id="icStaffWindow" aria-hidden="true">
+  <div class="ic-subwin-bar">
+    <div class="ic-subwin-title-wrap">
+      <button type="button" class="ic-back-btn" data-close-win="icStaffWindow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        <span data-i18n="back">رجوع</span>
+      </button>
+      <div>
+        <h2 class="ic-subwin-title" data-i18n="hub_staff">الموظفون</h2>
+        <div class="ic-subwin-sub" data-i18n="staff_win_sub">سجل الموظفين والتواصل والملاحظات</div>
+      </div>
+    </div>
+  </div>
+  <div class="ic-subwin-body">
+    <div class="ic-subwin-inner">
+      <div class="ic-seg-pair" id="icStaffTabsPair">
+        <button type="button" class="ic-seg-opt active" data-staff-tab="employees" data-i18n="tab_employees">سجل الموظفين</button>
+        <button type="button" class="ic-seg-opt" data-staff-tab="notes" data-i18n="tab_notes">الملاحظات</button>
+      </div>
+
+      <!-- TAB 1: سجل الموظفين -->
+      <div class="ic-tab-pane active" id="icStaffPaneEmployees">
+        <form class="ic-panel-card" id="icEmpForm">
+          <div class="ic-panel-title">
+            <span class="ic-panel-title-main">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+              <span id="icEmpFormTitle" data-i18n="emp_add_title">إضافة موظف جديد</span>
+            </span>
+            <button type="button" class="ic-btn sm" id="icCancelEmpEditBtn" style="display:none;" data-i18n="cancel">إلغاء</button>
+          </div>
+          <input type="hidden" id="icEditEmpId">
+          <div class="ic-field">
+            <label for="icEmpName" data-i18n="emp_name_lbl">اسم الموظف</label>
+            <input type="text" class="ic-input" id="icEmpName" data-i18n-ph="emp_name_ph" placeholder="أدخل اسم الموظف..." required maxlength="80">
+          </div>
+          <div class="ic-field">
+            <label for="icEmpPhone" data-i18n="emp_phone_lbl">رقم الهاتف</label>
+            <input type="tel" class="ic-input" id="icEmpPhone" data-i18n-ph="emp_phone_ph" placeholder="07XXXXXXXXX" style="direction:ltr;" maxlength="30">
+          </div>
+          <div class="ic-field">
+            <label for="icEmpAddress" data-i18n="emp_addr_lbl">العنوان</label>
+            <input type="text" class="ic-input" id="icEmpAddress" data-i18n-ph="emp_addr_ph" placeholder="أدخل عنوان السكن..." maxlength="140">
+          </div>
+          <button type="submit" class="ic-btn primary" id="icSaveEmpBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="emp_save_btn">حفظ الموظف</span>
+          </button>
+        </form>
+        <div class="ic-item-list" id="icEmpListEl"></div>
+      </div>
+
+      <!-- TAB 2: الملاحظات النصية -->
+      <div class="ic-tab-pane" id="icStaffPaneNotes">
+        <form class="ic-panel-card" id="icNoteForm">
+          <div class="ic-panel-title">
+            <span class="ic-panel-title-main">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span id="icNoteFormTitle" data-i18n="note_add_title">إضافة ملاحظة جديدة</span>
+            </span>
+            <button type="button" class="ic-btn sm" id="icCancelNoteEditBtn" style="display:none;" data-i18n="cancel">إلغاء</button>
+          </div>
+          <input type="hidden" id="icEditNoteId">
+          <div class="ic-field">
+            <label for="icNoteInput" data-i18n="note_body_lbl">نص الملاحظة</label>
+            <textarea class="ic-textarea" id="icNoteInput" style="min-height:96px; font-family:inherit; direction:auto;" data-i18n-ph="note_body_ph" placeholder="اكتب الملاحظة أو الحدث اليومي هنا..." required></textarea>
+          </div>
+          <button type="submit" class="ic-btn ok" id="icSaveNoteBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="note_save_btn">حفظ الملاحظة</span>
+          </button>
+        </form>
+        <div class="ic-item-list" id="icNoteListEl"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- === [MOD-35.6 END] === -->
 
 <!-- === SUB-WINDOW 4: الدعم والتواصل (MOD-7.2 Animated Golden Particles, 4 Pillars Removed) === -->
 <div class="ic-subwin" id="icSupportWindow" aria-hidden="true">
@@ -2456,7 +2638,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span data-i18n="quick_backup">نسخة احتياطية سريعة</span>
           </span>
-          <span class="ic-count-pill">ItemCheck v34.0</span>
+          <span class="ic-count-pill">ItemCheck v35.0</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="ic-btn ok" id="icSupExportBtn" data-i18n="export_backup">تصدير نسخة</button>
@@ -2641,11 +2823,17 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     <p class="ic-confirm-msg" style="margin-bottom:14px;" data-i18n="exp_role_desc">
       اختر نوع الحزمة المصدرة لتحديد البيانات المسموح بعرضها وإدراجها في الجهاز الآخر:
     </p>
+    <!-- === [MOD-35.4 START] Manager & Staff Package Export Options + Sharing Guide === -->
     <div style="display:flex; flex-direction:column; gap:8px;">
       <button type="button" class="ic-btn primary ic-mgr-only" id="icExpPkgManagerBtn" data-i18n="exp_pkg_manager">نسخة للمدير (بكافة التفاصيل وأسعار الشراء)</button>
+      <button type="button" class="ic-btn primary ic-staff-only" id="icExpPkgStaffToMgrBtn" data-i18n="exp_pkg_staff_to_mgr">تصدير للمدير (يشمل أسعار الشراء المضافة)</button>
       <button type="button" class="ic-btn ok" id="icExpPkgStaffBtn" data-i18n="exp_pkg_staff">نسخة للموظف (بدون أسعار الشراء)</button>
       <button type="button" class="ic-btn" id="icExpPkgCancelBtn" data-i18n="cancel">إلغاء</button>
     </div>
+    <div class="ic-note-box" style="margin-top:10px; font-size:12px;" data-i18n="exp_share_guide">
+      لمشاركة نسخة الموظف: صدّر «نسخة للموظف» ثم شارك الملف عبر واتساب أو البلوتوث، ليقوم الموظف باستيراده عند أول تشغيل لتطبيقه أو من الإعدادات.
+    </div>
+    <!-- === [MOD-35.4 END] === -->
   </div>
 </div>
 
@@ -2667,25 +2855,51 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
       </div>
     </div>
 
+    <!-- === [MOD-35.3 / MOD-35.5 START] Dual First-Launch Onboarding: Manager vs Employee === -->
     <div class="ic-field">
-      <label for="icObStoreName" data-i18n="ob_store_lbl">اسم المتجر</label>
-      <input type="text" class="ic-input" id="icObStoreName" data-i18n-ph="ph_store_name" placeholder="أدخل اسم المتجر..." maxlength="50">
-    </div>
-
-    <div class="ic-field">
-      <label for="icObStoreType" data-i18n="lbl_store_type">صنف المتجر</label>
-      <select class="ic-select" id="icObStoreType"></select>
-    </div>
-
-    <div class="ic-field">
-      <label data-i18n="lbl_def_cur">العملة الافتراضية</label>
-      <div class="ic-seg-pair" id="icObCurPair">
-        <button type="button" class="ic-seg-opt active" data-ob-cur="IQD" data-i18n="cur_iqd_full">دينار عراقي (د.ع)</button>
-        <button type="button" class="ic-seg-opt" data-ob-cur="USD" data-i18n="cur_usd_full">دولار أمريكي ($)</button>
+      <label data-i18n="ob_role_lbl">حدد هويتك في التطبيق</label>
+      <div class="ic-seg-pair" id="icObRolePair">
+        <button type="button" class="ic-seg-opt active" data-ob-role="manager" data-i18n="role_manager">نسخة المدير</button>
+        <button type="button" class="ic-seg-opt" data-ob-role="staff" data-i18n="role_staff">نسخة الموظف</button>
       </div>
     </div>
 
-    <button type="button" class="ic-btn ok" id="icObStartBtn" style="width:100%; height:48px; margin-top:4px;" data-i18n="ob_start_btn">حفظ وفتح التطبيق</button>
+    <div id="icObManagerFields" style="display:flex; flex-direction:column; gap:10px;">
+      <div class="ic-field">
+        <label for="icObStoreName" data-i18n="ob_store_lbl">اسم المتجر</label>
+        <input type="text" class="ic-input" id="icObStoreName" data-i18n-ph="ph_store_name" placeholder="أدخل اسم المتجر..." maxlength="50">
+      </div>
+
+      <div class="ic-field">
+        <label for="icObStoreType" data-i18n="lbl_store_type">صنف المتجر</label>
+        <select class="ic-select" id="icObStoreType"></select>
+      </div>
+
+      <div class="ic-field">
+        <label data-i18n="lbl_def_cur">العملة الافتراضية</label>
+        <div class="ic-seg-pair" id="icObCurPair">
+          <button type="button" class="ic-seg-opt active" data-ob-cur="IQD" data-i18n="cur_iqd_full">دينار عراقي (د.ع)</button>
+          <button type="button" class="ic-seg-opt" data-ob-cur="USD" data-i18n="cur_usd_full">دولار أمريكي ($)</button>
+        </div>
+      </div>
+
+      <button type="button" class="ic-btn ok" id="icObStartBtn" style="width:100%; height:48px; margin-top:4px;" data-i18n="ob_start_btn">حفظ وفتح التطبيق</button>
+    </div>
+
+    <div id="icObStaffFields" class="ic-ob-staff-box" style="display:none;">
+      <strong style="font-size:14px; color:var(--ic-ink);" data-i18n="ob_staff_title">استيراد نسخة الموظف من المدير</strong>
+      <p class="ic-ob-staff-steps" data-i18n="ob_staff_desc">
+        للبدء كموظف، اطلب من المدير تصدير «نسخة الموظف» ومشاركتها معك، ثم استورد الملف أو الصق النص هنا لتطبيق بيانات المتجر والأقسام والمواد تلقائياً (يرفض النظام استيراد نسخة المدير).
+      </p>
+      <label for="icObStaffFileInput" class="ic-btn ok" style="width:100%; height:44px; cursor:pointer;" data-i18n="ob_staff_pick_file">استيراد ملف نسخة الموظف (JSON)</label>
+      <input type="file" id="icObStaffFileInput" class="ic-sr-file" accept="*/*">
+      <div class="ic-field" style="margin-top:2px;">
+        <label for="icObStaffPasteArea" data-i18n="ob_staff_paste_lbl">أو الصق نص النسخة الاحتياطية هنا</label>
+        <textarea class="ic-textarea" id="icObStaffPasteArea" style="min-height:84px;" placeholder="{ ... }"></textarea>
+      </div>
+      <button type="button" class="ic-btn primary" id="icObStaffApplyTextBtn" style="width:100%; height:44px;" data-i18n="ob_staff_apply_btn">تطبيق النسخة وفتح التطبيق</button>
+    </div>
+    <!-- === [MOD-35.3 / MOD-35.5 END] === -->
   </div>
 </div>
 
@@ -2758,6 +2972,13 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
    - MOD-32.2: Added app-harmonized Frosted Glass theme (Light-Mode only with Dark-Mode switch locked)
    - MOD-32.3: Added subtle tactile touch motion & micro-floating lift effect on buttons and cards
    - MOD-34.1: Reverted MOD-33.1 completely (removed header logo fold & name pull animation)
+   - MOD-35.1: Moved Categories card from Home grid into Materials hub (6 balanced square cards)
+   - MOD-35.2: Converted Smart Detection status in Materials into a non-clickable informational badge (activation strictly in Settings)
+   - MOD-35.3: Enforced strict Manager vs Employee permissions (staff can add buy+sell price, buy price hidden once saved; Settings/Categories/Keywords restricted)
+   - MOD-35.4: Enhanced Manager/Employee sync package export/import with sharing guide & strict Manager-package rejection on staff devices
+   - MOD-35.5: Added dual first-launch Onboarding flow (Manager full setup vs Employee mandatory Manager-package import)
+   - MOD-35.6: Added new Employees & Notes Home card and sub-window with 4-layer storage & backup support
+   - MOD-35.7: Renamed List card & window title to Items List (قائمة المواد) across all 3 languages
                including numbers, dates, currencies, categories, and all dynamic messages
    ============================================================================ */
 (function(global){
@@ -2777,13 +2998,17 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     dirtyBackup: 'ic_dirty_since_backup_v7',
     staging: 'ic_staging_v10',
     theme: 'ic_theme',
-    palette: 'ic_palette'
+    palette: 'ic_palette',
+    /* === [MOD-35.6 START] Employees & Notes Storage Keys === */
+    employees: 'ic_employees_v1',
+    notes: 'ic_notes_v1'
+    /* === [MOD-35.6 END] === */
   };
 
   /* === [MOD-7.10 START] Complete Trilingual Dictionary (AR / EN / KU) === */
   const I18N = {
     ar: {
-      app_ver: 'ItemCheck • الإصدار ٣٠.٠',
+      app_ver: 'ItemCheck • الإصدار ٣٥.٠',
       support_title: 'الدعم والتواصل',
       support_sub: 'معلومات المطور والدعم المباشر',
       theme_toggle: 'الوضع المظلم / الفاتح',
@@ -2800,7 +3025,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
       back: 'رجوع',
       items_sub: 'إدارة المواد والفحص الذكي',
       tab_add: 'إضافة مادة',
-      tab_list: 'القائمة',
+      tab_list: 'قائمة المواد',
       tab_near: 'قريبة النفاذ',
       draft_restored: 'تم استرجاع مسودة محفوظة مؤقتاً',
       discard: 'تجاهل',
@@ -2909,7 +3134,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
       apply_import: 'تطبيق الاستيراد',
       scan_result: 'نتيجة الفحص',
       alert_near_title: 'تنبيه: مواد قريبة النفاذ',
-      view_list: 'عرض القائمة',
+      view_list: 'عرض قائمة المواد',
       ok_btn: 'حسناً',
       wheel_title: 'اختر الفترة بالأيام (١ إلى ٤٥ يوماً)',
       wheel_confirm: 'اعتماد التاريخ',
@@ -2929,6 +3154,55 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
       pal_frosted_glass: 'الزجاجي',
       toast_glass_light_only: 'الثيم الزجاجي يعمل في الوضع الفاتح فقط',
       glass_light_only_hint: 'مقفل على الوضع الفاتح عند اختيار الثيم الزجاجي',
+      /* === [MOD-35.2..35.7 START] v35.0 AR Strings === */
+      smart_status_on: 'الكشف الذكي: مفعل ✓ (إدارة المفتاح من الإعدادات)',
+      smart_status_off: 'الكشف الذكي: غير مفعل — التفعيل من الإعدادات فقط',
+      toast_smart_key_in_settings: 'يرجى تفعيل مفتاح الكشف الذكي من الإعدادات أولاً',
+      staff_role_locked_note: 'نسخة الموظف — إعدادات هوية المتجر والصلاحية تُدار من نسخة المدير فقط',
+      exp_pkg_staff_to_mgr: 'تصدير للمدير (يشمل أسعار الشراء المضافة)',
+      exp_share_guide: 'لمشاركة نسخة الموظف: صدّر «نسخة للموظف» ثم شارك الملف عبر واتساب أو البلوتوث، ليقوم الموظف باستيراده عند أول تشغيل لتطبيقه أو من الإعدادات.',
+      ob_role_lbl: 'حدد هويتك في التطبيق',
+      ob_staff_title: 'استيراد نسخة الموظف من المدير',
+      ob_staff_desc: 'للبدء كموظف، اطلب من المدير تصدير «نسخة الموظف» ومشاركتها معك، ثم استورد الملف أو الصق النص هنا لتطبيق بيانات المتجر والأقسام والمواد تلقائياً (يرفض النظام استيراد نسخة المدير).',
+      ob_staff_pick_file: 'استيراد ملف نسخة الموظف (JSON)',
+      ob_staff_paste_lbl: 'أو الصق نص النسخة الاحتياطية هنا',
+      ob_staff_apply_btn: 'تطبيق النسخة وفتح التطبيق',
+      hub_staff: 'الموظفون',
+      staff_win_sub: 'سجل الموظفين والتواصل والملاحظات',
+      tab_employees: 'سجل الموظفين',
+      tab_notes: 'الملاحظات',
+      emp_add_title: 'إضافة موظف جديد',
+      emp_edit_title: 'تعديل بيانات الموظف',
+      emp_name_lbl: 'اسم الموظف',
+      emp_name_ph: 'أدخل اسم الموظف...',
+      emp_phone_lbl: 'رقم الهاتف',
+      emp_phone_ph: '07XXXXXXXXX',
+      emp_addr_lbl: 'العنوان',
+      emp_addr_ph: 'أدخل عنوان السكن...',
+      emp_save_btn: 'حفظ الموظف',
+      emp_save_edit: 'حفظ التعديل',
+      emp_empty: 'لا يوجد موظفون مسجلون بعد — أضف أول موظف لتسهيل التواصل.',
+      emp_call: 'اتصال',
+      emp_wa: 'واتساب',
+      emp_cnt_sub: (e, n) => `${e} موظف • ${n} ملاحظة`,
+      toast_emp_added: 'تمت إضافة الموظف بنجاح',
+      toast_emp_updated: 'تم تحديث بيانات الموظف',
+      toast_emp_deleted: 'تم حذف الموظف',
+      warn_del_emp_title: 'حذف موظف',
+      warn_del_emp_msg: n => `هل تريد حذف الموظف «${n}» من السجل؟`,
+      note_add_title: 'إضافة ملاحظة جديدة',
+      note_edit_title: 'تعديل الملاحظة',
+      note_body_lbl: 'نص الملاحظة',
+      note_body_ph: 'اكتب الملاحظة أو الحدث اليومي هنا...',
+      note_save_btn: 'حفظ الملاحظة',
+      note_save_edit: 'حفظ التعديل',
+      note_empty: 'لا توجد ملاحظات مسجلة بعد — أضف ملاحظة لأي حدث أو تنبيه يومي.',
+      toast_note_added: 'تم حفظ الملاحظة بنجاح',
+      toast_note_updated: 'تم تحديث الملاحظة',
+      toast_note_deleted: 'تم حذف الملاحظة',
+      warn_del_note_title: 'حذف ملاحظة',
+      warn_del_note_msg: 'هل تريد حذف هذه الملاحظة نهائياً؟',
+      /* === [MOD-35.2..35.7 END] === */
       /* === [MOD-32.2 END] === */
       cat_food: 'مواد غذائية',
       cat_drinks: 'مشروبات وعصائر',
@@ -3185,7 +3459,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
       notif_test_ok: 'إشعار تجريبي من ItemCheck — الإشعارات والتراكب جاهزان للعمل.'
     },
     en: {
-      app_ver: 'ItemCheck • Version 30.0',
+      app_ver: 'ItemCheck • Version 35.0',
       support_title: 'Support & Contact',
       support_sub: 'Developer Info & Direct Support',
       theme_toggle: 'Dark / Light Mode',
@@ -3202,7 +3476,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
       back: 'Back',
       items_sub: 'Manage Items & Smart Scan',
       tab_add: 'Add Item',
-      tab_list: 'List',
+      tab_list: 'Items List',
       tab_near: 'Expiring',
       draft_restored: 'Unsaved temporary draft restored',
       discard: 'Discard',
@@ -3311,7 +3585,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
       apply_import: 'Apply Import',
       scan_result: 'Scan Result',
       alert_near_title: 'Alert: Near-Expiry Items',
-      view_list: 'View List',
+      view_list: 'View Items List',
       ok_btn: 'OK',
       wheel_title: 'Select Duration (1 to 45 Days)',
       wheel_confirm: 'Apply Date',
@@ -3331,6 +3605,55 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
       pal_frosted_glass: 'Glass',
       toast_glass_light_only: 'Glass theme works in Light Mode only',
       glass_light_only_hint: 'Locked to Light Mode while Glass theme is active',
+      /* === [MOD-35.2..35.7 START] v35.0 EN Strings === */
+      smart_status_on: 'Smart Detection: Active ✓ (Manage key in Settings)',
+      smart_status_off: 'Smart Detection: Inactive — Activate in Settings only',
+      toast_smart_key_in_settings: 'Please activate the Smart Detection key from Settings first',
+      staff_role_locked_note: 'Employee Mode — Store identity & role are managed by Manager only',
+      exp_pkg_staff_to_mgr: 'Export for Manager (Includes added purchase prices)',
+      exp_share_guide: 'To share with staff: export "Employee Package" and send via WhatsApp or Bluetooth so the employee can import it on first launch or in Settings.',
+      ob_role_lbl: 'Select Your Role',
+      ob_staff_title: 'Import Employee Package from Manager',
+      ob_staff_desc: 'To start as an employee, ask your manager to export an "Employee Package", then import the file or paste the text here to apply store setup & items (Manager packages are rejected).',
+      ob_staff_pick_file: 'Import Employee File (JSON)',
+      ob_staff_paste_lbl: 'Or paste backup text here',
+      ob_staff_apply_btn: 'Apply Package & Open App',
+      hub_staff: 'Employees',
+      staff_win_sub: 'Employee Contacts & Daily Notes',
+      tab_employees: 'Employees',
+      tab_notes: 'Notes',
+      emp_add_title: 'Add New Employee',
+      emp_edit_title: 'Edit Employee',
+      emp_name_lbl: 'Employee Name',
+      emp_name_ph: 'Enter employee name...',
+      emp_phone_lbl: 'Phone Number',
+      emp_phone_ph: '07XXXXXXXXX',
+      emp_addr_lbl: 'Address',
+      emp_addr_ph: 'Enter address...',
+      emp_save_btn: 'Save Employee',
+      emp_save_edit: 'Save Changes',
+      emp_empty: 'No employees added yet — add your first employee for quick contact.',
+      emp_call: 'Call',
+      emp_wa: 'WhatsApp',
+      emp_cnt_sub: (e, n) => `${e} staff • ${n} notes`,
+      toast_emp_added: 'Employee added successfully',
+      toast_emp_updated: 'Employee updated',
+      toast_emp_deleted: 'Employee deleted',
+      warn_del_emp_title: 'Delete Employee',
+      warn_del_emp_msg: n => `Delete employee "${n}" from the list?`,
+      note_add_title: 'Add New Note',
+      note_edit_title: 'Edit Note',
+      note_body_lbl: 'Note Text',
+      note_body_ph: 'Write daily note or event here...',
+      note_save_btn: 'Save Note',
+      note_save_edit: 'Save Changes',
+      note_empty: 'No notes recorded yet — add a note for any daily event.',
+      toast_note_added: 'Note saved successfully',
+      toast_note_updated: 'Note updated',
+      toast_note_deleted: 'Note deleted',
+      warn_del_note_title: 'Delete Note',
+      warn_del_note_msg: 'Delete this note permanently?',
+      /* === [MOD-35.2..35.7 END] === */
       /* === [MOD-32.2 END] === */
       cat_food: 'Groceries',
       cat_drinks: 'Beverages',
@@ -3587,7 +3910,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
       notif_test_ok: 'Test notification from ItemCheck — Alerts & overlay are ready.'
     },
     ku: {
-      app_ver: 'ItemCheck • وەشانی ٣٠.٠',
+      app_ver: 'ItemCheck • وەشانی ٣٥.٠',
       support_title: 'پاڵپشتی و پەیوەندی',
       support_sub: 'زانیاری گەشەپێدەر و پاڵپشتی ڕاستەوخۆ',
       theme_toggle: 'دۆخی تاریک / ڕووناک',
@@ -3604,7 +3927,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
       back: 'گەڕانەوە',
       items_sub: 'بەڕێوەبردنی کاڵا و پشکنینی زیرەک',
       tab_add: 'زیادکردنی کاڵا',
-      tab_list: 'لیست',
+      tab_list: 'لیستی کاڵاکان',
       tab_near: 'نزیک بەسەرچوون',
       draft_restored: 'ڕەشنووسی کاتی گەڕێندرایەوە',
       discard: 'پشتگوێخستن',
@@ -3713,7 +4036,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
       apply_import: 'جێبەجێکردنی هاوردە',
       scan_result: 'ئەنجامی پشکنین',
       alert_near_title: 'ئاگاداری: کاڵای نزیک لە بەسەرچوون',
-      view_list: 'پیشاندانی لیست',
+      view_list: 'پیشاندانی لیستی کاڵاکان',
       ok_btn: 'باشە',
       wheel_title: 'ماوەکە بە ڕۆژ هەڵبژێرە (١ تا ٤٥ ڕۆژ)',
       wheel_confirm: 'پەسەندکردنی بەروار',
@@ -3733,6 +4056,55 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
       pal_frosted_glass: 'شووشەیی',
       toast_glass_light_only: 'ڕووکاری شووشەیی تەنها لە دۆخی ڕووناکدا کار دەکات',
       glass_light_only_hint: 'لە دۆخی ڕووناکدا قوفڵ کراوە لە کاتی هەڵبژاردنی ڕووکاری شووشەیی',
+      /* === [MOD-35.2..35.7 START] v35.0 KU Strings === */
+      smart_status_on: 'ناسینەوەی زیرەک: چالاکە ✓ (کلیل لە ڕێکخستنەکان)',
+      smart_status_off: 'ناسینەوەی زیرەک: ناچالاکە — چالاککردن تەنها لە ڕێکخستنەکان',
+      toast_smart_key_in_settings: 'تکایە سەرەتا کلیلی ناسینەوەی زیرەک لە ڕێکخستنەکان چالاک بکە',
+      staff_role_locked_note: 'وەشانی کارمەند — ناسنامەی فرۆشگا و دەسەڵات تەنها لە وەشانی بەڕێوەبەر دەگۆڕدرێت',
+      exp_pkg_staff_to_mgr: 'هەناردە بۆ بەڕێوەبەر (نرخی کڕینی زیادکراو لەخۆدەگرێت)',
+      exp_share_guide: 'بۆ هاوبەشکردنی وەشانی کارمەند: «وەشانی کارمەند» هەناردە بکە و لە ڕێگەی واتسئەپ یان بلوتوس بینێرە تا کارمەند لە سەرەتای کردنەوەدا هاوردەی بکات.',
+      ob_role_lbl: 'ناسنامەی خۆت لە بەرنامەدا دیاری بکە',
+      ob_staff_title: 'هاوردەکردنی وەشانی کارمەند لە بەڕێوەبەرەوە',
+      ob_staff_desc: 'بۆ دەستپێکردن وەک کارمەند، داوا لە بەڕێوەبەر بکە «وەشانی کارمەند» هەناردە بکات، پاشان فایلەکە هاوردە بکە یان دەقەکە بلکێنە (سیستەم وەشانی بەڕێوەبەر ڕەت دەکاتەوە).',
+      ob_staff_pick_file: 'هاوردەی فایلی کارمەند (JSON)',
+      ob_staff_paste_lbl: 'یان دەقی کۆپی پاڵپشتی لێرە بلکێنە',
+      ob_staff_apply_btn: 'جێبەجێکردن و کردنەوەی بەرنامە',
+      hub_staff: 'کارمەندان',
+      staff_win_sub: 'تۆماری کارمەندان و تێبینییەکان',
+      tab_employees: 'کارمەندان',
+      tab_notes: 'تێبینییەکان',
+      emp_add_title: 'زیادکردنی کارمەندی نوێ',
+      emp_edit_title: 'دەستکاریکردنی کارمەند',
+      emp_name_lbl: 'ناوی کارمەند',
+      emp_name_ph: 'ناوی کارمەند بنووسە...',
+      emp_phone_lbl: 'ژمارەی مۆبایل',
+      emp_phone_ph: '07XXXXXXXXX',
+      emp_addr_lbl: 'ناونیشان',
+      emp_addr_ph: 'ناونیشانی نیشتەجێبوون بنووسە...',
+      emp_save_btn: 'پاشەکەوتی کارمەند',
+      emp_save_edit: 'پاشەکەوتی گۆڕانکاری',
+      emp_empty: 'هیچ کارمەندێک تۆمار نەکراوە — یەکەم کارمەند زیاد بکە بۆ پەیوەندی خێرا.',
+      emp_call: 'پەیوەندی',
+      emp_wa: 'واتسئەپ',
+      emp_cnt_sub: (e, n) => `${e} کارمەند • ${n} تێبینی`,
+      toast_emp_added: 'کارمەند بە سەرکەوتوویی زیادکرا',
+      toast_emp_updated: 'زانیاری کارمەند نوێکرایەوە',
+      toast_emp_deleted: 'کارمەند سڕایەوە',
+      warn_del_emp_title: 'سڕینەوەی کارمەند',
+      warn_del_emp_msg: n => `دەتەوێت کارمەند «${n}» بسڕیتەوە؟`,
+      note_add_title: 'زیادکردنی تێبینی نوێ',
+      note_edit_title: 'دەستکاریکردنی تێبینی',
+      note_body_lbl: 'دەقی تێبینی',
+      note_body_ph: 'تێبینی یان ڕووداوی ڕۆژانە لێرە بنووسە...',
+      note_save_btn: 'پاشەکەوتی تێبینی',
+      note_save_edit: 'پاشەکەوتی گۆڕانکاری',
+      note_empty: 'هیچ تێبینییەک تۆمار نەکراوە — تێبینی بۆ هەر ڕووداوێکی ڕۆژانە زیاد بکە.',
+      toast_note_added: 'تێبینی بە سەرکەوتوویی پاشەکەوت کرا',
+      toast_note_updated: 'تێبینی نوێکرایەوە',
+      toast_note_deleted: 'تێبینی سڕایەوە',
+      warn_del_note_title: 'سڕینەوەی تێبینی',
+      warn_del_note_msg: 'دەتەوێت ئەم تێبینییە بە تەواوی بسڕیتەوە؟',
+      /* === [MOD-35.2..35.7 END] === */
       /* === [MOD-32.2 END] === */
       cat_food: 'خواردەمەنی',
       cat_drinks: 'خواردنەوە و شەربەت',
@@ -4287,6 +4659,10 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     stagingItems: [],
     stagingDrawerOpen: false,
     cats: [],
+    /* === [MOD-35.6 START] Employees & Notes State === */
+    employees: [],
+    notes: [],
+    /* === [MOD-35.6 END] === */
     settings: Object.assign({}, DEFAULT_SETTINGS),
     listCatFilter: 'all',
     selectedCatColor: CAT_COLORS[0],
@@ -4443,10 +4819,12 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
   }
 
   function persistAllLayers() {
-    const snap = { items: state.items, cats: state.cats, settings: state.settings, stagingItems: state.stagingItems, savedAt: Date.now() };
+    const snap = { items: state.items, cats: state.cats, employees: state.employees, notes: state.notes, settings: state.settings, stagingItems: state.stagingItems, savedAt: Date.now() };
     try { localStorage.setItem(STORAGE_KEYS.items, JSON.stringify(state.items)); } catch(e){}
     try { localStorage.setItem(STORAGE_KEYS.staging, JSON.stringify(state.stagingItems)); } catch(e){}
     try { localStorage.setItem(STORAGE_KEYS.cats, JSON.stringify(state.cats)); } catch(e){}
+    try { localStorage.setItem(STORAGE_KEYS.employees, JSON.stringify(state.employees)); } catch(e){}
+    try { localStorage.setItem(STORAGE_KEYS.notes, JSON.stringify(state.notes)); } catch(e){}
     try { localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings)); } catch(e){}
     try { localStorage.setItem(STORAGE_KEYS.shadow, JSON.stringify(snap)); } catch(e){}
     try { localStorage.setItem(STORAGE_KEYS.dirtyBackup, state.dirtySinceBackup ? '1' : '0'); } catch(e){}
@@ -4542,6 +4920,16 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
       const rawStg = JSON.parse(localStorage.getItem(STORAGE_KEYS.staging) || '[]');
       state.stagingItems = Array.isArray(rawStg) ? rawStg : [];
     } catch(e) { state.stagingItems = []; }
+    /* === [MOD-35.6 START] Load Employees & Notes === */
+    try {
+      const rawEmp = JSON.parse(localStorage.getItem(STORAGE_KEYS.employees) || '[]');
+      state.employees = Array.isArray(rawEmp) ? rawEmp : [];
+    } catch(e) { state.employees = []; }
+    try {
+      const rawNotes = JSON.parse(localStorage.getItem(STORAGE_KEYS.notes) || '[]');
+      state.notes = Array.isArray(rawNotes) ? rawNotes : [];
+    } catch(e) { state.notes = []; }
+    /* === [MOD-35.6 END] === */
     if (!state.settings.catKeywords || typeof state.settings.catKeywords !== 'object') {
       state.settings.catKeywords = Object.assign({}, DEFAULT_CAT_KEYWORDS);
     }
@@ -4573,6 +4961,8 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     }
     if (restoredSomething) {
       if (Array.isArray(snap.cats) && snap.cats.length) state.cats = snap.cats;
+      if (Array.isArray(snap.employees) && state.employees.length === 0) state.employees = snap.employees;
+      if (Array.isArray(snap.notes) && state.notes.length === 0) state.notes = snap.notes;
       if (snap.settings) state.settings = Object.assign({}, DEFAULT_SETTINGS, snap.settings);
       persistAllLayers();
       applyStaticTranslations();
@@ -5022,7 +5412,10 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     expBox.className = 'ic-stat-box ' + (expiredCnt > 0 ? 'danger' : (nearList.length > 0 ? 'warn' : 'ok'));
 
     document.getElementById('icCardItemsSub').textContent = tr('items_cnt_sub')(fmtNum(total));
-    document.getElementById('icCardCatsSub').textContent = tr('cats_cnt_sub')(fmtNum(catsCnt));
+    const catSubEl = document.getElementById('icCardCatsSub');
+    if (catSubEl) catSubEl.textContent = tr('cats_cnt_sub')(fmtNum(catsCnt));
+    const stfSubEl = document.getElementById('icCardStaffSub');
+    if (stfSubEl) stfSubEl.textContent = tr('emp_cnt_sub')(fmtNum(state.employees.length), fmtNum(state.notes.length));
     document.getElementById('icCardSetSub').textContent = tr('set_card_sub');
 
     document.getElementById('icTabListCnt').textContent = tr('items_cnt_sub')(fmtNum(total));
@@ -5133,8 +5526,8 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
         </div>
         <div class="ic-cat-strip-acts">
           <button type="button" class="ic-btn xs primary" data-view-cat="${escHtml(c.id)}" title="${escHtml(tr('view_short'))}">${SVG_ICONS.list}<span>${escHtml(tr('view_short'))}</span></button>
-          <button type="button" class="ic-btn mini-ico" data-edit-cat="${escHtml(c.id)}" aria-label="${escHtml(tr('edit_short'))}">${SVG_ICONS.edit}</button>
-          ${state.cats.length > 1 ? `<button type="button" class="ic-btn mini-ico danger-soft" data-del-cat="${escHtml(c.id)}" aria-label="${escHtml(tr('delete_short'))}">${SVG_ICONS.trash}</button>` : ''}
+          <button type="button" class="ic-btn mini-ico ic-mgr-only" data-edit-cat="${escHtml(c.id)}" aria-label="${escHtml(tr('edit_short'))}">${SVG_ICONS.edit}</button>
+          ${state.cats.length > 1 ? `<button type="button" class="ic-btn mini-ico danger-soft ic-mgr-only" data-del-cat="${escHtml(c.id)}" aria-label="${escHtml(tr('delete_short'))}">${SVG_ICONS.trash}</button>` : ''}
         </div>
       </article>`;
     }).join('');
@@ -5186,6 +5579,10 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     document.documentElement.setAttribute('data-role', role);
     const rb = document.getElementById('icRoleBadge');
     if (rb) rb.textContent = tr(role === 'staff' ? 'role_staff' : 'role_manager');
+    const stNameDisp = document.getElementById('icStaffStoreNameDisp');
+    if (stNameDisp) stNameDisp.textContent = (state.settings.storeName || '').trim() || 'ItemCheck';
+    const stTypeDisp = document.getElementById('icStaffStoreTypeDisp');
+    if (stTypeDisp) stTypeDisp.textContent = tr(getStoreTypeObj(state.settings.storeType).key);
     document.querySelectorAll('#icRolePair [data-set-role]').forEach(b => {
       b.classList.toggle('active', b.getAttribute('data-set-role') === role);
     });
@@ -5202,6 +5599,8 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     renderCategoriesGrid();
     renderSettingsUI();
     renderStagingList();
+    renderEmployeesList();
+    renderNotesList();
     syncFormCurrencyUI();
     renderFormBarcodeChips();
   }
@@ -5414,6 +5813,17 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     document.getElementById('icPaneNear').classList.toggle('active', currentItemView === 'near');
     document.getElementById('icPanePending').classList.toggle('active', currentItemView === 'pending');
     document.getElementById('icPaneSmart').classList.toggle('active', currentItemView === 'smart');
+    /* === [MOD-35.7 START] Dynamic Items Window Title for قائمة المواد & sub-views === */
+    const wt = document.getElementById('icItemsWinTitle');
+    if (wt) {
+      const titleMap = { hub: 'hub_items', add: 'tab_add', list: 'tab_list', near: 'tab_near', pending: 'tab_pending', smart: 'tab_smart' };
+      wt.textContent = tr(titleMap[currentItemView] || 'hub_items');
+    }
+    /* === [MOD-35.7 END] === */
+    if (currentItemView === 'add' && !document.getElementById('icEditItemId').value) {
+      const bf = document.getElementById('icBuyPriceField');
+      if (bf) bf.style.display = '';
+    }
     if (currentItemView === 'list') renderItemsList();
     if (currentItemView === 'near') renderNearExpiryList();
     if (currentItemView === 'pending') renderStagingList();
@@ -5435,6 +5845,8 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     document.getElementById('icFormHeading').textContent = tr('form_add_title');
     document.getElementById('icSaveItemBtn').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>${escHtml(tr('save_item'))}</span>`;
     document.getElementById('icCancelEditBtn').style.display = 'none';
+    const bf = document.getElementById('icBuyPriceField');
+    if (bf) bf.style.display = '';
     renderCategorySelect();
     if (keepDraftClear !== false) clearItemDraft();
   }
@@ -5450,7 +5862,16 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     state.formSellCur = it.sellCurrency === 'USD' ? 'USD' : 'IQD';
     syncFormCurrencyUI(); renderFormBarcodeChips();
     document.getElementById('icInName').value = it.name || '';
-    document.getElementById('icInBuy').value = it.buyPrice !== '' && it.buyPrice != null ? it.buyPrice : '';
+    /* === [MOD-35.3 START] Hide saved purchase price when staff edits an existing item === */
+    const bf = document.getElementById('icBuyPriceField');
+    if (state.settings.appRole === 'staff') {
+      if (bf) bf.style.display = 'none';
+      document.getElementById('icInBuy').value = '';
+    } else {
+      if (bf) bf.style.display = '';
+      document.getElementById('icInBuy').value = it.buyPrice !== '' && it.buyPrice != null ? it.buyPrice : '';
+    }
+    /* === [MOD-35.3 END] === */
     document.getElementById('icInSell').value = it.sellPrice !== '' && it.sellPrice != null ? it.sellPrice : '';
     document.getElementById('icInExpiry').value = it.expiry || '';
     renderCategorySelect();
@@ -5970,8 +6391,9 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     openExportSheet(title, filename, content, mime);
   }
 
+  /* === [MOD-35.4 START] Enhanced Manager / Employee / Staff-to-Manager Package Export === */
   function buildExportItemsForRole(targetRole) {
-    const isStaffPkg = targetRole === 'staff' || state.settings.appRole === 'staff';
+    const includeBuy = (targetRole === 'manager' && state.settings.appRole === 'manager') || targetRole === 'staff_to_manager';
     return state.items.map(it => {
       const cat = getCategory(it.catId);
       const out = {
@@ -5986,12 +6408,25 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
         categoryName: getCatDisplayName(cat),
         updatedAt: it.updatedAt || Date.now()
       };
-      if (!isStaffPkg) {
+      if (includeBuy) {
         out.buyPrice = it.buyPrice;
         out.buyCurrency = it.buyCurrency || 'IQD';
       }
       return out;
     });
+  }
+
+  function buildSafeStaffSettings() {
+    return {
+      storeName: state.settings.storeName || '',
+      storeType: state.settings.storeType || 'general',
+      defaultCurrency: state.settings.defaultCurrency || 'IQD',
+      usdRate: state.settings.usdRate || 1500,
+      alertDays: state.settings.alertDays || 30,
+      catKeywords: state.settings.catKeywords || DEFAULT_CAT_KEYWORDS,
+      appRole: 'staff',
+      onboardingDone: true
+    };
   }
 
   function exportJsonBackup() {
@@ -6000,9 +6435,15 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     const fname = storeSlug ? `ItemCheck_${storeSlug}_${today}.json` : `ItemCheck_Backup_${today}.json`;
     const curRole = state.settings.appRole === 'staff' ? 'staff' : 'manager';
     const payload = {
-      app: 'ItemCheck', version: '34.0', packageRole: curRole,
-      storeName: state.settings.storeName || '', backupFolder: state.settings.backupFolder || DEFAULT_BACKUP_FOLDER,
-      exportedAt: new Date().toISOString(), settings: state.settings, categories: state.cats,
+      app: 'ItemCheck', version: '35.0', packageRole: curRole,
+      storeName: state.settings.storeName || '',
+      storeType: state.settings.storeType || 'general',
+      backupFolder: state.settings.backupFolder || DEFAULT_BACKUP_FOLDER,
+      exportedAt: new Date().toISOString(),
+      settings: curRole === 'staff' ? buildSafeStaffSettings() : state.settings,
+      categories: state.cats,
+      employees: state.employees,
+      notes: state.notes,
       items: buildExportItemsForRole(curRole)
     };
     executeReliableExport(tr('export_json_title'), fname, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8', true);
@@ -6010,15 +6451,27 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
 
   function exportItemsPackage(targetRole) {
     const today = new Date().toISOString().slice(0, 10);
-    const effectiveRole = (state.settings.appRole === 'staff') ? 'staff' : (targetRole === 'staff' ? 'staff' : 'manager');
-    const fname = `ItemCheck_Items_${effectiveRole}_${today}.json`;
+    const isStaffToMgr = (targetRole === 'staff_to_manager');
+    const pkgRole = isStaffToMgr ? 'manager' : ((state.settings.appRole === 'staff' || targetRole === 'staff') ? 'staff' : 'manager');
+    const fname = isStaffToMgr
+      ? `ItemCheck_ForManager_${today}.json`
+      : `ItemCheck_${pkgRole === 'staff' ? 'Employee' : 'Manager'}_${today}.json`;
     const payload = {
-      app: 'ItemCheck', version: '34.0', exportType: 'items_list', packageRole: effectiveRole,
-      storeName: state.settings.storeName || '', exportedAt: new Date().toISOString(),
-      categories: state.cats, items: buildExportItemsForRole(effectiveRole)
+      app: 'ItemCheck', version: '35.0',
+      exportType: isStaffToMgr ? 'staff_to_manager' : (pkgRole === 'staff' ? 'staff_sync' : 'manager_full'),
+      packageRole: pkgRole,
+      storeName: state.settings.storeName || '',
+      storeType: state.settings.storeType || 'general',
+      exportedAt: new Date().toISOString(),
+      settings: pkgRole === 'staff' ? buildSafeStaffSettings() : state.settings,
+      categories: state.cats,
+      employees: state.employees,
+      notes: state.notes,
+      items: buildExportItemsForRole(isStaffToMgr ? 'staff_to_manager' : pkgRole)
     };
     executeReliableExport(tr('btn_export_items_pkg'), fname, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8', true);
   }
+  /* === [MOD-35.4 END] === */
 
   function exportCsvBackup() {
     const today = new Date().toISOString().slice(0, 10);
@@ -6034,14 +6487,17 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     executeReliableExport(tr('export_csv_title'), `ItemCheck_Items_${today}.csv`, csv, 'text/csv;charset=utf-8', false);
   }
 
-  function applyImportedJsonText(rawText, onSuccess) {
+  /* === [MOD-35.4 / MOD-35.5 START] Strict Role-Enforced Import (Supports Staff Onboarding & Employees/Notes) === */
+  function applyImportedJsonText(rawText, onSuccess, opts) {
     try {
       const cleaned = String(rawText || '').replace(/^\uFEFF/, '').trim();
       const data = JSON.parse(cleaned);
       const itemsArr = Array.isArray(data.items) ? data.items : (data.data && Array.isArray(data.data.items) ? data.data.items : null);
       if (!itemsArr) throw new Error('invalid');
+      const forceStaff = !!(opts && opts.forceStaffRole);
+      const isStaffDevice = forceStaff || state.settings.appRole === 'staff';
       const pkgRole = data.packageRole || (itemsArr.some(x => x && x.buyPrice !== undefined && x.buyPrice !== '' && x.buyPrice !== null) ? 'manager' : 'staff');
-      if (state.settings.appRole === 'staff' && pkgRole === 'manager') {
+      if (isStaffDevice && pkgRole === 'manager') {
         showDangerConfirm({
           title: tr('role_staff'),
           message: tr('err_staff_import_mgr'),
@@ -6053,25 +6509,48 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
         return false;
       }
       const catsArr = Array.isArray(data.categories) ? data.categories : (data.data && Array.isArray(data.data.cats) ? data.data.cats : null);
-      showDangerConfirm({
-        title: tr('warn_import_title'),
-        message: tr('warn_import_msg')(fmtNum(itemsArr.length), catsArr ? fmtNum(catsArr.length) : ''),
-        onConfirm: () => {
-          state.items = itemsArr.map(normalizeItem);
-          if (catsArr && catsArr.length) state.cats = catsArr;
-          if (data.settings) state.settings = Object.assign({}, DEFAULT_SETTINGS, data.settings);
-          clearDirtyForBackup();
-          persistAllLayers();
-          applyStaticTranslations();
-          applyTextScale(state.settings.textScale || 100);
-          renderAll();
-          showToast(tr('toast_imported')(fmtNum(state.items.length)), 'ok');
-          if (onSuccess) onSuccess();
+      const doApply = () => {
+        state.items = itemsArr.map(it => {
+          const norm = normalizeItem(it);
+          if (isStaffDevice) { norm.buyPrice = ''; }
+          return norm;
+        });
+        if (catsArr && catsArr.length) state.cats = catsArr;
+        if (Array.isArray(data.employees)) state.employees = data.employees;
+        if (Array.isArray(data.notes)) state.notes = data.notes;
+        const keepLang = state.settings.lang;
+        if (data.settings) {
+          state.settings = Object.assign({}, DEFAULT_SETTINGS, state.settings, data.settings);
         }
-      });
+        if (data.storeName) state.settings.storeName = data.storeName;
+        if (data.storeType) state.settings.storeType = data.storeType;
+        if (isStaffDevice) {
+          state.settings.appRole = 'staff';
+          state.settings.geminiApiKey = '';
+          state.settings.lang = keepLang || state.settings.lang || 'ar';
+        }
+        state.settings.onboardingDone = true;
+        clearDirtyForBackup();
+        persistAllLayers();
+        applyStaticTranslations();
+        applyTextScale(state.settings.textScale || 100);
+        renderAll();
+        showToast(tr('toast_imported')(fmtNum(state.items.length)), 'ok');
+        if (onSuccess) onSuccess();
+      };
+      if (opts && opts.skipConfirm) {
+        doApply();
+      } else {
+        showDangerConfirm({
+          title: tr('warn_import_title'),
+          message: tr('warn_import_msg')(fmtNum(itemsArr.length), catsArr ? fmtNum(catsArr.length) : ''),
+          onConfirm: doApply
+        });
+      }
       return true;
     } catch(err) { showToast(tr('toast_import_bad'), 'danger'); return false; }
   }
+  /* === [MOD-35.4 / MOD-35.5 END] === */
 
   function maybeShowStartupAlert() {
     if (!state.settings.startupAlert) return;
@@ -6570,7 +7049,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
   async function extractWithGeminiAI(file, isImage) {
     const apiKey = (state.settings.geminiApiKey || '').trim();
     if (!apiKey) {
-      openApiKeySetupModal(file);
+      showToast(tr('toast_smart_key_in_settings'), 'warn');
       return null;
     }
     setStageBusy(true, tr('stage_reading'));
@@ -6695,12 +7174,15 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     const readyCnt = state.stagingItems.filter(s => s.name && s.sellPrice !== '' && s.sellPrice != null && Number(s.sellPrice) > 0).length;
     pill.textContent = tr('stage_cnt_lbl')(fmtNum(total), fmtNum(readyCnt));
     syncStagingDrawerUI();
-    const aiBtn = document.getElementById('icStageAiKeyBtn');
-    if (aiBtn) {
+    /* === [MOD-35.2 START] Update Non-Clickable Smart Detection Status Info === */
+    const aiSt = document.getElementById('icStageAiKeyStatus');
+    const aiStTxt = document.getElementById('icStageAiKeyStatusTxt');
+    if (aiSt && aiStTxt) {
       const hasK = !!(state.settings.geminiApiKey || '').trim();
-      aiBtn.textContent = hasK ? tr('stage_ai_key_ok') : tr('stage_ai_key_btn');
-      aiBtn.className = 'ic-btn xs ' + (hasK ? '' : 'primary');
+      aiSt.classList.toggle('on', hasK);
+      aiStTxt.textContent = hasK ? tr('smart_status_on') : tr('smart_status_off');
     }
+    /* === [MOD-35.2 END] === */
     if (!total) {
       el.innerHTML = `<div class="ic-empty">${escHtml(tr('stage_empty'))}</div>`;
       return;
@@ -6715,7 +7197,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
           <button type="button" class="ic-btn mini-ico danger-soft" data-stg-del="${escHtml(s.id)}" title="${escHtml(tr('delete_short'))}">${SVG_ICONS.trash}</button>
         </div>
         <div class="ic-stage-grid-2">
-          <div>
+          <div class="ic-mgr-only">
             <span class="ic-stage-lbl">${escHtml(tr('lbl_buy_price'))}</span>
             <div class="ic-stage-row">
               <input type="number" step="any" min="0" class="ic-stage-inp" data-stg-field="buyPrice" value="${s.buyPrice !== '' && s.buyPrice != null ? escHtml(s.buyPrice) : ''}" placeholder="0">
@@ -7369,7 +7851,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
   document.querySelectorAll('[data-add-days]').forEach(b => {
     b.onclick = () => { const days = Number(b.getAttribute('data-add-days')); document.getElementById('icInExpiry').value = isoDateAfterDays(days); document.querySelectorAll('#icExpChips [data-add-days]').forEach(c => c.classList.toggle('active', c === b)); saveItemDraft(); };
   });
-  document.getElementById('icQuickAddCatBtn').onclick = () => {
+  document.getElementById('icQuickAddCatBtn').onclick = () => { if (state.settings.appRole === 'staff') return;
     const n = prompt(tr('prompt_new_cat')); if (!n || !n.trim()) return;
     const newCat = { id: uid('cat'), name: n.trim(), color: CAT_COLORS[state.cats.length % CAT_COLORS.length], isDefault: false };
     state.cats.push(newCat); saveCats(true); renderAll();
@@ -7396,12 +7878,17 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
       if (dup) { showToast(tr('toast_bc_exists')(barcodes[i], dup.name), 'warn'); return; }
     }
 
+    /* === [MOD-35.3 START] Preserve hidden purchase price if staff edits existing item; allow saving buyPrice on new item === */
+    const existingItem = editId ? state.items.find(x => x.id === editId) : null;
+    const finalBuyPrice = (editId && state.settings.appRole === 'staff' && existingItem) ? existingItem.buyPrice : buyVal;
+    const finalBuyCur = (editId && state.settings.appRole === 'staff' && existingItem) ? (existingItem.buyCurrency || 'IQD') : state.formBuyCur;
     const record = {
       id: editId || uid('item'), name, barcode: barcodes[0] || '', barcodes,
-      buyPrice: buyVal, buyCurrency: state.formBuyCur,
+      buyPrice: finalBuyPrice, buyCurrency: finalBuyCur,
       sellPrice: sellVal, sellCurrency: state.formSellCur,
       expiry: expiry || '', catId: catId || (state.cats[0] ? state.cats[0].id : 'cat_general'), updatedAt: Date.now()
     };
+    /* === [MOD-35.3 END] === */
     if (editId) { const idx = state.items.findIndex(x => x.id === editId); if (idx !== -1) state.items[idx] = record; showToast(tr('toast_item_updated'), 'ok'); }
     else { state.items.unshift(record); showToast(tr('toast_item_added'), 'ok'); }
     saveItems(true); resetItemForm(); renderAll(); switchItemTab('list');
@@ -7439,7 +7926,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
   }
   document.getElementById('icCancelCatEdit').onclick = resetCatForm;
   document.getElementById('icCatForm').onsubmit = e => {
-    e.preventDefault(); const editId = document.getElementById('icEditCatId').value; const name = document.getElementById('icCatNameInput').value.trim(); if (!name) return;
+    e.preventDefault(); if (state.settings.appRole === 'staff') return; const editId = document.getElementById('icEditCatId').value; const name = document.getElementById('icCatNameInput').value.trim(); if (!name) return;
     if (editId) { const c = state.cats.find(x => x.id === editId); if (c) { c.name = name; c.color = state.selectedCatColor; c.isDefault = false; } showToast(tr('toast_cat_updated'), 'ok'); }
     else { state.cats.push({ id: uid('cat'), name, color: state.selectedCatColor, isDefault: false }); showToast(tr('toast_cat_added')(name), 'ok'); }
     saveCats(true); resetCatForm(); renderAll();
@@ -7447,7 +7934,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
   document.getElementById('icCatsGrid').addEventListener('click', e => {
     const viewBtn = e.target.closest('[data-view-cat]'); if (viewBtn) { state.listCatFilter = viewBtn.getAttribute('data-view-cat'); closeSubWindow('icCatsWindow'); openSubWindow('icItemsWindow'); switchItemTab('list'); return; }
     const editBtn = e.target.closest('[data-edit-cat]');
-    if (editBtn) {
+    if (editBtn) { if (state.settings.appRole === 'staff') return;
       const c = state.cats.find(x => x.id === editBtn.getAttribute('data-edit-cat')); if (!c) return;
       document.getElementById('icEditCatId').value = c.id; document.getElementById('icCatNameInput').value = getCatDisplayName(c);
       state.selectedCatColor = c.color; renderCatSwatches();
@@ -7456,7 +7943,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
       document.getElementById('icCancelCatEdit').style.display = ''; return;
     }
     const delBtn = e.target.closest('[data-del-cat]');
-    if (delBtn) {
+    if (delBtn) { if (state.settings.appRole === 'staff') return;
       const id = delBtn.getAttribute('data-del-cat'); const c = state.cats.find(x => x.id === id); if (!c || state.cats.length <= 1) return;
       showDangerConfirm({
         title: tr('warn_del_cat_title'),
@@ -7698,13 +8185,8 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     apiKeyModal.classList.remove('open');
     apiKeyModal.setAttribute('aria-hidden', 'true');
   }
-  document.addEventListener('click', e => {
-    if (e.target.closest('#icStageAiKeyBtn')) {
-      e.preventDefault();
-      e.stopPropagation();
-      openApiKeySetupModal(null);
-    }
-  });
+  /* === [MOD-35.2 START] Removed clickable Smart Key button handler in Materials (Settings only) === */
+  /* === [MOD-35.2 END] === */
 
   const reqWaBtn = document.getElementById('icRequestKeyWaBtn');
   if (reqWaBtn) reqWaBtn.onclick = () => {
@@ -7789,26 +8271,37 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     showToast(tr(role === 'staff' ? 'toast_role_staff' : 'toast_role_mgr'), 'ok');
   });
 
+  /* === [MOD-35.4 START] Export Package Modal Wiring for Both Manager & Staff === */
   const expRoleModal = document.getElementById('icExportRoleModal');
   document.getElementById('icExportItemsPkgBtn').onclick = () => {
-    if (state.settings.appRole === 'staff') {
-      exportItemsPackage('staff');
-      return;
-    }
     expRoleModal.classList.add('open');
     expRoleModal.setAttribute('aria-hidden', 'false');
   };
   document.getElementById('icExpPkgCancelBtn').onclick = () => { expRoleModal.classList.remove('open'); };
   expRoleModal.onclick = e => { if (e.target === expRoleModal) expRoleModal.classList.remove('open'); };
   document.getElementById('icExpPkgManagerBtn').onclick = () => { expRoleModal.classList.remove('open'); exportItemsPackage('manager'); };
+  const expStfToMgrBtn = document.getElementById('icExpPkgStaffToMgrBtn');
+  if (expStfToMgrBtn) expStfToMgrBtn.onclick = () => { expRoleModal.classList.remove('open'); exportItemsPackage('staff_to_manager'); };
   document.getElementById('icExpPkgStaffBtn').onclick = () => { expRoleModal.classList.remove('open'); exportItemsPackage('staff'); };
+  /* === [MOD-35.4 END] === */
 
 
-  /* === [MOD-24.4] First-Launch Onboarding Wizard Logic === */
+  /* === [MOD-24.4 / MOD-35.3 / MOD-35.5 START] Dual First-Launch Onboarding Wizard (Manager vs Employee) === */
+  let obSelectedRole = 'manager';
+  function syncOnboardingRoleUI() {
+    document.querySelectorAll('#icObRolePair [data-ob-role]').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-ob-role') === obSelectedRole);
+    });
+    const mgrBox = document.getElementById('icObManagerFields');
+    const stfBox = document.getElementById('icObStaffFields');
+    if (mgrBox) mgrBox.style.display = obSelectedRole === 'manager' ? 'flex' : 'none';
+    if (stfBox) stfBox.style.display = obSelectedRole === 'staff' ? 'flex' : 'none';
+  }
   function openOnboardingIfNeeded() {
     if (state.settings.onboardingDone) { setTimeout(maybeShowStartupAlert, 350); return; }
     const ob = document.getElementById('icOnboardingModal');
     if (!ob) return;
+    obSelectedRole = state.settings.appRole === 'staff' ? 'staff' : 'manager';
     const obSt = document.getElementById('icObStoreType');
     if (obSt) {
       const curSt = state.settings.storeType || 'general';
@@ -7817,9 +8310,15 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     document.getElementById('icObStoreName').value = state.settings.storeName || '';
     document.querySelectorAll('#icObLangTri [data-ob-lang]').forEach(b => b.classList.toggle('active', b.getAttribute('data-ob-lang') === curLang()));
     document.querySelectorAll('#icObCurPair [data-ob-cur]').forEach(b => b.classList.toggle('active', b.getAttribute('data-ob-cur') === (state.settings.defaultCurrency || 'IQD')));
+    syncOnboardingRoleUI();
     ob.classList.add('open');
     ob.setAttribute('aria-hidden', 'false');
   }
+  document.getElementById('icObRolePair').addEventListener('click', e => {
+    const b = e.target.closest('[data-ob-role]'); if (!b) return;
+    obSelectedRole = b.getAttribute('data-ob-role') === 'staff' ? 'staff' : 'manager';
+    syncOnboardingRoleUI();
+  });
   document.getElementById('icObLangTri').addEventListener('click', e => {
     const b = e.target.closest('[data-ob-lang]'); if (!b) return;
     state.settings.lang = b.getAttribute('data-ob-lang');
@@ -7837,6 +8336,11 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
     state.settings.defaultCurrency = c;
     document.querySelectorAll('#icObCurPair [data-ob-cur]').forEach(x => x.classList.toggle('active', x.getAttribute('data-ob-cur') === c));
   });
+  function completeOnboardingClose() {
+    const ob = document.getElementById('icOnboardingModal');
+    if (ob) { ob.classList.remove('open'); ob.setAttribute('aria-hidden', 'true'); }
+    setTimeout(maybeShowStartupAlert, 400);
+  }
   document.getElementById('icObStartBtn').onclick = () => {
     const chosenType = document.getElementById('icObStoreType').value || 'general';
     const typeLabel = tr(getStoreTypeObj(chosenType).key);
@@ -7845,6 +8349,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
       message: tr('warn_store_type_msg')(typeLabel),
       amber: true,
       onConfirm: () => {
+        state.settings.appRole = 'manager';
         state.settings.storeName = (document.getElementById('icObStoreName').value || '').trim();
         state.settings.storeType = chosenType;
         state.settings.onboardingDone = true;
@@ -7855,14 +8360,212 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
         saveSettings();
         applyStaticTranslations();
         renderAll();
-        const ob = document.getElementById('icOnboardingModal');
-        ob.classList.remove('open');
-        ob.setAttribute('aria-hidden', 'true');
+        completeOnboardingClose();
         showToast(tr('toast_cats_loaded')(typeLabel), 'ok');
-        setTimeout(maybeShowStartupAlert, 400);
       }
     });
   };
+  document.getElementById('icObStaffFileInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      applyImportedJsonText(reader.result, completeOnboardingClose, { forceStaffRole: true, skipConfirm: true });
+    };
+    reader.readAsText(file);
+  });
+  document.getElementById('icObStaffApplyTextBtn').onclick = () => {
+    const txt = (document.getElementById('icObStaffPasteArea').value || '').trim();
+    if (!txt) { showToast(tr('toast_import_bad'), 'warn'); return; }
+    applyImportedJsonText(txt, () => {
+      document.getElementById('icObStaffPasteArea').value = '';
+      completeOnboardingClose();
+    }, { forceStaffRole: true, skipConfirm: true });
+  };
+  /* === [MOD-24.4 / MOD-35.3 / MOD-35.5 END] === */
+
+  /* === [MOD-35.6 START] Employees Directory & Daily Notes Logic === */
+  function saveEmployees(isMut) { if (isMut !== false) markDirtyForBackup(); persistAllLayers(); }
+  function saveNotes(isMut) { if (isMut !== false) markDirtyForBackup(); persistAllLayers(); }
+
+  function sanitizeWaPhone(ph) {
+    const digits = String(ph || '').replace(/[^0-9+]/g, '');
+    if (!digits) return '';
+    if (digits.startsWith('+')) return digits.slice(1);
+    if (digits.startsWith('00')) return digits.slice(2);
+    if (digits.startsWith('07') && digits.length === 11) return '964' + digits.slice(1);
+    return digits;
+  }
+
+  function renderEmployeesList() {
+    const el = document.getElementById('icEmpListEl');
+    if (!el) return;
+    if (!state.employees.length) {
+      el.innerHTML = `<div class="ic-empty">${escHtml(tr('emp_empty'))}</div>`;
+      return;
+    }
+    el.innerHTML = state.employees.map(emp => {
+      const ph = (emp.phone || '').trim();
+      const waNum = sanitizeWaPhone(ph);
+      return `<article class="ic-emp-card">
+        <div class="ic-emp-head">
+          <h4 class="ic-emp-name">${escHtml(emp.name)}</h4>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="ic-btn mini-ico" data-edit-emp="${escHtml(emp.id)}" aria-label="${escHtml(tr('edit_short'))}">${SVG_ICONS.edit}</button>
+            <button type="button" class="ic-btn mini-ico danger-soft" data-del-emp="${escHtml(emp.id)}" aria-label="${escHtml(tr('delete_short'))}">${SVG_ICONS.trash}</button>
+          </div>
+        </div>
+        <div class="ic-emp-meta">
+          ${ph ? `<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><b dir="ltr">${escHtml(ph)}</b></span>` : ''}
+          ${emp.address ? `<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>${escHtml(emp.address)}</span>` : ''}
+        </div>
+        ${ph ? `<div class="ic-emp-actions">
+          <a class="ic-btn xs primary" href="tel:${escHtml(ph)}" style="text-decoration:none;">${escHtml(tr('emp_call'))}</a>
+          ${waNum ? `<a class="ic-btn xs ok" href="https://wa.me/${escHtml(waNum)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">${escHtml(tr('emp_wa'))}</a>` : ''}
+        </div>` : ''}
+      </article>`;
+    }).join('');
+  }
+
+  function renderNotesList() {
+    const el = document.getElementById('icNoteListEl');
+    if (!el) return;
+    if (!state.notes.length) {
+      el.innerHTML = `<div class="ic-empty">${escHtml(tr('note_empty'))}</div>`;
+      return;
+    }
+    el.innerHTML = state.notes.map(nt => {
+      const d = new Date(nt.updatedAt || nt.createdAt || Date.now());
+      const iso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      const tm = localizeDigits(`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`);
+      return `<article class="ic-note-card">
+        <p class="ic-note-text">${escHtml(nt.text)}</p>
+        <div class="ic-note-foot">
+          <span>${escHtml(fmtDate(iso))} • ${escHtml(tm)}</span>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="ic-btn mini-ico" data-edit-note="${escHtml(nt.id)}" aria-label="${escHtml(tr('edit_short'))}">${SVG_ICONS.edit}</button>
+            <button type="button" class="ic-btn mini-ico danger-soft" data-del-note="${escHtml(nt.id)}" aria-label="${escHtml(tr('delete_short'))}">${SVG_ICONS.trash}</button>
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  function resetEmpForm() {
+    const f = document.getElementById('icEmpForm'); if (f) f.reset();
+    document.getElementById('icEditEmpId').value = '';
+    document.getElementById('icEmpFormTitle').textContent = tr('emp_add_title');
+    document.getElementById('icSaveEmpBtn').querySelector('span').textContent = tr('emp_save_btn');
+    document.getElementById('icCancelEmpEditBtn').style.display = 'none';
+  }
+  function resetNoteForm() {
+    const f = document.getElementById('icNoteForm'); if (f) f.reset();
+    document.getElementById('icEditNoteId').value = '';
+    document.getElementById('icNoteFormTitle').textContent = tr('note_add_title');
+    document.getElementById('icSaveNoteBtn').querySelector('span').textContent = tr('note_save_btn');
+    document.getElementById('icCancelNoteEditBtn').style.display = 'none';
+  }
+
+  document.getElementById('icOpenStaffBtn').onclick = () => openSubWindow('icStaffWindow');
+  document.getElementById('icStaffTabsPair').addEventListener('click', e => {
+    const b = e.target.closest('[data-staff-tab]'); if (!b) return;
+    const t = b.getAttribute('data-staff-tab');
+    document.querySelectorAll('#icStaffTabsPair [data-staff-tab]').forEach(x => x.classList.toggle('active', x.getAttribute('data-staff-tab') === t));
+    document.getElementById('icStaffPaneEmployees').classList.toggle('active', t === 'employees');
+    document.getElementById('icStaffPaneNotes').classList.toggle('active', t === 'notes');
+  });
+  document.getElementById('icCancelEmpEditBtn').onclick = resetEmpForm;
+  document.getElementById('icEmpForm').onsubmit = e => {
+    e.preventDefault();
+    const editId = document.getElementById('icEditEmpId').value;
+    const name = document.getElementById('icEmpName').value.trim();
+    const phone = document.getElementById('icEmpPhone').value.trim();
+    const address = document.getElementById('icEmpAddress').value.trim();
+    if (!name) return;
+    if (editId) {
+      const emp = state.employees.find(x => x.id === editId);
+      if (emp) { emp.name = name; emp.phone = phone; emp.address = address; emp.updatedAt = Date.now(); }
+      showToast(tr('toast_emp_updated'), 'ok');
+    } else {
+      state.employees.unshift({ id: uid('emp'), name, phone, address, createdAt: Date.now(), updatedAt: Date.now() });
+      showToast(tr('toast_emp_added'), 'ok');
+    }
+    saveEmployees(true); resetEmpForm(); renderAll();
+  };
+  document.getElementById('icEmpListEl').addEventListener('click', e => {
+    const ed = e.target.closest('[data-edit-emp]');
+    if (ed) {
+      const emp = state.employees.find(x => x.id === ed.getAttribute('data-edit-emp')); if (!emp) return;
+      document.getElementById('icEditEmpId').value = emp.id;
+      document.getElementById('icEmpName').value = emp.name || '';
+      document.getElementById('icEmpPhone').value = emp.phone || '';
+      document.getElementById('icEmpAddress').value = emp.address || '';
+      document.getElementById('icEmpFormTitle').textContent = tr('emp_edit_title');
+      document.getElementById('icSaveEmpBtn').querySelector('span').textContent = tr('emp_save_edit');
+      document.getElementById('icCancelEmpEditBtn').style.display = '';
+      document.getElementById('icEmpName').focus();
+      return;
+    }
+    const dl = e.target.closest('[data-del-emp]');
+    if (dl) {
+      const id = dl.getAttribute('data-del-emp');
+      const emp = state.employees.find(x => x.id === id); if (!emp) return;
+      showDangerConfirm({
+        title: tr('warn_del_emp_title'),
+        message: tr('warn_del_emp_msg')(emp.name),
+        onConfirm: () => {
+          state.employees = state.employees.filter(x => x.id !== id);
+          saveEmployees(true); renderAll();
+          showToast(tr('toast_emp_deleted'), 'danger');
+        }
+      });
+    }
+  });
+
+  document.getElementById('icCancelNoteEditBtn').onclick = resetNoteForm;
+  document.getElementById('icNoteForm').onsubmit = e => {
+    e.preventDefault();
+    const editId = document.getElementById('icEditNoteId').value;
+    const text = document.getElementById('icNoteInput').value.trim();
+    if (!text) return;
+    if (editId) {
+      const nt = state.notes.find(x => x.id === editId);
+      if (nt) { nt.text = text; nt.updatedAt = Date.now(); }
+      showToast(tr('toast_note_updated'), 'ok');
+    } else {
+      state.notes.unshift({ id: uid('note'), text, createdAt: Date.now(), updatedAt: Date.now() });
+      showToast(tr('toast_note_added'), 'ok');
+    }
+    saveNotes(true); resetNoteForm(); renderAll();
+  };
+  document.getElementById('icNoteListEl').addEventListener('click', e => {
+    const ed = e.target.closest('[data-edit-note]');
+    if (ed) {
+      const nt = state.notes.find(x => x.id === ed.getAttribute('data-edit-note')); if (!nt) return;
+      document.getElementById('icEditNoteId').value = nt.id;
+      document.getElementById('icNoteInput').value = nt.text || '';
+      document.getElementById('icNoteFormTitle').textContent = tr('note_edit_title');
+      document.getElementById('icSaveNoteBtn').querySelector('span').textContent = tr('note_save_edit');
+      document.getElementById('icCancelNoteEditBtn').style.display = '';
+      document.getElementById('icNoteInput').focus();
+      return;
+    }
+    const dl = e.target.closest('[data-del-note]');
+    if (dl) {
+      const id = dl.getAttribute('data-del-note');
+      showDangerConfirm({
+        title: tr('warn_del_note_title'),
+        message: tr('warn_del_note_msg'),
+        onConfirm: () => {
+          state.notes = state.notes.filter(x => x.id !== id);
+          saveNotes(true); renderAll();
+          showToast(tr('toast_note_deleted'), 'danger');
+        }
+      });
+    }
+  });
+  /* === [MOD-35.6 END] === */
 
 
   /* === [MOD-28.1 / MOD-28.2] Barcode Generation & Print Studio Events === */
@@ -7922,7 +8625,7 @@ html[data-palette="frosted_glass"] .ic-seg-opt.active {
   document.getElementById('icDoPrintBtn').onclick = executeLabelPrint;
 
   global.ItemCheckApp = {
-    version: '34.0',
+    version: '35.0',
     setTheme, setPalette, applyTextScale, exportJsonBackup, openCameraScanner,
     requestPhoneNotifPermission, requestOverlayPermission, pickBackupFolder
   };
